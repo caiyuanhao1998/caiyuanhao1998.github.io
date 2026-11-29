@@ -2,7 +2,10 @@
 layout: post
 title:  "Baking Gaussian Splatting into Diffusion Denoiser for Fast and Scalable Single-stage Image-to-3D Generation and Reconstruction"
 date:   2025-06-25 08:00:00 +00:00
-image: /images/diffusiongs.gif
+image: /images/research-previews/3d-generation.gif
+image_width: 640
+image_height: 360
+image_alt: "3D toy room with a magic light sweep and animated toys"
 categories: research
 author: "Yuanhao Cai"
 venue: "International Conference on Computer Vision (ICCV)"

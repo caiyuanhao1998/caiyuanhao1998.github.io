@@ -2,7 +2,10 @@
 layout: post
 title:  "Retinexformer: One-stage Retinex-based Transformer for Low-light Image Enhancement"
 date:   2023-07-14 08:00:00 +00:00
-image: /images/retinexformer.png
+image: /images/research-previews/computational-imaging.gif
+image_width: 640
+image_height: 360
+image_alt: "Four Retinexformer scenes transitioning from low light to enhanced video"
 categories: research
 author: "Yuanhao Cai"
 venue: "International Conference on Computer Vision (ICCV)"

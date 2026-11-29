@@ -2,7 +2,10 @@
 layout: post
 title:  "Learning Delicate Local Representations for Multi-Person Pose Estimation"
 date:   2020-12-01 08:00:00 +00:00
-image: /images/RSN.png
+image: /images/research-previews/human-pose-estimation.gif
+image_width: 640
+image_height: 360
+image_alt: "Human pose estimation across nine sports clips"
 categories: research
 author: "Yuanhao Cai"
 venue: "European Conference on Computer Vision (ECCV), <strong>Spotlight</strong>"

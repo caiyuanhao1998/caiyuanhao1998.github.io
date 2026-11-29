@@ -132,7 +132,13 @@
           {% if cat == 'research' %}
           <tr>
             <td style="padding:0.1%;width:30%;vertical-align:middle;min-width:120px">
-              <img src="{{post.image}}" alt="project image" style="width:100%; height:auto; object-fit:contain;" />
+              <img src="{{post.image}}"
+                   alt="{{ post.image_alt | default: 'project image' | escape }}"
+                   {% if post.image_width and post.image_height %}
+                   width="{{post.image_width}}" height="{{post.image_height}}"
+                   loading="lazy" decoding="async"
+                   {% endif %}
+                   style="width:100%; height:auto; object-fit:contain;" />
             </td>
             <td style="padding:2.5%;width:70%;vertical-align:middle">
               <h3>{{post.title}}</h3>
