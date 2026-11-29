@@ -47,6 +47,13 @@ body {
   font-family: 'Google Sans', sans-serif;
 }
 
+.diffusiongs-teaser {
+  display: block;
+  width: 100%;
+  height: auto;
+  margin: 1.5rem auto 0;
+}
+
 
 .publication-title {
 }
