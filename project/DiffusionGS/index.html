@@ -169,20 +169,9 @@
 
             <video class="diffusiongs-teaser" autoplay playsinline controls preload="metadata" width="1280" height="720"
               poster="./static/videos/3d-generation-first-frame.jpg" aria-label="DiffusionGS 3D toy-room demo">
-              <source src="./static/videos/3d-generation.mp4?v=opening" type="video/mp4">
-              <a href="./static/videos/3d-generation.mp4?v=opening">Download the DiffusionGS demo video</a>
+              <source src="./static/videos/3d-generation.mp4?v=opening-fades-2s" type="video/mp4">
+              <a href="./static/videos/3d-generation.mp4?v=opening-fades-2s">Download the DiffusionGS demo video</a>
             </video>
-            <script>
-              {
-                const teaser = document.querySelector('.diffusiongs-teaser');
-                teaser.play().catch(error => {
-                  if (error.name === 'NotAllowedError') {
-                    teaser.muted = true;
-                    teaser.play().catch(() => {});
-                  }
-                });
-              }
-            </script>
           <!-- Code Link. -->
           <!-- <span class="link-block">
                   <a href="https://github.com/VITA-Group/Instantsplat"
