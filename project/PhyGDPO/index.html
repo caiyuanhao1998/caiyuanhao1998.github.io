@@ -101,6 +101,30 @@
       overflow-wrap: anywhere;
     }
 
+    .av-section { padding-block: 3rem; }
+    .av-section h3 { margin: 2.5rem 0 1.25rem; }
+    .av-pairs {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 20px;
+      text-align: center;
+    }
+    .av-model { margin: 0 0 .35rem; font-size: 1.15rem; font-weight: 600; }
+    .av-scene { margin-bottom: .75rem; }
+    .av-pair figure + figure { margin-top: 1.25rem; }
+    .av-examples .av-model { margin: 1.5rem 0 .75rem; text-align: center; }
+    .av-section .video-item video {
+      aspect-ratio: 26 / 15;
+      height: auto;
+      object-fit: contain;
+      background-color: #151515;
+    }
+    .av-section .video-label { font-size: 1rem; }
+
+    @media screen and (max-width: 768px) {
+      .av-pairs { grid-template-columns: minmax(0, 1fr); gap: 2rem; }
+    }
+
     #dpo-section .video-row {
       grid-template-columns: repeat(2, minmax(0, 1fr));
     }
@@ -216,7 +240,7 @@
                 </span>
                 <!-- Online Demo Link. -->
                 <span class="link-block">
-                  <a href="https://huggingface.co/spaces/CaiYuanhao/PhyGDPO"
+                  <a href="https://huggingface.co/spaces/CaiYuanhao/PhyGDPO-Wan"
                     class="external-link button is-normal is-rounded is-dark">
                     <span>🤗 Online Demo</span>
                   </a>
@@ -265,9 +289,10 @@
           
               <ol class="toc-lv1">
                 <li><a href="#part-a">(a) Main Comparison with State-of-the-Art Methods</a></li>
-                <li><a href="#part-b">(b) Comparison with State-of-the-Art DPO Frameworks</a></li>
-                <li><a href="#part-c">(c) Break-down Ablation Study of PhyGDPO</a></li>
-                <li><a href="#part-d">(d) Ablation Study of LoRA-SR Mechanism</a></li>
+                <li><a href="#part-b">(b) Application on I2V and Audio-Video Generation</a></li>
+                <li><a href="#part-c">(c) Comparison with State-of-the-Art DPO Frameworks</a></li>
+                <li><a href="#part-d">(d) Break-down Ablation Study of PhyGDPO</a></li>
+                <li><a href="#part-e">(e) Ablation Study of LoRA-SR Mechanism</a></li>
               </ol>
             </nav>
           </div>
@@ -1221,11 +1246,154 @@
 <br>
 
 
-<section class="section" id="part-b">
+<section class="comparison-section av-section" id="part-b" aria-labelledby="i2v-audio-video">
+  <h2 class="title is-3 has-text-centered" id="i2v-audio-video">(b) Application on I2V and Audio-Video Generation</h2>
+  <p class="has-text-centered">The first frame of each clip is the input image. Each base model and its PhyGDPO checkpoint use the same input frame, prompt and seed. Unmute any LTX video to hear its generated stereo audio.</p>
+
+  <h3 class="title is-4 has-text-centered">Before and After Post-Training</h3>
+  <div class="av-pairs">
+    <div class="av-pair">
+      <h4 class="av-model">Wan2.1-Fast-14B</h4>
+      <p class="av-scene">Gymnastics · Scene 1</p>
+      <figure class="video-item">
+        <video src="https://huggingface.co/datasets/CaiYuanhao/PhyGDPO_demo/resolve/main/I2V_and_Audio_Video/Wan2.1-Fast-14B/gymnastics-scene-1-baseline.mp4" poster="https://huggingface.co/datasets/CaiYuanhao/PhyGDPO_demo/resolve/main/I2V_and_Audio_Video/Input_Frames/gymnastics-scene-1.png"
+               width="832" height="480" aria-label="Wan2.1-Fast-14B, Gymnastics · Scene 1, base model" loading="lazy" preload="metadata" autoplay muted loop playsinline controls>
+          <a href="https://huggingface.co/datasets/CaiYuanhao/PhyGDPO_demo/resolve/main/I2V_and_Audio_Video/Wan2.1-Fast-14B/gymnastics-scene-1-baseline.mp4">Download the MP4</a>
+        </video>
+        <figcaption class="video-label">Base model</figcaption>
+      </figure>
+      <figure class="video-item">
+        <video src="https://huggingface.co/datasets/CaiYuanhao/PhyGDPO_demo/resolve/main/I2V_and_Audio_Video/Wan2.1-Fast-14B/gymnastics-scene-1-ours.mp4" poster="https://huggingface.co/datasets/CaiYuanhao/PhyGDPO_demo/resolve/main/I2V_and_Audio_Video/Input_Frames/gymnastics-scene-1.png"
+               width="832" height="480" aria-label="Wan2.1-Fast-14B, Gymnastics · Scene 1, PhyGDPO" loading="lazy" preload="metadata" autoplay muted loop playsinline controls>
+          <a href="https://huggingface.co/datasets/CaiYuanhao/PhyGDPO_demo/resolve/main/I2V_and_Audio_Video/Wan2.1-Fast-14B/gymnastics-scene-1-ours.mp4">Download the MP4</a>
+        </video>
+        <figcaption class="video-label">PhyGDPO · Step 8</figcaption>
+      </figure>
+    </div>
+    <div class="av-pair">
+      <h4 class="av-model">Wan2.2-Fast-14B</h4>
+      <p class="av-scene">Gymnastics · Scene 2</p>
+      <figure class="video-item">
+        <video src="https://huggingface.co/datasets/CaiYuanhao/PhyGDPO_demo/resolve/main/I2V_and_Audio_Video/Wan2.2-Fast-14B/gymnastics-scene-2-baseline.mp4" poster="https://huggingface.co/datasets/CaiYuanhao/PhyGDPO_demo/resolve/main/I2V_and_Audio_Video/Input_Frames/gymnastics-scene-2.png"
+               width="832" height="480" aria-label="Wan2.2-Fast-14B, Gymnastics · Scene 2, base model" loading="lazy" preload="metadata" autoplay muted loop playsinline controls>
+          <a href="https://huggingface.co/datasets/CaiYuanhao/PhyGDPO_demo/resolve/main/I2V_and_Audio_Video/Wan2.2-Fast-14B/gymnastics-scene-2-baseline.mp4">Download the MP4</a>
+        </video>
+        <figcaption class="video-label">Base model</figcaption>
+      </figure>
+      <figure class="video-item">
+        <video src="https://huggingface.co/datasets/CaiYuanhao/PhyGDPO_demo/resolve/main/I2V_and_Audio_Video/Wan2.2-Fast-14B/gymnastics-scene-2-ours.mp4" poster="https://huggingface.co/datasets/CaiYuanhao/PhyGDPO_demo/resolve/main/I2V_and_Audio_Video/Input_Frames/gymnastics-scene-2.png"
+               width="832" height="480" aria-label="Wan2.2-Fast-14B, Gymnastics · Scene 2, PhyGDPO" loading="lazy" preload="metadata" autoplay muted loop playsinline controls>
+          <a href="https://huggingface.co/datasets/CaiYuanhao/PhyGDPO_demo/resolve/main/I2V_and_Audio_Video/Wan2.2-Fast-14B/gymnastics-scene-2-ours.mp4">Download the MP4</a>
+        </video>
+        <figcaption class="video-label">PhyGDPO · Step 8</figcaption>
+      </figure>
+    </div>
+    <div class="av-pair">
+      <h4 class="av-model">LTX-2.5-Fast-22B</h4>
+      <p class="av-scene">Soccer · Scene 3</p>
+      <figure class="video-item">
+        <video src="https://huggingface.co/datasets/CaiYuanhao/PhyGDPO_demo/resolve/main/I2V_and_Audio_Video/LTX-2.5-Fast-22B/soccer-scene-3-baseline.mp4" poster="https://huggingface.co/datasets/CaiYuanhao/PhyGDPO_demo/resolve/main/I2V_and_Audio_Video/Input_Frames/soccer-scene-3.png"
+               width="832" height="480" aria-label="LTX-2.5-Fast-22B, Soccer · Scene 3, base model" loading="lazy" preload="metadata" autoplay muted loop playsinline controls>
+          <a href="https://huggingface.co/datasets/CaiYuanhao/PhyGDPO_demo/resolve/main/I2V_and_Audio_Video/LTX-2.5-Fast-22B/soccer-scene-3-baseline.mp4">Download the MP4</a>
+        </video>
+        <figcaption class="video-label">Base model</figcaption>
+      </figure>
+      <figure class="video-item">
+        <video src="https://huggingface.co/datasets/CaiYuanhao/PhyGDPO_demo/resolve/main/I2V_and_Audio_Video/LTX-2.5-Fast-22B/soccer-scene-3-ours.mp4" poster="https://huggingface.co/datasets/CaiYuanhao/PhyGDPO_demo/resolve/main/I2V_and_Audio_Video/Input_Frames/soccer-scene-3.png"
+               width="832" height="480" aria-label="LTX-2.5-Fast-22B, Soccer · Scene 3, PhyGDPO" loading="lazy" preload="metadata" autoplay muted loop playsinline controls>
+          <a href="https://huggingface.co/datasets/CaiYuanhao/PhyGDPO_demo/resolve/main/I2V_and_Audio_Video/LTX-2.5-Fast-22B/soccer-scene-3-ours.mp4">Download the MP4</a>
+        </video>
+        <figcaption class="video-label">PhyGDPO · Step 22</figcaption>
+      </figure>
+    </div>
+  </div>
+
+  <h3 class="title is-4 has-text-centered">More Results with PhyGDPO</h3>
+  <div class="av-examples">
+    <h4 class="av-model">Wan2.1-Fast-14B</h4>
+    <div class="video-row">
+      <figure class="video-item">
+        <video src="https://huggingface.co/datasets/CaiYuanhao/PhyGDPO_demo/resolve/main/I2V_and_Audio_Video/Wan2.1-Fast-14B/surfing-scene-2-ours.mp4" poster="https://huggingface.co/datasets/CaiYuanhao/PhyGDPO_demo/resolve/main/I2V_and_Audio_Video/Input_Frames/surfing-scene-2.png"
+               width="832" height="480" aria-label="Wan2.1-Fast-14B, Surfing · Scene 2, PhyGDPO" loading="lazy" preload="metadata" autoplay muted loop playsinline controls>
+          <a href="https://huggingface.co/datasets/CaiYuanhao/PhyGDPO_demo/resolve/main/I2V_and_Audio_Video/Wan2.1-Fast-14B/surfing-scene-2-ours.mp4">Download the MP4</a>
+        </video>
+        <figcaption class="video-label">Surfing · Scene 2</figcaption>
+      </figure>
+      <figure class="video-item">
+        <video src="https://huggingface.co/datasets/CaiYuanhao/PhyGDPO_demo/resolve/main/I2V_and_Audio_Video/Wan2.1-Fast-14B/american-football-scene-4-ours.mp4" poster="https://huggingface.co/datasets/CaiYuanhao/PhyGDPO_demo/resolve/main/I2V_and_Audio_Video/Input_Frames/american-football-scene-4.png"
+               width="832" height="480" aria-label="Wan2.1-Fast-14B, American football · Scene 4, PhyGDPO" loading="lazy" preload="metadata" autoplay muted loop playsinline controls>
+          <a href="https://huggingface.co/datasets/CaiYuanhao/PhyGDPO_demo/resolve/main/I2V_and_Audio_Video/Wan2.1-Fast-14B/american-football-scene-4-ours.mp4">Download the MP4</a>
+        </video>
+        <figcaption class="video-label">American football · Scene 4</figcaption>
+      </figure>
+      <figure class="video-item">
+        <video src="https://huggingface.co/datasets/CaiYuanhao/PhyGDPO_demo/resolve/main/I2V_and_Audio_Video/Wan2.1-Fast-14B/motorcycling-scene-1-ours.mp4" poster="https://huggingface.co/datasets/CaiYuanhao/PhyGDPO_demo/resolve/main/I2V_and_Audio_Video/Input_Frames/motorcycling-scene-1.png"
+               width="832" height="480" aria-label="Wan2.1-Fast-14B, Motorcycling · Scene 1, PhyGDPO" loading="lazy" preload="metadata" autoplay muted loop playsinline controls>
+          <a href="https://huggingface.co/datasets/CaiYuanhao/PhyGDPO_demo/resolve/main/I2V_and_Audio_Video/Wan2.1-Fast-14B/motorcycling-scene-1-ours.mp4">Download the MP4</a>
+        </video>
+        <figcaption class="video-label">Motorcycling · Scene 1</figcaption>
+      </figure>
+    </div>
+  </div>
+  <div class="av-examples">
+    <h4 class="av-model">Wan2.2-Fast-14B</h4>
+    <div class="video-row">
+      <figure class="video-item">
+        <video src="https://huggingface.co/datasets/CaiYuanhao/PhyGDPO_demo/resolve/main/I2V_and_Audio_Video/Wan2.2-Fast-14B/soccer-scene-1-ours.mp4" poster="https://huggingface.co/datasets/CaiYuanhao/PhyGDPO_demo/resolve/main/I2V_and_Audio_Video/Input_Frames/soccer-scene-1.png"
+               width="832" height="480" aria-label="Wan2.2-Fast-14B, Soccer · Scene 1, PhyGDPO" loading="lazy" preload="metadata" autoplay muted loop playsinline controls>
+          <a href="https://huggingface.co/datasets/CaiYuanhao/PhyGDPO_demo/resolve/main/I2V_and_Audio_Video/Wan2.2-Fast-14B/soccer-scene-1-ours.mp4">Download the MP4</a>
+        </video>
+        <figcaption class="video-label">Soccer · Scene 1</figcaption>
+      </figure>
+      <figure class="video-item">
+        <video src="https://huggingface.co/datasets/CaiYuanhao/PhyGDPO_demo/resolve/main/I2V_and_Audio_Video/Wan2.2-Fast-14B/surfing-scene-2-ours.mp4" poster="https://huggingface.co/datasets/CaiYuanhao/PhyGDPO_demo/resolve/main/I2V_and_Audio_Video/Input_Frames/surfing-scene-2.png"
+               width="832" height="480" aria-label="Wan2.2-Fast-14B, Surfing · Scene 2, PhyGDPO" loading="lazy" preload="metadata" autoplay muted loop playsinline controls>
+          <a href="https://huggingface.co/datasets/CaiYuanhao/PhyGDPO_demo/resolve/main/I2V_and_Audio_Video/Wan2.2-Fast-14B/surfing-scene-2-ours.mp4">Download the MP4</a>
+        </video>
+        <figcaption class="video-label">Surfing · Scene 2</figcaption>
+      </figure>
+      <figure class="video-item">
+        <video src="https://huggingface.co/datasets/CaiYuanhao/PhyGDPO_demo/resolve/main/I2V_and_Audio_Video/Wan2.2-Fast-14B/skateboarding-scene-2-ours.mp4" poster="https://huggingface.co/datasets/CaiYuanhao/PhyGDPO_demo/resolve/main/I2V_and_Audio_Video/Input_Frames/skateboarding-scene-2.png"
+               width="832" height="480" aria-label="Wan2.2-Fast-14B, Skateboarding · Scene 2, PhyGDPO" loading="lazy" preload="metadata" autoplay muted loop playsinline controls>
+          <a href="https://huggingface.co/datasets/CaiYuanhao/PhyGDPO_demo/resolve/main/I2V_and_Audio_Video/Wan2.2-Fast-14B/skateboarding-scene-2-ours.mp4">Download the MP4</a>
+        </video>
+        <figcaption class="video-label">Skateboarding · Scene 2</figcaption>
+      </figure>
+    </div>
+  </div>
+  <div class="av-examples">
+    <h4 class="av-model">LTX-2.5-Fast-22B</h4>
+    <div class="video-row">
+      <figure class="video-item">
+        <video src="https://huggingface.co/datasets/CaiYuanhao/PhyGDPO_demo/resolve/main/I2V_and_Audio_Video/LTX-2.5-Fast-22B/boxing-scene-1-ours.mp4" poster="https://huggingface.co/datasets/CaiYuanhao/PhyGDPO_demo/resolve/main/I2V_and_Audio_Video/Input_Frames/boxing-scene-1.png"
+               width="832" height="480" aria-label="LTX-2.5-Fast-22B, Boxing · Scene 1, PhyGDPO" loading="lazy" preload="metadata" autoplay muted loop playsinline controls>
+          <a href="https://huggingface.co/datasets/CaiYuanhao/PhyGDPO_demo/resolve/main/I2V_and_Audio_Video/LTX-2.5-Fast-22B/boxing-scene-1-ours.mp4">Download the MP4</a>
+        </video>
+        <figcaption class="video-label">Boxing · Scene 1</figcaption>
+      </figure>
+      <figure class="video-item">
+        <video src="https://huggingface.co/datasets/CaiYuanhao/PhyGDPO_demo/resolve/main/I2V_and_Audio_Video/LTX-2.5-Fast-22B/motorcycling-scene-2-ours.mp4" poster="https://huggingface.co/datasets/CaiYuanhao/PhyGDPO_demo/resolve/main/I2V_and_Audio_Video/Input_Frames/motorcycling-scene-2.png"
+               width="832" height="480" aria-label="LTX-2.5-Fast-22B, Motorcycling · Scene 2, PhyGDPO" loading="lazy" preload="metadata" autoplay muted loop playsinline controls>
+          <a href="https://huggingface.co/datasets/CaiYuanhao/PhyGDPO_demo/resolve/main/I2V_and_Audio_Video/LTX-2.5-Fast-22B/motorcycling-scene-2-ours.mp4">Download the MP4</a>
+        </video>
+        <figcaption class="video-label">Motorcycling · Scene 2</figcaption>
+      </figure>
+      <figure class="video-item">
+        <video src="https://huggingface.co/datasets/CaiYuanhao/PhyGDPO_demo/resolve/main/I2V_and_Audio_Video/LTX-2.5-Fast-22B/gymnastics-scene-4-ours.mp4" poster="https://huggingface.co/datasets/CaiYuanhao/PhyGDPO_demo/resolve/main/I2V_and_Audio_Video/Input_Frames/gymnastics-scene-4.png"
+               width="832" height="480" aria-label="LTX-2.5-Fast-22B, Gymnastics · Scene 4, PhyGDPO" loading="lazy" preload="metadata" autoplay muted loop playsinline controls>
+          <a href="https://huggingface.co/datasets/CaiYuanhao/PhyGDPO_demo/resolve/main/I2V_and_Audio_Video/LTX-2.5-Fast-22B/gymnastics-scene-4-ours.mp4">Download the MP4</a>
+        </video>
+        <figcaption class="video-label">Gymnastics · Scene 4</figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="part-c">
   <div class="container">
     <div class="columns is-centered has-text-centered">
       <div class="column is-full-width">
-        <h2 class="title is-3" style="margin-bottom: 10px;">(b) Comparison with State-of-the-Art DPO Frameworks</h2> <!-- 调整 margin-bottom 来控制标题和按钮间距 -->
+        <h2 class="title is-3" style="margin-bottom: 10px;">(c) Comparison with State-of-the-Art DPO Frameworks</h2> <!-- 调整 margin-bottom 来控制标题和按钮间距 -->
         <div class="content has-text-justified">
         </div>
       </div>
@@ -1281,11 +1449,11 @@
 <br>
 
 
-<section class="section" id="part-c">
+<section class="section" id="part-d">
   <div class="container">
     <div class="columns is-centered has-text-centered">
       <div class="column is-full-width">
-        <h2 class="title is-3" style="margin-bottom: 10px;">(c) Break-down Ablation Study of PhyGDPO</h2> <!-- 调整 margin-bottom 来控制标题和按钮间距 -->
+        <h2 class="title is-3" style="margin-bottom: 10px;">(d) Break-down Ablation Study of PhyGDPO</h2> <!-- 调整 margin-bottom 来控制标题和按钮间距 -->
         <div class="content has-text-justified">
         </div>
       </div>
@@ -1341,11 +1509,11 @@
 <br>
 
 
-<section class="section" id="part-d">
+<section class="section" id="part-e">
   <div class="container">
     <div class="columns is-centered has-text-centered">
       <div class="column is-full-width">
-        <h2 class="title is-3" style="margin-bottom: 10px;">(d) Ablation Study of LoRA-SR</h2> <!-- 调整 margin-bottom 来控制标题和按钮间距 -->
+        <h2 class="title is-3" style="margin-bottom: 10px;">(e) Ablation Study of LoRA-SR</h2> <!-- 调整 margin-bottom 来控制标题和按钮间距 -->
         <div class="content has-text-justified">
         </div>
       </div>
