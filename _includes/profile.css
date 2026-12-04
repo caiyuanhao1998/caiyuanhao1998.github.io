@@ -69,10 +69,11 @@
   position: absolute; inset: 3%; width: 94%; height: 94%;
   padding: 0; border: 0; border-radius: 50%; background: transparent; appearance: none;
 }
-.visitor-globe figcaption { margin-top: .36rem; font-size: .85rem; }
+.visitor-globe figcaption { margin: .36rem -1rem 0; font-size: .85rem; }
 .visitor-globe figcaption a { display: inline-flex; align-items: baseline; gap: .45rem; }
 .visitor-count { color: var(--ink); font-variant-numeric: tabular-nums; }
 .visitor-globe figcaption small { display: block; margin-top: .24rem; color: var(--muted); font-size: .76rem; line-height: 1.4; }
+.visitor-density { white-space: nowrap; }
 .preview-views strong { margin-inline-start: .25rem; font-variant-numeric: tabular-nums; }
 
 @media (max-width: 64rem) {
@@ -87,7 +88,8 @@
   .profile .profile-name { margin: 0; }
   .profile-badges { grid-column: 1 / -1; margin: 0; }
   .profile-badge { font-size: .85rem; }
-  .visitor-globe { grid-column: 1 / -1; display: grid; grid-template-columns: 6rem 1fr; align-items: center; gap: .8rem; width: min(100%, 16.5rem); margin: 0; text-align: start; }
+  .visitor-globe { grid-column: 1 / -1; display: flex; flex-wrap: wrap; align-items: center; gap: .36rem .8rem; width: 100%; margin: 0; text-align: start; }
+  .globe-stage { flex: 0 0 6rem; }
   .visitor-globe figcaption { margin: 0; }
   .visitor-globe figcaption a { flex-direction: column-reverse; align-items: flex-start; gap: .096rem; }
   .visitor-count { font-size: 1.08rem; line-height: 1.25; }
