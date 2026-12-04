@@ -71,8 +71,10 @@ main > section > h2::after, .section-heading::after { content: ""; flex: 1; heig
 .section-heading h2 { flex: none; }
 .section-heading > a { order: 1; display: inline-flex; align-items: center; gap: .35rem; font-size: .88rem; }
 .section-heading > a img { flex: none; }
-#about p { max-width: 78ch; font-size: 1.055rem; line-height: 1.65; margin: .76rem 0 0; }
+#about p { font-size: 1.055rem; line-height: 1.65; margin: .76rem 0 0; }
 .institution { display: inline-block; max-width: 100%; }
+#about .institution { display: inline; }
+#about .institution-start { white-space: nowrap; }
 .institution-icon {
   display: inline-flex;
   align-items: center;

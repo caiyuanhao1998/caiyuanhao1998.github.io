@@ -1,5 +1,6 @@
 {%- assign institution = site.data.institutions[include.id] -%}
 {%- if institution -%}
 {%- assign institution_label = include.label | default: institution.name -%}
-<span class="institution"><a class="institution-icon" href="{{ include.url | default: institution.website | escape }}" title="{{ institution_label | escape }} website"><img src="{{ include.root }}assets/home/institutions/{{ institution.icon }}" width="20" height="20" alt="Visit {{ institution_label | escape }}"></a>&nbsp;{{ institution_label | escape }}</span>
+{%- assign first_word = institution_label | split: ' ' | first -%}
+<span class="institution"><span class="institution-start"><a class="institution-icon" href="{{ include.url | default: institution.website | escape }}" title="{{ institution_label | escape }} website"><img src="{{ include.root }}assets/home/institutions/{{ institution.icon }}" width="20" height="20" alt="Visit {{ institution_label | escape }}"></a>&nbsp;{{ first_word | escape }}</span>{{ institution_label | remove_first: first_word | escape }}</span>
 {%- endif -%}
