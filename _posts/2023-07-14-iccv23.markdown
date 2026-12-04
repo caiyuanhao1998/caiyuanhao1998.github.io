@@ -1,18 +1,37 @@
 ---
 layout: post
-title:  "Retinexformer: One-stage Retinex-based Transformer for Low-light Image Enhancement"
+title: "Retinexformer: One-stage Retinex-based Transformer for Low-light Image Enhancement"
 date:   2023-07-14 08:00:00 +00:00
 image: /images/research-previews/computational-imaging.gif
 image_width: 640
 image_height: 360
 image_alt: "Four Retinexformer scenes transitioning from low light to enhanced video"
 categories: research
+published: true
+homepage_role: first
+thumbnail: assets/home/papers/retinexformer-computational-imaging.webp
+preview_gif: assets/home/papers/retinexformer-computational-imaging.gif
+preview_video: assets/home/papers/retinexformer-computational-imaging.mp4
+preview_size: [1280, 720]
+preview_alt: "Retinexformer reveals detail in four low-light scenes, with a wipe from each input to the enhanced result."
+demo: https://huggingface.co/spaces/CaiYuanhao/Retinexformer
+conference: ICCV
+venue_badges:
+  - label: Top-10 Most Cited
+    icon: "🏅"
+    url: 'https://openalex.org/works?filter=parent_works.id:w4390874170&sort=cited_by_count:desc&page=1'
+  - label: NTIRE 2024-2026 Winning Solutions
+    icon: "🏆"
+    url: https://github.com/caiyuanhao1998/Retinexformer#introduction
+    title: Retinexformer placed second in 2024. Solutions based on it won in 2025 and 2026.
+short_name: Retinexformer
+code: https://github.com/caiyuanhao1998/Retinexformer
 author: "Yuanhao Cai"
 venue: "International Conference on Computer Vision (ICCV)"
-paper: https://arxiv.org/pdf/2303.06705.pdf
-project: /project/Retinexformer/
+paper: https://openaccess.thecvf.com/content/ICCV2023/html/Cai_Retinexformer_One-stage_Retinex-based_Transformer_for_Low-light_Image_Enhancement_ICCV_2023_paper.html
+project: https://caiyuanhao1998.github.io/project/Retinexformer/
 zhihu: https://zhuanlan.zhihu.com/p/657927878
 bibtex: /bibtex/retinexformer.txt
-authors: <strong>Yuanhao Cai </strong>, <a href="https://bianhao123.github.io/">Hao Bian</a>, Jing Lin, <a href="https://www.sigs.tsinghua.edu.cn/whq/">Haoqian Wang</a>, <a href="http://people.ee.ethz.ch/~timofter/">Radu Timofte</a>, <a href="https://yulunzhang.com/">Yulun Zhang</a>
+authors: <strong>Yuanhao Cai</strong>, <a href="https://bianhao123.github.io/">Hao Bian</a>, <a href="https://jinglin7.github.io/">Jing Lin</a>, <a href="https://scholar.google.com/citations?user=eldgnIYAAAAJ&amp;hl=zh-CN">Haoqian Wang</a>, <a href="http://people.ee.ethz.ch/~timofter/">Radu Timofte</a>, <a href="https://yulunzhang.com/">Yulun Zhang</a>
 ---
 An Efficient Retinex-based method for Low-light Image Enhancement

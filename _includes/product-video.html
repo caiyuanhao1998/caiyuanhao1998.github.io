@@ -1,0 +1,5 @@
+<video autoplay muted loop playsinline controls preload="none" loading="lazy" width="768" height="432"
+       {% if include.defer_source %}hidden data-src{% else %}src{% endif %}="{{ include.product.video | escape }}"
+       poster="{{ include.product.poster | escape }}" aria-label="{{ include.product.clip | escape }}">
+  <a href="{{ include.product.video | escape }}">Open the {{ include.product.title | escape }} video</a>
+</video>

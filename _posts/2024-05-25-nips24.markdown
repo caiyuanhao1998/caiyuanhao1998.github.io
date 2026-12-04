@@ -1,14 +1,24 @@
 ---
 layout: post
-title:  "R2-Gaussian: Rectifying Radiative Gaussian Splatting for Tomographic Reconstruction"
+title: "R²-Gaussian: Rectifying Radiative Gaussian Splatting for Tomographic Reconstruction"
 date:   2024-05-25 08:00:00 +00:00
-image: /images/r2gs.gif
+image: /assets/home/papers/r2-gaussian-comparison.gif?v=391f1dc8
 categories: research
+published: true
+homepage_role: sole-corresponding
+thumbnail: assets/home/papers/r2-gaussian-comparison.webp?v=60113657
+preview_gif: assets/home/papers/r2-gaussian-comparison.gif?v=391f1dc8
+preview_video: assets/home/papers/r2-gaussian-comparison.mp4?v=bfc7f0af
+preview_size: [1584, 1136]
+preview_alt: "SAX-NeRF and R²-Gaussian reconstructions of the chest, foot, head, jaw and pancreas at successive training iterations, with ground-truth volumes in the bottom row."
+conference: NeurIPS
+short_name: R²-Gaussian
 author: "Yuanhao Cai"
 venue: "Advances in Neural Information Processing Systems (NeurIPS)"
-paper: https://arxiv.org/abs/2405.20693v1
-project: https://ruyi-zha.github.io/r2_gaussian/r2_gaussian.html
+paper: https://papers.nips.cc/paper_files/paper/2024/file/4f550cb7b30b59553e50cd08a9dbf068-Paper-Conference.pdf
+project: https://neurips.cc/virtual/2024/poster/94214
+code: https://github.com/Ruyi-Zha/r2_gaussian
 media_MrNeRF: https://x.com/janusch_patas/status/1797493143094571041
-authors: <a href="https://ruyi-zha.github.io/">Ruyi Zha</a>, <a href="https://scholar.google.com/citations?user=BD7Hce0AAAAJ&hl=en">Tao Jun Lin</a>, <strong>Yuanhao Cai†</strong>, <a href="https://sites.google.com/view/yanhaozhang/home">Jiwen Cao</a>, <a href="https://users.cecs.anu.edu.au/~hongdong/">Hongdong Li</a>
+authors: <a href="https://ruyi-zha.github.io/">Ruyi Zha</a>, <a href="https://scholar.google.com/citations?user=BD7Hce0AAAAJ&amp;hl=en">Tao Jun Lin</a>, <strong>Yuanhao Cai<sup>†</sup></strong>, Jiwen Cao, <a href="https://sites.google.com/view/yanhaozhang/home">Yanhao Zhang</a>, <a href="https://users.cecs.anu.edu.au/~hongdong/">Hongdong Li</a>
 ---
 The first 3D Gaussian splatting-based method for CT reconstruction

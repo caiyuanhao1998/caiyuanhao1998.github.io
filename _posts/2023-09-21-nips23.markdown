@@ -1,15 +1,24 @@
 ---
 layout: post
-title:  "Binarized Spectral Compressive Imaging"
+title: "Binarized Spectral Compressive Imaging"
 date:   2023-09-21 08:00:00 +00:00
 image: /images/bisci.png
 categories: research
+published: true
+thumbnail: assets/home/papers/bisci.webp
+preview_gif: assets/home/papers/bisci.gif
+preview_video: assets/home/papers/bisci.mp4
+preview_size: [640, 352]
+preview_alt: "The reference image and four reconstructed spectral bands from BiSRNet."
+demo: https://huggingface.co/spaces/CaiYuanhao/MST
+conference: NeurIPS
+short_name: BiSCI
+code: https://github.com/caiyuanhao1998/BiSCI
 author: "Yuanhao Cai"
 venue: "Advances in Neural Information Processing Systems (NeurIPS)"
-paper: https://arxiv.org/pdf/2305.10299.pdf
-project: https://github.com/caiyuanhao1998/BiSCI
+paper: https://proceedings.neurips.cc/paper_files/paper/2023/hash/788e086c07b8d6fa6b279df56e512312-Abstract-Conference.html
 zhihu: https://zhuanlan.zhihu.com/p/668862020
 bibtex: /bibtex/bisci.txt
-authors: <strong>Yuanhao Cai </strong>, Yuxin Zheng, <a href="https://jinglin7.github.io/">Jing Lin</a>, <a href="https://en.westlake.edu.cn/faculty/xin-yuan.html">Xin Yuan</a>, <a href="https://yulunzhang.com/">Yulun Zhang</a>, <a href="https://www.sigs.tsinghua.edu.cn/whq/">Haoqian Wang</a>
+authors: <strong>Yuanhao Cai</strong>, Yuxin Zheng, <a href="https://jinglin7.github.io/">Jing Lin</a>, <a href="https://en.westlake.edu.cn/faculty/xin-yuan.html">Xin Yuan</a>, <a href="https://yulunzhang.com/">Yulun Zhang</a>, <a href="https://scholar.google.com/citations?user=eldgnIYAAAAJ&amp;hl=zh-CN">Haoqian Wang</a>
 ---
 An Efficient Retinex-based method for Low-light Image Enhancement

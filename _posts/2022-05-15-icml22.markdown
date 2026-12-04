@@ -1,14 +1,22 @@
 ---
 layout: post
-title:  "Flow-Guided Sparse Transformer for Video Deblurring"
+title: "Flow-Guided Sparse Transformer for Video Deblurring"
 date:   2022-05-15 08:00:00 +00:00
 image: /images/FGST.png
 categories: research
+published: true
+thumbnail: assets/home/papers/fgst.webp
+preview_gif: assets/home/papers/fgst.gif
+preview_video: assets/home/papers/fgst.mp4
+preview_size: [768, 432]
+preview_alt: "A blurry frame compared with the restored frame in the video deblurring demo."
+conference: ICML
+short_name: FGST
+code: https://github.com/linjing7/VR-Baseline
 author: "Yuanhao Cai"
 venue: "International Conference on Machine Learning (ICML)"
-paper: https://arxiv.org/pdf/2201.01893.pdf
-project: https://github.com/linjing7/VR-Baseline
+paper: https://proceedings.mlr.press/v162/lin22a.html
 bibtex: /bibtex/fgst.txt
-authors: Jing Lin *, <strong>Yuanhao Cai *</strong>, Xiaowan Hu, <a href="https://www.sigs.tsinghua.edu.cn/whq/">Haoqian Wang</a>, <a href="https://scholar.google.com.hk/citations?hl=zh-CN&user=JPUwfAMAAAAJ">Youliang Yan</a>, <a href="https://scholar.google.com.hk/citations?hl=zh-CN&user=0ua28KoAAAAJ">Xueyi Zou</a>, <a href="https://henghuiding.github.io/">Henghui Ding</a>, <a href="https://yulunzhang.com/">Yulun Zhang</a>, <a href="http://people.ee.ethz.ch/~timofter/">Radu Timofte</a>, <a href="https://ee.ethz.ch/the-department/faculty/professors/person-detail.OTAyMzM=.TGlzdC80MTEsMTA1ODA0MjU5.html">Luc Van Gool</a>
+authors: <a href="https://jinglin7.github.io/">Jing Lin<sup>*</sup></a>, <strong>Yuanhao Cai<sup>*</sup></strong>, Xiaowan Hu, <a href="https://scholar.google.com/citations?user=eldgnIYAAAAJ&amp;hl=zh-CN">Haoqian Wang</a>, <a href="https://scholar.google.com.hk/citations?hl=zh-CN&amp;user=JPUwfAMAAAAJ">Youliang Yan</a>, <a href="https://scholar.google.com.hk/citations?hl=zh-CN&amp;user=0ua28KoAAAAJ">Xueyi Zou</a>, <a href="https://henghuiding.github.io/">Henghui Ding</a>, <a href="https://yulunzhang.com/">Yulun Zhang</a>, <a href="http://people.ee.ethz.ch/~timofter/">Radu Timofte</a>, <a href="https://ee.ethz.ch/the-department/faculty/professors/person-detail.OTAyMzM=.TGlzdC80MTEsMTA1ODA0MjU5.html">Luc Van Gool</a>
 ---
 The first Transformer-based method for video deblurring

@@ -1,0 +1,24 @@
+CVPR:
+  name: IEEE/CVF Conference on Computer Vision and Pattern Recognition
+  editions:
+    "2022": cvpr-2022
+    "2024": cvpr-2024
+    "2026": cvpr-2026
+ECCV:
+  name: European Conference on Computer Vision
+  editions:
+    "2020": eccv-2020
+    "2022": eccv-2022
+    "2024": eccv-2024
+    "2026": eccv-2026
+ICCV:
+  name: IEEE/CVF International Conference on Computer Vision
+  editions:
+    "2023": iccv-2023
+    "2025": iccv-2025
+ICML:
+  name: International Conference on Machine Learning
+  icon: icml
+NeurIPS:
+  name: Conference on Neural Information Processing Systems
+  icon: neurips

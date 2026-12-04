@@ -1,19 +1,30 @@
 ---
 layout: post
-title:  "HDR-GS: Efficient High Dynamic Range Novel View Synthesis at 1000x Speed via Gaussian Splatting"
+title: "HDR-GS: Efficient High Dynamic Range Novel View Synthesis at 1000x Speed via Gaussian Splatting"
 date:   2024-05-27 08:00:00 +00:00
 image: /images/hdr_gs.gif
 categories: research
+published: true
+homepage_role: first
+thumbnail: assets/home/papers/hdr-gs.webp
+preview_gif: assets/home/papers/hdr-gs.gif
+preview_video: assets/home/papers/hdr-gs.mp4
+preview_size: [400, 300]
+preview_alt: "HDR-GS renders a reconstructed indoor scene under changing exposure."
+demo: https://huggingface.co/spaces/CaiYuanhao/HDR-GS
+conference: NeurIPS
+short_name: HDR-GS
+code: https://github.com/caiyuanhao1998/HDR-GS
 author: "Yuanhao Cai"
 venue: "Advances in Neural Information Processing Systems (NeurIPS)"
-paper: https://arxiv.org/pdf/2405.15125
-project: https://github.com/caiyuanhao1998/HDR-GS
+paper: https://papers.nips.cc/paper_files/paper/2024/hash/7e83fd2ff7ae58485d418685521c9608-Abstract-Conference.html
+project: https://caiyuanhao1998.github.io/project/HDR-GS/
 media_AK: https://x.com/_akhaliq/status/1794921228462923925?s=46
 media_MrNeRF: https://x.com/janusch_patas/status/1794932286397489222?s=46
 zhihu: https://zhuanlan.zhihu.com/p/10016024329
 leaderboard: https://paperswithcode.com/sota/novel-view-synthesis-on-hdr-gs
 video: https://www.youtube.com/watch?v=wtU7Kcwe7ck
 bibtex: /bibtex/hdr_gs.txt
-authors: <strong>Yuanhao Cai </strong>, <a href="https://scholar.google.com/citations?user=ucb6UssAAAAJ&hl=en">Zihao Xiao</a>, <a href="https://yixunliang.github.io/">Yixun Liang</a>, <a href="https://minghanqin.github.io/">Minghan Qin</a>, <a href="https://yulunzhang.com/">Yulun Zhang</a>, <a href="https://english.seiee.sjtu.edu.cn/english/detail/842_802.htm">Xiaokang Yang</a>, <a href="https://www.cs.jhu.edu/~yyliu/">Yaoyao Liu</a>,  <a href="https://www.cs.jhu.edu/~ayuille/">Alan Yuille</a>
+authors: <strong>Yuanhao Cai</strong>, <a href="https://scholar.google.com/citations?user=ucb6UssAAAAJ&amp;hl=en">Zihao Xiao</a>, <a href="https://yixunliang.github.io/">Yixun Liang</a>, <a href="https://minghanqin.github.io/">Minghan Qin</a>, <a href="https://yulunzhang.com/">Yulun Zhang</a>, <a href="https://english.seiee.sjtu.edu.cn/english/detail/842_802.htm">Xiaokang Yang</a>, <a href="https://www.cs.jhu.edu/~yyliu/">Yaoyao Liu</a>, <a href="https://www.cs.jhu.edu/~ayuille/">Alan Yuille</a>
 ---
 The first 3D Gaussian splatting-based method for high dynamic range imaging

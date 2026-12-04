@@ -1,0 +1,18 @@
+- field: paper
+  label: Paper
+  icon: badges/paper.svg
+- field: meta_ai_report
+  label: Meta AI Report
+  icon: institutions/meta.svg
+- field: project
+  label: Project Page
+  icon: badges/project.svg
+- field: demo
+  label: Online Demo
+  icon: badges/huggingface.svg
+- field: video
+  label: Video
+  icon: badges/video.svg
+- field: bibtex
+  label: BibTeX
+  icon: badges/bibtex.svg

@@ -1,0 +1,14 @@
+<div class="paper-list">
+  {% for paper in include.papers %}
+    <article class="paper" id="paper-{{ paper.short_name | slugify }}">
+      {% include paper-preview.html paper=paper root="" %}
+      <div class="paper-info">
+        {% assign year = paper.date | date: "%Y" %}
+        {% include conference.html name=paper.conference year=year presentation=paper.presentation badges=paper.venue_badges root="" %}
+        <h4><a href="{{ paper.paper | escape }}">{{ paper.title | escape }}</a></h4>
+        <p class="authors">{{ paper.authors }}</p>
+        {% include paper-badges.html paper=paper root="" %}
+      </div>
+    </article>
+  {% endfor %}
+</div>

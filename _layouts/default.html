@@ -1,212 +1,74 @@
-<!DOCTYPE HTML>
+<!doctype html>
 <html lang="en">
-
 <head>
-  <title>{{ site.name }}</title>
-
-  <meta content="text/html; charset=utf-8" http-equiv="Content-Type">
-
-  <meta name="author" content="{{ site.name }}" />
+  <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-
-  <link rel="stylesheet" type="text/css" href="{{ site.baseurl }}/style.css" />
-  <link rel="canonical" href="{{ page.url | replace:'index.html','' | prepend: site.baseurl | prepend: site.url }}">
-  <link href="https://fonts.googleapis.com/css?family=Lato:400,700,400italic,700italic" rel="stylesheet" type="text/css">
-
+  <meta name="author" content="Yuanhao Cai">
+  <meta name="description" content="Yuanhao Cai is a research scientist at ByteDance Seed in San Jose. He works on Seedream pretraining and studies multimodal understanding and generation.">
+  <title>{% if page.title %}{{ page.title | escape }} · {% endif %}Yuanhao Cai</title>
+  <link rel="canonical" href="{{ page.url | replace: 'index.html', '' | absolute_url }}">
+  {% assign home_path = '' %}
+  {% if page.url != '/' and page.url != '/index.html' %}{% assign home_path = '/' | relative_url %}{% endif %}
+  {% assign asset_version = site.time | date: '%s%6N' %}
+  <link rel="stylesheet" href="{{ home_path }}assets/home/home.css?v={{ asset_version }}">
+  <style>{% include profile.css %}</style>
+  <script defer src="{{ home_path }}assets/home/home.js?v={{ asset_version }}"></script>
+  <script defer src="{{ home_path }}assets/home/profile-stats.js?v={{ asset_version }}"></script>
+  <script defer src="{{ home_path }}assets/home/visitor-globe.js?v={{ asset_version }}"></script>
+  <script defer src="{{ home_path }}assets/home/publication-stats.js?v={{ asset_version }}"></script>
 </head>
-
-
-
 <body>
-  <table style="width:100%;max-width:1000px;border:0px;border-spacing:0px;border-collapse:separate;margin-right:auto;margin-left:auto;">
-    <tr style="padding:0px">
-      <td style="padding:0px">
-        <table style="width:100%;border:0px;border-spacing:0px;border-collapse:separate;margin-right:auto;margin-left:auto;">
-          <tr style="padding:0px">
-            <td style="padding:2.5%;width:65%;vertical-align:middle">
-              <h1>
-                Yuanhao Cai
-              </h1>
-              <p>I received my PhD degree from the department of <a href="https://www.cs.jhu.edu/">Computer Science</a>, <a href="https://www.jhu.edu/">Johns Hopkins University</a> in 2026, advised by <a href="https://en.wikipedia.org/wiki/Bloomberg_Distinguished_Professorships">Bloomberg Distinguished Professor</a>
-                <a href="https://www.cs.jhu.edu/~ayuille/"> Dr. Alan Yuille</a>.
-                Previously, I received my MSE and BSE degrees from <a href="https://www.tsinghua.edu.cn/en/">Tsinghua University</a> in 2023 and 2020. My master advisor is prof. <a href="https://scholar.google.com/citations?user=eldgnIYAAAAJ&hl=zh-CN">Haoqian Wang</a>.
-                During my study in Tsinghua University, I spent a good time with prof. <a href="https://yulunzhang.com/">Yulun Zhang</a>, prof. <a href="https://en.westlake.edu.cn/faculty/xin-yuan.html">Xin Yuan</a>, prof. <a href="https://www.informatik.uni-wuerzburg.de/computervision/">Radu Timofte</a>, 
-                and prof. <a href="https://ee.ethz.ch/the-department/faculty/professors/person-detail.OTAyMzM=.TGlzdC80MTEsMTA1ODA0MjU5.html">Luc Van Gool</a>. I interned in Adobe Research (2024 - 2025) and Meta Superintelligence Labs (2025 - 2026).
-              </p>
-              <p style="text-align:center">
-                <a href="https://github.com/caiyuanhao1998">GitHub</a> &nbsp;/&nbsp;
-                <a href="https://scholar.google.com/citations?user=3YozQwcAAAAJ&hl=en">Google Scholar</a> &nbsp;/&nbsp;
-                <a href="https://www.linkedin.com/in/yuanhao-cai-b8463b297/">Linkdin</a> &nbsp;/&nbsp;
-                <a href="https://www.zhihu.com/people/cyh-28-29">ZhiHu</a> 
-              </p>
-              <p>I am open to any opportunities of collaboration. Please feel free to contact me if you are interested.
-              </p>
-            </td>
-            <td style="padding:2.5%;width:35%;max-width:35%">
-              <img style="width:100%;max-width:100%" alt="self photo" src="images/avatar_2026_04_01.jpg"/>
-            </td>
-          </tr>
-        </table>
-
-        <table style="width:100%;border:0px;border-spacing:0px;border-collapse:separate;margin-right:auto;margin-left:auto;">
-          <h2>Honor and Award</h2>
-          <tr style="padding:0px">
-            <td style="padding:2.5%;vertical-align:left">
-              <p>
-                <a href="images/top2_2026.jpg">Stanford/Elsevier World’s Top 2% Scientists</a>, 2026
-              </p>
-              <p>
-                <a href="https://research.elamur.ai/free/en/venues/ieee-cvf-international-conference-on-computer-vision-iccv/2023/">ICCV 2023 Top-10 Most Cited Paper</a> (<em>Retinexformer</em>, ranked 6th), 2026
-              </p>
-              <p>
-                <a href="images/top2_scientist.jpg">Stanford/Elsevier World’s Top 2% Scientists</a>, 2025
-              </p>
-              <p>
-                <a href="images/AI4CC_best_paper.png">Best Paper Award</a> of <a href="https://ai4cc.net/">AI4CC Workshop</a> at CVPR, 2025
-              </p>
-              <p>
-                Runner-up Award of <a href="https://codalab.lisn.upsaclay.fr/competitions/17640">NTIRE Low Light Enhancement Challenge</a> at CVPR, 2024
-              </p>
-              <p>
-                <a href="images/cvpr24_outstanding_reviewers.jpg">Outstanding Reviewer Award</a> at CVPR, 2024
-              </p>
-              <p>
-                <a href="https://iclr.cc/Conferences/2024/Reviewers#outstanding-reviewers">Outstanding Reviewer Award</a> at ICLR, 2024
-              </p>
-              <p>
-                Excellent Graduate of <a href="https://www.tsinghua.edu.cn/">Tsinghua University</a>, 2023
-              </p>
-              <p>
-                Excellent Master Thesis Award, <a href="https://www.tsinghua.edu.cn/">Tsinghua University</a>, 2023
-              </p>
-              <p>
-                <a href="https://cvpr2023.thecvf.com/Conferences/2023/OutstandingReviewers">Outstanding Reviewer Award</a> at CVPR, 2023
-              </p>
-              <p>
-                <a href="images/Top_Talented.pdf">Top-10 Talented Graduate Student Finalist</a>, <a href="https://www.tsinghua.edu.cn/">Tsinghua University</a>, 2022
-              </p>
-              <p>
-                National Scholarship, <a href="https://www.tsinghua.edu.cn/">Tsinghua University</a>, 2022
-              </p>
-              <p>
-                Winner of <a href="https://codalab.lisn.upsaclay.fr/competitions/721">NTIRE Spectral Reconstruction Challenge</a> at CVPR, 2022
-              </p>
-              <p>
-                National Scholarship, <a href="https://www.tsinghua.edu.cn/">Tsinghua University</a>, 2021
-              </p>
-              <p>
-                Winner of <a href="https://cocodataset.org/workshop/coco-lvis-eccv-2020.html">COCO Keypoint Detection Challenge</a> at ECCV, 2020
-              </p>
-              <p>
-                Winner of <a href="https://cocodataset.org/workshop/coco-mapillary-iccv-2019.html">COCO Keypoint Detection Challenge</a> at ICCV, 2019
-              </p>
-              <p>
-                Best Paper Award of <a href="https://cocodataset.org/workshop/coco-mapillary-iccv-2019.html">Joint COCO and Mapillary Recognition Challenge Workshop</a> at ICCV, 2019
-              </p>
-              <p>
-                2nd Place of AdultSize Drop-In Challenge at <a href="https://2019.robocup.org/">RoboCup World Final</a>, 2019
-              </p>
-              <p>
-                2nd Place of AdultSize Technical Challenge at <a href="https://2019.robocup.org/">RoboCup World Final</a>, 2019
-              </p>
-              <p>
-                3rd Place of AdultSize Soccer Competition at <a href="https://2019.robocup.org/">RoboCup World Final</a>, 2019
-              </p>
-              <p>
-                Learning Progress Scholarship, <a href="https://www.tsinghua.edu.cn/">Tsinghua University</a>, 2019
-              </p>
-              <p>
-                Science and Technology Innovation Excellence Scholarship, <a href="https://www.tsinghua.edu.cn/">Tsinghua University</a>, 2019
-              </p>
-            </td>
-          </tr>
-        </table>
-
-        <table style="width:100%;border:0px;border-spacing:0px;border-collapse:separate;margin-right:auto;margin-left:auto;">
-          <h2>Publication</h2>   ( * = Equal Contribution, † = Corresponding Author)
-          <br>
-          <br>
-          <br>
-          {% for post in site.posts %}
-          {% for cat in post.categories %}
-          {% if cat == 'research' %}
-          <tr>
-            <td style="padding:0.1%;width:30%;vertical-align:middle;min-width:120px">
-              <img src="{{post.image}}"
-                   alt="{{ post.image_alt | default: 'project image' | escape }}"
-                   {% if post.image_width and post.image_height %}
-                   width="{{post.image_width}}" height="{{post.image_height}}"
-                   loading="lazy" decoding="async"
-                   {% endif %}
-                   style="width:100%; height:auto; object-fit:contain;" />
-            </td>
-            <td style="padding:2.5%;width:70%;vertical-align:middle">
-              <h3>{{post.title}}</h3>
-              <br>
-              <br>
-              {{post.authors}}
-
-              <br>
-              <em>{{post.venue}}</em>, {{ post.date | date: "%Y" }}
-              <br>
-              {% if post.paper %}
-              <a href="{{post.paper}}">paper</a>
-              {% endif %}
-              {% if post.project %}
-              / <a href="{{post.project}}">project</a>
-              {% endif %}
-              {% if post.video %}
-              / <a href="{{post.video}}">video</a> 
-              {% endif %}
-              {% if post.zhihu %}
-              / <a href="{{post.zhihu}}">zhihu</a>
-              {% endif %}
-              {% if post.leaderboard %}
-              / <a href="{{post.leaderboard}}">leaderboard</a>
-              {% endif %}
-              {% if post.media_AK %}
-              / <a href="{{post.media_AK}}">media (AK)</a>
-              {% endif %}
-              {% if post.media_MrNeRF %}
-              / <a href="{{post.media_MrNeRF}}">media (MrNeRF)</a>
-              {% endif %}
-              {% if post.bibtex %}
-              / <a href="{{post.bibtex}}">bibtex</a>
-              {% endif %}
-              <p></p>
-              {{ post.excerpt }}
-            </td>
-          </tr>
-          {% endif %}
-          {% endfor %}
-          {% endfor %}
-        </table>
-        
-        <br>
-        <br>
-
-         <table style="width:100%;border:0px;border-spacing:0px;border-collapse:separate;margin-right:auto;margin-left:auto;">
-          <h2>Academic Service</h2>
-          <tr style="padding:0px">
-            <td style="padding:2.5%;vertical-align:left">
-              <p>
-                Area Chair: CVPR 2027
-              </p>
-              <p>
-                Conference Reviewer: CVPR, ECCV, ICCV, NeurIPS, ICML, ICLR, AAAI, IJCAI, ACM MM, etc.
-              </p>
-              <p>
-                Journal Reviewer: TPAMI, IJCV, TIP, TNNLS, Pattern Recognition, etc.
-              </p>
-            </td>
-          </tr>
-        </table>
-        
-        <br>
-      </td>
-    </tr>
-  </table>
+  <a class="skip-link" href="#main-content">Skip to content</a>
+  <header class="masthead">
+    <div class="masthead-inner">
+      <button class="menu-toggle" type="button" aria-controls="site-nav" aria-expanded="false" hidden>
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+        Menu
+      </button>
+      <nav id="site-nav" aria-label="Main navigation">
+        {% assign sections = 'About,News,Products,Publications,Education,Awards,Workshops,Services' | split: ',' %}
+        {% for section in sections %}
+          <a href="{{ home_path }}#{{ section | downcase }}">{{ section }}</a>
+        {% endfor %}
+      </nav>
+    </div>
+  </header>
+  <div class="page-shell">
+    <aside class="profile" aria-labelledby="profile-name">
+      <img class="portrait" src="{{ home_path }}{{ site.avatar }}?v={{ asset_version }}" width="253" height="256" alt="Yuanhao Cai">
+      {% assign name_tag = 'p' %}{% if home_path == '' %}{% assign name_tag = 'h1' %}{% endif %}
+      <{{ name_tag }} id="profile-name" class="profile-name">Yuanhao Cai  <span aria-hidden="true">·</span> <span lang="zh-Hans">『 蔡元昊 』</span></{{ name_tag }}>
+      <ul class="profile-badges" aria-label="Contact and profiles" data-snapshot-date="{{ site.data.profile_badges.snapshot_date }}">
+        {% for badge in site.data.profile_badges.links %}
+          <li{% unless badge.value %} class="social-link"{% endunless %}>
+            <a class="profile-badge badge-{{ badge.id }}" href="{{ badge.href | escape }}"
+               {% if badge.live %}data-metric="{{ badge.id }}" data-scope="{{ badge.description | escape }}"{% endif %}
+               title="{{ badge.description | escape }}{% if badge.live %} · Saved {{ site.data.profile_badges.snapshot_date }}{% endif %}">
+              <span class="badge-label"><img src="{{ home_path }}assets/home/badges/{{ badge.id }}.{{ badge.icon_format | default: 'svg' }}?v={{ asset_version }}" alt="" width="14" height="14">{{ badge.label }}</span>
+              {% if badge.value %}<span class="badge-value">{{ badge.value | escape }}</span>{% endif %}
+            </a>
+          </li>
+        {% endfor %}
+      </ul>
+      {% assign visitor_host = site.url | split: '://' | last | split: '/' | first %}
+      <figure class="visitor-globe" id="visitors" data-site="{{ site.url | escape }}">
+        <div class="globe-stage">
+          <img class="globe-poster" src="{{ home_path }}assets/home/visitor-globe.webp?v={{ asset_version }}" width="360" height="360" alt="">
+          <canvas width="360" height="360" aria-hidden="true" hidden></canvas>
+          <button class="globe-toggle" type="button" aria-label="Pause globe rotation" title="Pause globe rotation" hidden></button>
+        </div>
+        <figcaption>
+          <a href="https://librecounter.org/{{ visitor_host }}/show?days=36500" title="View traffic by country on LibreCounter">
+            Worldwide page views <strong class="visitor-count">—</strong>
+          </a>
+          <small class="visitor-top-country" hidden></small>
+          <small class="visitor-density" hidden>Larger, darker dots show more views.</small>
+          <small class="preview-views" title="Local page loads in this browser" hidden>Local preview views <strong></strong></small>
+        </figcaption>
+      </figure>
+    </aside>
+    <main id="main-content">{{ content }}</main>
+  </div>
+  <footer><div class="footer-inner"><span>Yuanhao Cai</span><a href="{{ home_path }}#about">Back to top</a></div></footer>
 </body>
-
 </html>
-

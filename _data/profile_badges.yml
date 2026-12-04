@@ -1,0 +1,40 @@
+# Local values remain readable when the live sources are unavailable.
+snapshot_date: "2026-12-03"
+links:
+  - id: linkedin
+    label: LinkedIn
+    href: https://www.linkedin.com/in/yuanhao-cai-b8463b297/
+    description: Yuanhao Cai on LinkedIn
+  - id: zhihu
+    label: Zhihu
+    icon_format: png
+    href: https://www.zhihu.com/people/cyh-28-29
+    description: Yuanhao Cai on Zhihu
+  - id: xiaohongshu
+    label: RedNote
+    icon_format: png
+    href: https://www.rednote.com/user/profile/5eba0cf70000000001007570?xsec_token=ABWdvSMRe3xx1BNPgjNdRsjjD2b3hhzp7uAObfPELsbdM%3D&xsec_source=pc_search
+    description: Yuanhao Cai on RedNote
+  - id: gmail
+    label: Email
+    value: caiyuanhao1998@gmail.com
+    href: mailto:caiyuanhao1998@gmail.com
+    description: Email Yuanhao Cai
+  - id: scholar
+    label: Google Scholar
+    value: "6560 citations"
+    href: https://scholar.google.com/citations?user=3YozQwcAAAAJ&hl=en
+    description: All-time citations on Google Scholar
+    live: true
+  - id: huggingface
+    label: Hugging Face
+    value: "110k downloads"
+    href: https://huggingface.co/CaiYuanhao
+    description: All-time downloads of my public Hugging Face models and datasets
+    live: true
+  - id: github
+    label: GitHub
+    value: "7586 stars"
+    href: https://github.com/caiyuanhao1998
+    description: Total stars on public repositories I own or collaborate on
+    live: true

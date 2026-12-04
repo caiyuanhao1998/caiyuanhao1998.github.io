@@ -1,0 +1,81 @@
+- year: 2026
+  title: '<a href="images/top2_2026.jpg">Stanford/Elsevier World’s Top 2% Scientists</a>'
+  gallery_order: 6
+  caption: World’s Top 2% Scientists
+  event: Stanford/Elsevier
+  thumbnail: top2-2026
+  certificate: images/top2_2026.jpg
+- year: 2026
+  title: '<em>Retinexformer</em> ranked seventh among the <a href="https://openalex.org/works?filter=parent_works.id:w4390874170&amp;sort=cited_by_count:desc&amp;page=1">most cited ICCV 2023 papers</a>.'
+- year: 2025
+  title: '<a href="images/top2_scientist.jpg">Stanford/Elsevier World’s Top 2% Scientists</a>'
+  gallery_order: 5
+  caption: World’s Top 2% Scientists
+  event: Stanford/Elsevier
+  thumbnail: top2-2025
+  certificate: images/top2_scientist.jpg
+- year: 2025
+  title: '<a href="images/AI4CC_best_paper.png">Best Paper Award</a>, <a href="https://ai4cc.net/">AI for Content Creation Workshop</a> at CVPR'
+- year: 2024
+  title: 'Runner-up, <a href="https://codalab.lisn.upsaclay.fr/competitions/17640">NTIRE Low Light Enhancement Challenge</a> at CVPR'
+- year: 2024
+  title: '<a href="images/cvpr24_outstanding_reviewers.jpg">Outstanding Reviewer Award</a> at CVPR'
+- year: 2024
+  title: '<a href="https://iclr.cc/Conferences/2024/Reviewers#outstanding-reviewers">Outstanding Reviewer Award</a> at ICLR'
+- year: 2023
+  title: Excellent Graduate
+  tsinghua: true
+- year: 2023
+  title: Excellent Master’s Thesis Award
+  tsinghua: true
+- year: 2023
+  title: '<a href="https://cvpr2023.thecvf.com/Conferences/2023/OutstandingReviewers">Outstanding Reviewer Award</a> at CVPR'
+- year: 2022
+  title: '<a href="images/Top_Talented.pdf">Top-10 Talented Graduate Student Finalist</a>'
+  tsinghua: true
+- year: 2022
+  title: 'Winner of <a href="https://codalab.lisn.upsaclay.fr/competitions/721">NTIRE Spectral Reconstruction Challenge</a> at CVPR'
+  gallery_order: 4
+  caption: NTIRE Winner
+  event: CVPR
+  thumbnail: ntire-2022
+  certificate: assets/home/awards/ntire-2022-winner.pdf
+- year: 2022
+  title: National Scholarship
+  tsinghua: true
+- year: 2021
+  title: National Scholarship
+  tsinghua: true
+- year: 2020
+  title: 'Winner of <a href="https://cocodataset.org/workshop/coco-lvis-eccv-2020.html">COCO Keypoint Detection Challenge</a> at ECCV'
+  gallery_order: 2
+  caption: COCO Keypoint Detection Winner
+  event: ECCV
+  thumbnail: coco-2020
+  certificate: assets/home/awards/coco-2020.png
+- year: 2019
+  title: 'Winner of <a href="https://cocodataset.org/workshop/coco-mapillary-iccv-2019.html">COCO Keypoint Detection Challenge</a> at ICCV'
+  gallery_order: 1
+  caption: COCO Keypoint Detection Winner
+  event: ICCV
+  thumbnail: coco-2019
+  certificate: assets/home/awards/coco-2019.png
+- year: 2019
+  title: 'Best Paper Award, <a href="https://cocodataset.org/workshop/coco-mapillary-iccv-2019.html">Joint COCO and Mapillary Recognition Challenge Workshop</a> at ICCV'
+  gallery_order: 3
+  caption: COCO + Mapillary Best Paper
+  event: ICCV
+  thumbnail: coco-2019-best-paper
+  certificate: assets/home/awards/coco-2019-best-paper.png
+- year: 2019
+  title: 'Second place, AdultSize Drop-In Challenge at the <a href="https://2019.robocup.org/">RoboCup World Final</a>'
+- year: 2019
+  title: 'Second place, AdultSize Technical Challenge at the <a href="https://2019.robocup.org/">RoboCup World Final</a>'
+- year: 2019
+  title: 'Third place, AdultSize Soccer Competition at the <a href="https://2019.robocup.org/">RoboCup World Final</a>'
+- year: 2019
+  title: Learning Progress Scholarship
+  tsinghua: true
+- year: 2019
+  title: Science and Technology Innovation Excellence Scholarship
+  tsinghua: true

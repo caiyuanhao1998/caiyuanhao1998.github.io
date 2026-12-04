@@ -1,15 +1,24 @@
 ---
 layout: post
-title:  "Coarse-to-Fine Sparse Transformer for Hyperspectral Image Reconstruction"
+title: "Coarse-to-Fine Sparse Transformer for Hyperspectral Image Reconstruction"
 date:   2022-05-16 08:00:00 +00:00
 image: /images/CST.png
 categories: research
+published: true
+thumbnail: assets/home/papers/cst.webp
+preview_gif: assets/home/papers/cst.gif
+preview_video: assets/home/papers/cst.mp4
+preview_size: [640, 352]
+preview_alt: "The reference image and four spectral bands reconstructed by CST-L."
+demo: https://huggingface.co/spaces/CaiYuanhao/MST
+conference: ECCV
+short_name: CST
+code: https://github.com/caiyuanhao1998/MST
 author: "Yuanhao Cai"
 venue: "European Conference on Computer Vision (ECCV)"
-paper: https://arxiv.org/pdf/2203.04845.pdf
-project: https://github.com/caiyuanhao1998/MST
+paper: https://www.ecva.net/papers/eccv_2022/papers_ECCV/html/357_ECCV_2022_paper.php
 zhihu: https://zhuanlan.zhihu.com/p/544979161
 bibtex: /bibtex/cst.txt
-authors: <strong>Yuanhao Cai *</strong>, Jing Lin *, Xiaowan Hu, <a href="https://www.sigs.tsinghua.edu.cn/whq/">Haoqian Wang</a>, <a href="https://www.bell-labs.com/about/researcher-profiles/xyuan/">Xin Yuan</a>,  <a href="https://yulunzhang.com/">Yulun Zhang</a>, <a href="http://people.ee.ethz.ch/~timofter/">Radu Timofte</a>, <a href="https://ee.ethz.ch/the-department/faculty/professors/person-detail.OTAyMzM=.TGlzdC80MTEsMTA1ODA0MjU5.html">Luc Van Gool</a>
+authors: <strong>Yuanhao Cai<sup>*</sup></strong>, <a href="https://jinglin7.github.io/">Jing Lin<sup>*</sup></a>, Xiaowan Hu, <a href="https://scholar.google.com/citations?user=eldgnIYAAAAJ&amp;hl=zh-CN">Haoqian Wang</a>, <a href="https://en.westlake.edu.cn/faculty/xin-yuan.html">Xin Yuan</a>, <a href="https://yulunzhang.com/">Yulun Zhang</a>, <a href="http://people.ee.ethz.ch/~timofter/">Radu Timofte</a>, <a href="https://ee.ethz.ch/the-department/faculty/professors/person-detail.OTAyMzM=.TGlzdC80MTEsMTA1ODA0MjU5.html">Luc Van Gool</a>
 ---
 A novel SOTA Transformer-based method for hyperspectral image reconstruction

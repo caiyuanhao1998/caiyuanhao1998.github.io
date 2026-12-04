@@ -1,0 +1,167 @@
+---
+layout: default
+---
+<section id="about" aria-labelledby="about-title">
+  <h2 id="about-title">About</h2>
+  <p>I’m a research scientist at {% include institution.html id="seed" %} in San Jose, where I work on Seedream pretraining. My research focuses on multimodal understanding and generation.</p>
+  <p>I earned my Ph.D. in computer science at {% include institution.html id="jhu" %} in 2026 under the supervision of Alan Yuille. I received my master’s degree in 2023 and my bachelor’s degree in 2020, both from {% include institution.html id="tsinghua" %}.</p>
+  <p>I previously interned at {% include institution.html id="meta" %} (GenAI Emu and Movie Gen Team) and {% include institution.html id="adobe" %}.</p>
+</section>
+
+<section id="news" aria-labelledby="news-title">
+  <h2 id="news-title">News</h2>
+  <ul class="dated-list scroll-list news-list" tabindex="0" aria-labelledby="news-title">
+    <li><time datetime="2027">2027</time><span>I will serve as an Area Chair for CVPR 2027.</span></li>
+    <li><time datetime="2026-11">Nov 2026</time><span>We released <a href="#seedream">Seedream 5.5</a>, with support for multi-turn image editing.</span></li>
+    <li><time datetime="2026-09">Sep 2026</time><span>I joined {% include institution.html id="seed" %} as a research scientist.</span></li>
+    <li><time datetime="2026-07">Jul 2026</time><span>I completed my Ph.D. at {% include institution.html id="jhu" %}.</span></li>
+    <li><time datetime="2026-06">Jun 2026</time><span>We held the <a href="#workshops">second HiGen workshop</a> at CVPR in Denver.</span></li>
+  </ul>
+</section>
+
+<section id="products" aria-labelledby="product-title">
+  <h2 id="product-title"><span id="product">Products</span></h2>
+  <div class="products">
+    {% for product in site.data.products %}
+      <article class="product" id="{{ product.id }}">
+        <div class="clip">
+          {% include product-video.html product=product defer_source=true %}
+          <noscript>{% include product-video.html product=product %}</noscript>
+        </div>
+        <div class="product-meta"><span>{{ product.organization }}</span><span>{{ product.years }}</span></div>
+        <h3>{{ product.title | escape }}</h3>
+        <p>{{ product.description }}</p>
+        {% if product.rankings %}
+          <div class="product-rankings" role="group" aria-label="{{ product.organization | escape }} rankings among {{ product.ranking_group | escape }}">
+            {% for platform in product.rankings %}
+              <span>
+                {% capture platform_label %}<img src="assets/home/badges/{{ platform.icon | escape }}" width="17" height="17" alt=""> <strong>{{ platform.label | default: platform.name | escape }}</strong>{% endcapture %}
+                {% if platform.url %}<a href="{{ platform.url | escape }}" aria-label="{{ platform.name | escape }}">{{ platform_label }}</a>{% endif %}
+                {% for board in platform.boards %}
+                  {% capture rank_label %}{{ platform.name }} · {{ board.task }} · {{ product.organization }} #{{ board.rank }} among {{ product.ranking_group }}{% endcapture %}
+                  <a href="{{ board.url | escape }}" aria-label="{{ rank_label | escape }}" title="{{ rank_label | escape }}">
+                    {% if forloop.first and platform.url == nil %}{{ platform_label }}{% endif %}
+                    {{ board.label | escape }} <b>#{{ board.rank }}</b>
+                  </a>
+                {% endfor %}
+              </span>
+            {% endfor %}
+            {% if product.ranking_award %}
+              <a class="ranking-award" href="{{ product.ranking_award.url | escape }}">
+                <span aria-hidden="true">🏆</span> {{ product.ranking_award.label | escape }}
+              </a>
+            {% endif %}
+          </div>
+        {% endif %}
+        <div class="resource-links">
+          {% for resource in product.links %}<a href="{{ resource.url | escape }}">{{ resource.label }}</a>{% endfor %}
+          {% if product.rankings_checked %}
+            <small class="rankings-date">As of <time datetime="{{ product.rankings_checked | escape }}">{{ product.rankings_checked | date: "%b %-d, %Y" }}</time></small>
+          {% endif %}
+        </div>
+      </article>
+    {% endfor %}
+  </div>
+</section>
+
+{% assign first_author = site.posts | where: 'homepage_role', 'first' %}
+{% assign corresponding = site.posts | where: 'homepage_role', 'sole-corresponding' %}
+<section id="publications" aria-labelledby="publications-title">
+  <div class="section-heading">
+    <h2 id="publications-title">Publications</h2>
+    <a href="https://scholar.google.com/citations?user=3YozQwcAAAAJ&amp;hl=en">
+      <img src="assets/home/badges/scholar.svg" width="16" height="16" alt="">Full list on Google Scholar
+    </a>
+  </div>
+  <nav class="paper-jumps" aria-label="Publication groups">
+    <a href="#first-author">First author <span>{{ first_author.size }}</span></a>
+    <a href="#sole-corresponding">Sole corresponding author <span>{{ corresponding.size }}</span></a>
+  </nav>
+  <div class="paper-group" id="first-author">
+    <h3>First-author papers</h3>
+    {% include publication-list.html papers=first_author %}
+  </div>
+  <div class="paper-group" id="sole-corresponding">
+    <h3>Sole corresponding-author papers</h3>
+    <p class="group-note">A dagger (†) marks my role as the sole corresponding author.</p>
+    {% include publication-list.html papers=corresponding %}
+  </div>
+</section>
+
+<section id="education" aria-labelledby="education-title">
+  <h2 id="education-title">Education</h2>
+  <ul class="records education-list">
+    {% for entry in site.data.education %}
+      {% assign school = site.data.institutions[entry.school] %}
+      <li>
+        <a class="education-logo" href="{{ school.website | escape }}">
+          <img src="assets/home/institutions/{{ school.large_icon | default: school.icon }}" width="72" height="72" alt="Visit {{ school.name | escape }}">
+        </a>
+        <div>
+          <span class="period">{{ entry.period }}</span>
+          <h3>{{ school.name | escape }}</h3>
+          <p>{{ entry.degree | escape }}</p>
+          {% if entry.honors %}{{ entry.honors | escape | markdownify }}{% endif %}
+        </div>
+      </li>
+    {% endfor %}
+  </ul>
+</section>
+
+<section id="awards" aria-labelledby="awards-title">
+  <h2 id="awards-title">Awards</h2>
+  <ul class="dated-list scroll-list award-list" tabindex="0" aria-labelledby="awards-title">
+    {% for award in site.data.awards %}
+      <li><time datetime="{{ award.year }}">{{ award.year }}</time><span>{{ award.title }}{% if award.tsinghua %}, {% include institution.html id="tsinghua" url="https://www.tsinghua.edu.cn/" %}{% endif %}</span></li>
+    {% endfor %}
+  </ul>
+  {% assign certificates = site.data.awards | where_exp: "award", "award.gallery_order" | sort: "gallery_order" %}
+  <ul class="award-gallery" id="award-certificates" aria-label="Award certificates">
+    {% for award in certificates %}
+      <li>
+        <a href="{{ award.certificate | escape }}">
+          <figure>
+            <img src="assets/home/awards/{{ award.thumbnail }}.webp" width="480" height="360" alt="" loading="lazy" decoding="async">
+            <figcaption>{{ award.caption | escape }}<span>{{ award.event | escape }} · {{ award.year }}</span></figcaption>
+          </figure>
+        </a>
+      </li>
+    {% endfor %}
+  </ul>
+</section>
+
+<section id="workshops" aria-labelledby="workshops-title">
+  <h2 id="workshops-title">Workshops</h2>
+  <ul class="records workshop-list">
+    <li>
+      {% assign cvpr_workshop_photo = 'assets/home/workshops/cvpr-2026-audience.jpg?v=bf57a758' %}
+      <a class="workshop-photo-link" href="{{ cvpr_workshop_photo }}" aria-label="View the full-size CVPR 2026 workshop photo">
+        <img src="{{ cvpr_workshop_photo }}" width="1706" height="853" loading="lazy" alt="Kaiming He seated among attendees at the second HiGen workshop in Denver">
+      </a>
+      <div>
+        {% include conference.html name="CVPR" year="2026" month="June" date="2026-06-04" root="" %}
+        <h3><a href="https://higen-2025.github.io/">2nd Workshop on Human-Interactive Generation and Editing</a></h3>
+        <p>Co-organizer · Denver, Colorado</p>
+      </div>
+    </li>
+    <li>
+      <a class="workshop-photo-link" href="assets/home/workshops/iccv-2025-audience.png" aria-label="View the full-size ICCV 2025 workshop photo">
+        <img class="workshop-photo" src="assets/home/workshops/iccv-2025-audience.jpg" width="800" height="600" loading="lazy" alt="Audience watching a talk at the first HiGen workshop in Honolulu">
+      </a>
+      <div>
+        {% include conference.html name="ICCV" year="2025" month="October" date="2025-10-19" root="" %}
+        <h3><a href="https://higen-2025.github.io/iccv2025.html">1st Workshop on Human-Interactive Generation and Editing</a></h3>
+        <p>Co-organizer · Honolulu, Hawaiʻi</p>
+      </div>
+    </li>
+  </ul>
+</section>
+
+<section id="services" aria-labelledby="services-title">
+  <h2 id="services-title">Academic Service</h2>
+  <dl class="service-list">
+    <div><dt>Area Chair</dt><dd>CVPR 2027</dd></div>
+    <div><dt>Conference reviewer</dt><dd>CVPR, ECCV, ICCV, NeurIPS, ICML, ICLR, AAAI, IJCAI, ACM MM</dd></div>
+    <div><dt>Journal reviewer</dt><dd>TPAMI, IJCV, TIP, TNNLS, Pattern Recognition</dd></div>
+  </dl>
+</section>

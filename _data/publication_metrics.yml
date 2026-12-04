@@ -1,0 +1,69 @@
+snapshot_date: "2026-12-03"
+scholar_profile: 3YozQwcAAAAJ
+papers:
+  "BiSCI":
+    scholar_id: "7T2F9Uy0os0C"
+    citations: 79
+  "CST":
+    scholar_id: "Fu2w8maKXqMC"
+    citations: 273
+  "DAUHST":
+    scholar_id: "ZfRJV9d4-WMC"
+    citations: 280
+  "DiffusionGS":
+    scholar_id: "-FonjvnnhkoC"
+    citations: 39
+  "FGST":
+    scholar_id: "fEOibwPWpKIC"
+    citations: 116
+  "HDNet":
+    scholar_id: "URolC5Kub84C"
+    citations: 350
+  "HDR-GS":
+    scholar_id: "epqYDVWIO7EC"
+    citations: 52
+  "MST":
+    scholar_id: "XD-gHx7UXLsC"
+    citations: 604
+  "OmniVCus":
+    scholar_id: "g3aElNc5_aQC"
+    citations: 19
+  "PNGAN":
+    scholar_id: "2KloaMYe4IUC"
+    citations: 102
+  "Perturbed Gaussian Ensemble":
+    scholar_id: "S16KYo8Pm5AC"
+    citations: 4
+  "PhyGDPO":
+    scholar_id: "WZBGuue-350C"
+    citations: 30
+  "RSN":
+    scholar_id: "t7zJ5fGR-2UC"
+    citations: 341
+  "Retinexformer":
+    scholar_id: "j8SEvjWlNXcC"
+    citations: 1727
+  "R²-Gaussian":
+    scholar_id: "vDijr-p_gm4C"
+    citations: 162
+  "SAX-NeRF":
+    scholar_id: "ipzZ9siozwsC"
+    citations: 194
+  "X-Gaussian":
+    scholar_id: "EkHepimYqZsC"
+    citations: 143
+repositories:
+  Ruyi-Zha/r2_gaussian: 316
+  caiyuanhao1998/BiSCI: 61
+  caiyuanhao1998/HDR-GS: 383
+  caiyuanhao1998/MST: 1124
+  caiyuanhao1998/Open-DiffusionGS: 873
+  caiyuanhao1998/Open-OmniVCus: 490
+  caiyuanhao1998/Open-PhyGDPO: 77
+  caiyuanhao1998/PNGAN: 146
+  caiyuanhao1998/RSN: 504
+  caiyuanhao1998/Retinexformer: 1584
+  caiyuanhao1998/SAX-NeRF: 815
+  caiyuanhao1998/X-Gaussian: 336
+  linjing7/VR-Baseline: 164
+  yulunwu0108/Perturbed-Gaussian-Ensemble: 13

@@ -1,0 +1,16 @@
+{%- assign venue = site.data.conferences[include.name] -%}
+{%- assign year = include.year | append: '' -%}
+{%- assign mark = venue.editions[year] | default: venue.icon -%}
+<div class="venue-line">
+  <span class="venue-name">
+    {% if mark %}<img src="{{ include.root }}assets/home/conferences/{{ mark }}.png" width="42" height="26" alt="">{% endif %}
+    <span title="{{ venue.name | escape }}">{{ include.name }} {{ year }}</span>
+    {% if include.presentation %}<span class="venue-detail">· {{ include.presentation }}</span>{% endif %}
+    {% if include.month %}<time class="venue-detail" datetime="{{ include.date }}">· {{ include.month }}</time>{% endif %}
+  </span>
+  {% for badge in include.badges %}
+    <a class="paper-badge" href="{{ badge.url | escape }}"{% if badge.title %} title="{{ badge.title | escape }}"{% endif %}>
+      <span aria-hidden="true">{{ badge.icon }}</span> <span>{{ badge.label | escape }}</span>
+    </a>
+  {% endfor %}
+</div>

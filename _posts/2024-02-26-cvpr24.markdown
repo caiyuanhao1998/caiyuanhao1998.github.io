@@ -1,17 +1,28 @@
 ---
 layout: post
-title:  "Structure-Aware Sparse-View X-ray 3D Reconstruction"
+title: "Structure-Aware Sparse-View X-ray 3D Reconstruction"
 date:   2024-02-26 08:00:00 +00:00
 image: /images/sax-nerf.png
 categories: research
+published: true
+homepage_role: first
+thumbnail: assets/home/papers/sax-nerf-pelvis.webp
+preview_gif: assets/home/papers/sax-nerf-pelvis.gif
+preview_video: assets/home/papers/sax-nerf-pelvis.mp4
+preview_size: [320, 308]
+preview_alt: "Pelvis CT reconstruction during SAX-NeRF optimization."
+demo: https://huggingface.co/spaces/CaiYuanhao/SAX-NeRF
+conference: CVPR
+short_name: SAX-NeRF
+code: https://github.com/caiyuanhao1998/SAX-NeRF
 author: "Yuanhao Cai"
 venue: Conference on Computer Vision and Pattern Recognition (CVPR)
-paper: https://arxiv.org/pdf/2311.10959.pdf
-project: https://github.com/caiyuanhao1998/SAX-NeRF
+paper: https://openaccess.thecvf.com/content/CVPR2024/html/Cai_Structure-Aware_Sparse-View_X-ray_3D_Reconstruction_CVPR_2024_paper.html
+project: https://caiyuanhao1998.github.io/project/SAX-NeRF/
 zhihu: https://zhuanlan.zhihu.com/p/702702109
 leaderboard: https://paperswithcode.com/dataset/x3d
 video: https://www.youtube.com/watch?v=oVVUaBY61eo
 bibtex: /bibtex/saxnerf.txt
-authors: <strong>Yuanhao Cai </strong>, <a href="https://jiahaoplus.github.io/">jiahao Wang</a>, <a href="https://www.zongweiz.com/">Zongwei Zhou</a>, <a href="https://scholar.google.com/citations?hl=en&user=YR7re-cAAAAJ">Angtian Wang</a>, <a href="https://www.cs.jhu.edu/~ayuille/">Alan Yuille</a>
+authors: <strong>Yuanhao Cai</strong>, <a href="https://jiahaoplus.github.io/">Jiahao Wang</a>, <a href="https://scholar.google.com/citations?hl=en&amp;user=YR7re-cAAAAJ">Angtian Wang</a>, <a href="https://www.zongweiz.com/">Zongwei Zhou</a>, <a href="https://www.cs.jhu.edu/~ayuille/">Alan Yuille</a>
 ---
 A NeRF algorithm capturing structures for large-scale X-ray 3D reconstruction

@@ -1,0 +1,63 @@
+- title: Seedream 5.5
+  id: seedream
+  organization: ByteDance Seed
+  years: "2026"
+  video: assets/home/products/seedream-5-5.mp4?v=211c7648
+  poster: assets/home/products/seedream-5-5.jpg
+  description: Pretraining for Image Understanding and Generation
+  clip: Official Seedream 5.5 demos show multi-turn edits to floral designs, a portrait, and a room, followed by a snowy owl infographic assembled from transparent assets.
+  rankings_checked: "2026-12-03"
+  ranking_group: labs
+  rankings:
+    - name: Artificial Analysis
+      label: AA
+      icon: artificial-analysis.svg
+      boards:
+        - { task: Text-to-image, label: T2I, rank: 8, url: 'https://artificialanalysis.ai/image/leaderboard/text-to-image/' }
+        - { task: Image editing, label: Edit, rank: 5, url: 'https://artificialanalysis.ai/image/leaderboard/editing' }
+    - name: Arena
+      icon: arena.svg
+      boards:
+        - { task: Text-to-image, label: T2I, rank: 6, url: 'https://arena.ai/leaderboard/image/text-to-image?rankBy=labs' }
+        - { task: Single-image editing, label: Edit, rank: 5, url: 'https://arena.ai/leaderboard/image/image-edit/single-image?rankBy=labs' }
+        - { task: Multi-image editing, label: Multi-image, rank: 4, url: 'https://arena.ai/leaderboard/image/image-edit/multi-image?rankBy=labs' }
+  links:
+    - label: Model Overview
+      url: https://seed.bytedance.com/en/seedream5_5
+    - label: Tech Blog
+      url: https://seed.bytedance.com/en/blog/more-realistic-images-more-stable-editing-across-100-rounds-introducing-seedream-5-5
+    - label: Online Demo
+      url: https://jimeng.jianying.com/ai-tool/home?type=image
+    - label: API
+      url: https://docs.byteplus.com/en/docs/modelark/seedream-5-5
+
+- title: Human Keypoint Foundation Model
+  id: megvii
+  organization: Megvii Research
+  years: "2019"
+  video: assets/home/papers/rsn-human-pose-estimation.mp4?v=hd
+  poster: assets/home/papers/rsn-human-pose-estimation.webp?v=hd
+  description: Led the development of human keypoint detection foundation model
+  clip: The RSN Human Pose Estimation demo with predicted skeletons overlaid on moving people.
+  rankings_checked: "2019-10-27"
+  ranking_group: teams
+  ranking_award:
+    label: "Winner & Best Paper Awards"
+    url: "#award-certificates"
+  rankings:
+    - name: COCO Keypoint Leaderboard
+      label: COCO Leaderboard
+      icon: coco.png
+      url: 'https://cocodataset.org/#keypoints-leaderboard'
+      boards:
+        - { task: '2019 test-dev (79.2 AP)', label: test-dev, rank: 1, url: 'https://github.com/cocodataset/cocodataset.github.io/blob/47911758abf313df8100c667475d461258490698/leaderboard/kpt_dev.json' }
+        - { task: '2019 test-challenge (77.1 AP)', label: test-challenge, rank: 1, url: 'https://caiyuanhao1998.github.io/RSN-Project/coco-leaderboard-2019.html' }
+  links:
+    - label: Github Code
+      url: https://github.com/caiyuanhao1998/RSN
+    - label: Tech Report
+      url: https://cocodataset.org/files/keypoints_2019_reports/Megvii.pdf
+    - label: Online Demo
+      url: https://huggingface.co/spaces/CaiYuanhao/RSN
+    - label: API
+      url: https://www.faceplusplus.com/skeleton-detection/

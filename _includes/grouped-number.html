@@ -1,0 +1,6 @@
+{%- assign digits = include.value | append: '' | split: '' -%}
+{%- for digit in digits -%}
+  {%- assign remaining = forloop.rindex | modulo: 3 -%}
+  {%- unless forloop.first -%}{%- if remaining == 0 -%},{%- endif -%}{%- endunless -%}
+  {{- digit -}}
+{%- endfor -%}

@@ -1,0 +1,19 @@
+{% assign video_path = include.paper.hd_video | remove_first: '/' | default: include.paper.preview_video %}
+<div class="paper-figure{% if include.paper.crop_preview %} cropped-preview{% endif %}">
+  {% if video_path %}
+    <video class="paper-preview" controls muted loop playsinline
+           {% if include.paper.hd_video or include.root != '' %}preload="metadata"{% else %}preload="none" loading="lazy"{% endif %}
+           width="{{ include.paper.preview_size[0] }}" height="{{ include.paper.preview_size[1] }}"
+           src="{{ include.root }}{{ video_path }}"
+           poster="{{ include.root }}{{ include.paper.thumbnail }}"
+           {% if include.paper.preview_gif %}data-gif="{{ include.root }}{{ include.paper.preview_gif }}"{% endif %}
+           aria-label="{{ include.paper.preview_alt | escape }}">
+      <a href="{{ include.root }}{{ include.paper.preview_gif | default: video_path }}">Open preview</a>
+    </video>
+  {% else %}
+    <picture>
+      {% if include.paper.preview_gif %}<source media="screen and (prefers-reduced-motion: no-preference)" srcset="{{ include.root }}{{ include.paper.preview_gif }}">{% endif %}
+      <img src="{{ include.root }}{{ include.paper.thumbnail }}" alt="{{ include.paper.preview_alt | default: include.paper.short_name | escape }}" loading="lazy" decoding="async">
+    </picture>
+  {% endif %}
+</div>

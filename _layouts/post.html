@@ -1,3 +1,16 @@
 ---
 layout: default
 ---
+<article class="research-note">
+  {% assign root = '/' | relative_url %}
+  {% assign year = page.date | date: "%Y" %}
+  {% include conference.html name=page.conference year=year presentation=page.presentation badges=page.venue_badges root=root %}
+  <h1>{{ page.title | escape }}</h1>
+  <p class="authors">{{ page.authors }}</p>
+  {% if page.thumbnail %}
+    {% include paper-preview.html paper=page root=root %}
+  {% endif %}
+  {{ content }}
+  {% include paper-badges.html paper=page root=root %}
+  <p><a href="{{ root }}#publications">Selected publications</a></p>
+</article>

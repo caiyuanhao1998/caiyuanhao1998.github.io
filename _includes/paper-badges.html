@@ -1,0 +1,37 @@
+{% assign application = include.paper.application %}
+{% if application %}
+  <p class="paper-application">Applied to {% include institution.html id=application.institution label=application.product url=application.url root=include.root %} during {{ application.stage | escape }}.</p>
+{% endif %}
+<div class="paper-badges">
+  {% for badge in site.data.paper_badges %}
+    {% assign url = include.paper[badge.field] %}
+    {% if url %}
+      {% assign first_char = url | slice: 0, 1 %}
+      {% if first_char == '/' %}{% assign url = url | remove_first: '/' | prepend: include.root %}{% endif %}
+      <a class="paper-badge" href="{{ url | escape }}">
+        <img src="{{ include.root }}assets/home/{{ badge.icon | escape }}" alt="" width="16" height="16">{{ badge.label }}
+      </a>
+    {% endif %}
+  {% endfor %}
+</div>
+{% assign metrics = site.data.publication_metrics %}
+{% assign repo = include.paper.code | remove_first: 'https://github.com/' %}
+{% assign stars = metrics.repositories[repo] %}
+{% assign article = metrics.papers[include.paper.short_name] %}
+<div class="paper-badges paper-metrics" data-snapshot="{{ metrics.snapshot_date }}" data-profile="{{ metrics.scholar_profile }}">
+  {% if include.paper.code %}
+    <a class="paper-badge" href="{{ include.paper.code | escape }}" data-repo="{{ repo | escape }}"
+       title="{{ repo | escape }} · GitHub stars · {{ metrics.snapshot_date }}">
+      <img src="{{ include.root }}assets/home/badges/github-mark.svg" alt="" width="16" height="16">
+      <span>GitHub{% if stars %} - <data value="{{ stars }}">{% include grouped-number.html value=stars %}</data> <span class="metric-unit">star{% unless stars == 1 %}s{% endunless %}</span> <span aria-hidden="true">⭐️</span>{% endif %}</span>
+    </a>
+  {% endif %}
+  {% if article %}
+    <a class="paper-badge" data-scholar-id="{{ article.scholar_id }}"
+       href="https://scholar.google.com/citations?view_op=view_citation&amp;hl=en&amp;user={{ metrics.scholar_profile }}&amp;citation_for_view={{ metrics.scholar_profile }}:{{ article.scholar_id }}"
+       title="{{ include.paper.short_name | escape }} · Google Scholar citations · {{ metrics.snapshot_date }}">
+      <img src="{{ include.root }}assets/home/badges/scholar.svg" alt="" width="16" height="16">
+      <span>Google Scholar - <data value="{{ article.citations }}">{% include grouped-number.html value=article.citations %}</data> <span class="metric-unit">citation{% unless article.citations == 1 %}s{% endunless %}</span> <span aria-hidden="true">📝</span></span>
+    </a>
+  {% endif %}
+</div>

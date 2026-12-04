@@ -1,0 +1,21 @@
+seed:
+  name: ByteDance Seed
+  website: https://seed.bytedance.com/en/
+  icon: bytedance.png
+jhu:
+  name: Johns Hopkins University
+  website: https://www.jhu.edu/
+  icon: johns-hopkins-shield.png
+tsinghua:
+  name: Tsinghua University
+  website: https://www.tsinghua.edu.cn/en/
+  icon: tsinghua-emblem.png
+  large_icon: tsinghua-seal.jpg
+meta:
+  name: Meta Superintelligence Labs
+  website: https://ai.meta.com/research/
+  icon: meta.svg
+adobe:
+  name: Adobe Research
+  website: https://research.adobe.com/
+  icon: adobe.png
