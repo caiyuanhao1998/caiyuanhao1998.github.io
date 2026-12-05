@@ -51,8 +51,8 @@
       icon: coco.png
       url: 'https://cocodataset.org/#keypoints-leaderboard'
       boards:
-        - { task: '2019 test-dev (79.2 AP)', label: test-dev, rank: 1, url: 'https://github.com/cocodataset/cocodataset.github.io/blob/47911758abf313df8100c667475d461258490698/leaderboard/kpt_dev.json' }
-        - { task: '2019 test-challenge (77.1 AP)', label: test-challenge, rank: 1, url: 'https://caiyuanhao1998.github.io/RSN-Project/coco-leaderboard-2019.html' }
+        - { task: '2019 test-dev (79.2 AP)', label: test-dev, rank: 1, url: 'https://cocodataset.org/#keypoints-leaderboard' }
+        - { task: '2019 test-challenge (77.1 AP)', label: test-challenge, rank: 1, url: 'https://cocodataset.org/#keypoints-leaderboard' }
   links:
     - label: Github Code
       url: https://github.com/caiyuanhao1998/RSN
