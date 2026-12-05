@@ -33,13 +33,14 @@
 
 - title: Human Keypoint Foundation Model
   id: megvii
-  organization: Megvii Research
+  organization: Tsinghua University Summer Research Program
   years: "2019"
   video: assets/home/papers/rsn-human-pose-estimation.mp4?v=hd
   poster: assets/home/papers/rsn-human-pose-estimation.webp?v=hd
   description: Led the development of human keypoint detection foundation model
   clip: The RSN Human Pose Estimation demo with predicted skeletons overlaid on moving people.
   rankings_checked: "2019-10-27"
+  ranking_subject: RSN
   ranking_group: teams
   ranking_award:
     label: "Winner & Best Paper Awards"

@@ -37,13 +37,14 @@ layout: default
         <h3>{{ product.title | escape }}</h3>
         <p>{{ product.description }}</p>
         {% if product.rankings %}
-          <div class="product-rankings" role="group" aria-label="{{ product.organization | escape }} rankings among {{ product.ranking_group | escape }}">
+          {% assign ranking_subject = product.ranking_subject | default: product.organization %}
+          <div class="product-rankings" role="group" aria-label="{{ ranking_subject | escape }} rankings among {{ product.ranking_group | escape }}">
             {% for platform in product.rankings %}
               <span>
                 {% capture platform_label %}<img src="assets/home/badges/{{ platform.icon | escape }}" width="17" height="17" alt=""> <strong>{{ platform.label | default: platform.name | escape }}</strong>{% endcapture %}
                 {% if platform.url %}<a href="{{ platform.url | escape }}" aria-label="{{ platform.name | escape }}">{{ platform_label }}</a>{% endif %}
                 {% for board in platform.boards %}
-                  {% capture rank_label %}{{ platform.name }} · {{ board.task }} · {{ product.organization }} #{{ board.rank }} among {{ product.ranking_group }}{% endcapture %}
+                  {% capture rank_label %}{{ platform.name }} · {{ board.task }} · {{ ranking_subject }} #{{ board.rank }} among {{ product.ranking_group }}{% endcapture %}
                   <a href="{{ board.url | escape }}" aria-label="{{ rank_label | escape }}" title="{{ rank_label | escape }}">
                     {% if forloop.first and platform.url == nil %}{{ platform_label }}{% endif %}
                     {{ board.label | escape }} <b>#{{ board.rank }}</b>
