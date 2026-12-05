@@ -1,4 +1,14 @@
-.profile { position: sticky; top: 6.5rem; background: #fff; }
+.profile { background: #fff; }
+@media screen and (width > 56rem) {
+  .profile {
+    position: fixed;
+    inset-block: calc(var(--masthead-height) + 1px + var(--page-top-gap)) .75rem;
+    width: var(--rail);
+    max-height: max-content;
+    overflow-y: auto;
+    scrollbar-width: thin;
+  }
+}
 .portrait {
   display: block;
   width: 10.9rem;
@@ -97,7 +107,6 @@
 @media (max-width: 25.5rem) {
   .profile .profile-name { grid-column: 1 / -1; }
 }
-@media (max-height: 56rem) and (min-width: 56.01rem) { .profile { position: static; } }
 @media print {
   .profile .portrait, .profile-badges, .visitor-globe { display: none; }
   .profile { position: static; display: block; margin-bottom: 1rem; }
