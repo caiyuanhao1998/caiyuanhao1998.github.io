@@ -3,7 +3,6 @@
   if (!badges.length) return;
 
   const format = new Intl.NumberFormat("en-US");
-  const compactDownloads = new Intl.NumberFormat("en-US", {notation: "compact", maximumSignificantDigits: 2});
   const refreshInterval = 5 * 60 * 1000;
   const scholarQuery = new URLSearchParams({
     url: "https://scholar.google.com/citations?user=3YozQwcAAAAJ&hl=en&pagesize=100",
@@ -86,7 +85,7 @@
       // The cache keeps the exact total. Older entries also include the unit.
       const count = Number(value.replace(/,/g, "").replace(/\s+downloads?$/i, ""));
       if (!Number.isSafeInteger(count) || count < 0) return;
-      value = compactDownloads.format(count).replace("K", "k") + (count === 1 ? " download" : " downloads");
+      value = format.format(count) + (count === 1 ? " download" : " downloads");
       scope += " (" + format.format(count) + ")";
     }
     badge.querySelector(".badge-value").textContent = value;

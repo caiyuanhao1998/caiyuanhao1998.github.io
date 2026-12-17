@@ -1,5 +1,5 @@
 # Local values remain readable when the live sources are unavailable.
-snapshot_date: "2026-12-03"
+snapshot_date: "2026-12-17"
 links:
   - id: linkedin
     label: LinkedIn
@@ -22,19 +22,19 @@ links:
     description: Email Yuanhao Cai
   - id: scholar
     label: Google Scholar
-    value: "6560 citations"
+    value: "6712 citations"
     href: https://scholar.google.com/citations?user=3YozQwcAAAAJ&hl=en
     description: All-time citations on Google Scholar
     live: true
   - id: huggingface
     label: Hugging Face
-    value: "110k downloads"
+    value: "123,845 downloads"
     href: https://huggingface.co/CaiYuanhao
     description: All-time downloads of my public Hugging Face models and datasets
     live: true
   - id: github
     label: GitHub
-    value: "7586 stars"
+    value: "7620 stars"
     href: https://github.com/caiyuanhao1998
     description: Total stars on public repositories I own or collaborate on
     live: true

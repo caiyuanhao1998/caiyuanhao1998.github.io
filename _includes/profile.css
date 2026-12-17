@@ -24,7 +24,7 @@
 .profile-name [lang="zh-Hans"] { margin-inline-start: -.4em; letter-spacing: normal; }
 .profile-badges {
   display: grid;
-  grid-template-columns: repeat(3, max-content);
+  grid-template-columns: repeat(3, minmax(0, max-content));
   justify-content: space-between;
   gap: .24rem .35rem;
   width: min(100%, 16.5rem);
@@ -41,7 +41,7 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: .45rem;
+  gap: .35rem;
   width: 100%;
   min-width: 0;
   min-height: 2.16rem;
@@ -53,6 +53,7 @@
   text-decoration: none;
   font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif;
   font-size: .85rem;
+  letter-spacing: -.02em;
   line-height: 1.25;
 }
 .profile-badge:any-link:is(:hover, :focus-visible) { background: #fff; color: #004e51; }

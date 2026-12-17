@@ -1,4 +1,4 @@
-snapshot_date: "2026-12-03"
+snapshot_date: "2026-12-17"
 scholar_profile: 3YozQwcAAAAJ
 papers:
   "BiSCI":
@@ -6,28 +6,28 @@ papers:
     citations: 79
   "CST":
     scholar_id: "Fu2w8maKXqMC"
-    citations: 273
+    citations: 279
   "DAUHST":
     scholar_id: "ZfRJV9d4-WMC"
-    citations: 280
+    citations: 285
   "DiffusionGS":
     scholar_id: "-FonjvnnhkoC"
-    citations: 39
+    citations: 41
   "FGST":
     scholar_id: "fEOibwPWpKIC"
-    citations: 116
+    citations: 117
   "HDNet":
     scholar_id: "URolC5Kub84C"
-    citations: 350
+    citations: 354
   "HDR-GS":
     scholar_id: "epqYDVWIO7EC"
     citations: 52
   "MST":
     scholar_id: "XD-gHx7UXLsC"
-    citations: 604
+    citations: 608
   "OmniVCus":
     scholar_id: "g3aElNc5_aQC"
-    citations: 19
+    citations: 20
   "PNGAN":
     scholar_id: "2KloaMYe4IUC"
     citations: 102
@@ -35,35 +35,35 @@ papers:
     scholar_id: "S16KYo8Pm5AC"
     citations: 4
   "PhyGDPO":
-    scholar_id: "WZBGuue-350C"
-    citations: 30
+    scholar_id: "Dip1O2bNi0gC"
+    citations: 36
   "RSN":
     scholar_id: "t7zJ5fGR-2UC"
-    citations: 341
+    citations: 344
   "Retinexformer":
     scholar_id: "j8SEvjWlNXcC"
-    citations: 1727
+    citations: 1788
   "R²-Gaussian":
     scholar_id: "vDijr-p_gm4C"
-    citations: 162
+    citations: 170
   "SAX-NeRF":
     scholar_id: "ipzZ9siozwsC"
-    citations: 194
+    citations: 200
   "X-Gaussian":
     scholar_id: "EkHepimYqZsC"
-    citations: 143
+    citations: 147
 repositories:
-  Ruyi-Zha/r2_gaussian: 316
-  caiyuanhao1998/BiSCI: 61
-  caiyuanhao1998/HDR-GS: 383
-  caiyuanhao1998/MST: 1124
-  caiyuanhao1998/Open-DiffusionGS: 873
-  caiyuanhao1998/Open-OmniVCus: 490
-  caiyuanhao1998/Open-PhyGDPO: 77
-  caiyuanhao1998/PNGAN: 146
-  caiyuanhao1998/RSN: 504
-  caiyuanhao1998/Retinexformer: 1584
-  caiyuanhao1998/SAX-NeRF: 815
-  caiyuanhao1998/X-Gaussian: 336
-  linjing7/VR-Baseline: 164
+  Ruyi-Zha/r2_gaussian: 318
+  caiyuanhao1998/BiSCI: 62
+  caiyuanhao1998/HDR-GS: 384
+  caiyuanhao1998/MST: 1127
+  caiyuanhao1998/Open-DiffusionGS: 876
+  caiyuanhao1998/Open-OmniVCus: 493
+  caiyuanhao1998/Open-PhyGDPO: 79
+  caiyuanhao1998/PNGAN: 147
+  caiyuanhao1998/RSN: 506
+  caiyuanhao1998/Retinexformer: 1593
+  caiyuanhao1998/SAX-NeRF: 817
+  caiyuanhao1998/X-Gaussian: 338
+  linjing7/VR-Baseline: 163
   yulunwu0108/Perturbed-Gaussian-Ensemble: 13
