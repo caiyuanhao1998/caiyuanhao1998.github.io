@@ -77,7 +77,6 @@
 
   function show(badge, entry) {
     let value = entry.value;
-    let scope = badge.dataset.scope;
     // Older cached counts used thousands separators or rounded GitHub totals.
     if (badge.dataset.metric === "github" && !/^(?:\d+|\d{1,3}(?:,\d{3})+) stars?$/.test(value)) return;
     if (badge.dataset.metric === "scholar" || badge.dataset.metric === "github") value = value.replace(/,/g, "");
@@ -85,11 +84,11 @@
       // The cache keeps the exact total. Older entries also include the unit.
       const count = Number(value.replace(/,/g, "").replace(/\s+downloads?$/i, ""));
       if (!Number.isSafeInteger(count) || count < 0) return;
-      value = format.format(count) + (count === 1 ? " download" : " downloads");
-      scope += " (" + format.format(count) + ")";
+      const displayCount = count >= 1000 ? Math.round(count / 1000) + "k" : String(count);
+      value = displayCount + (count === 1 ? " download" : " downloads");
     }
     badge.querySelector(".badge-value").textContent = value;
-    badge.title = scope + " · " + entry.source + " · Retrieved " + new Date(entry.at).toLocaleString();
+    badge.title = badge.dataset.scope + " · " + entry.source + " · Retrieved " + new Date(entry.at).toLocaleString();
   }
 
   const cacheKey = metric => "yuanhao-profile:" + metric;

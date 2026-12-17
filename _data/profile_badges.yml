@@ -28,7 +28,7 @@ links:
     live: true
   - id: huggingface
     label: Hugging Face
-    value: "123,845 downloads"
+    value: "124k downloads"
     href: https://huggingface.co/CaiYuanhao
     description: All-time downloads of my public Hugging Face models and datasets
     live: true
