@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Interactive Results · HDR-GS</title>
+  <meta name="description" content="Drag across six HDR-GS scenes to compare LDR and tone-mapped HDR from the same viewpoint.">
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="compare.css">
+  <script defer src="compare.js"></script>
+</head>
+<body>
+  <main>
+    <header>
+      <a href="../" class="brand">
+        <svg viewBox="0 0 32 32" width="30" height="30" aria-hidden="true">
+          <rect x="2" y="2" width="28" height="28" rx="8" fill="currentColor"/>
+          <path d="M16 6a10 10 0 1 1 0 20Z" fill="white"/>
+          <path d="M16 6a10 10 0 1 0 0 20" fill="none" stroke="white" stroke-width="1.8"/>
+        </svg>
+        HDR-GS
+      </a>
+      <h1>Interactive Results</h1>
+      <a class="project" href="../" aria-label="Project page">
+        <span>Project page</span>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 18 18 6M6 6h12v12"/></svg>
+      </a>
+    </header>
+
+    <section class="viewer" aria-label="LDR and HDR comparison">
+      <div class="frame">
+        <div class="picture" aria-hidden="true"></div>
+        <span class="tag ldr" aria-hidden="true">LDR</span>
+        <span class="tag hdr" aria-hidden="true">HDR</span>
+        <div class="divider" aria-hidden="true">
+          <div class="handle">
+            <svg viewBox="0 0 24 24"><path d="m9 7-5 5 5 5m6-10 5 5-5 5"/></svg>
+          </div>
+        </div>
+        <input type="range" min="0" max="100" value="50" aria-label="LDR share of image" aria-describedby="hint">
+        <button type="button" id="expand" title="Full screen" aria-label="Full screen">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path class="enter" d="M9 4H4v5m11-5h5v5M4 15v5h5m6 0h5v-5"/>
+            <path class="exit" d="M4 9h5V4m6 0v5h5M4 15h5v5m6 0v-5h5"/>
+          </svg>
+        </button>
+        <div class="notice" role="status" hidden>
+          <span></span>
+          <button type="button" id="retry" hidden>Retry</button>
+        </div>
+        <noscript>Enable JavaScript to drag the comparison slider.</noscript>
+      </div>
+    </section>
+
+    <section class="panel" aria-label="Comparison controls">
+      <div class="heading">
+        <h2 aria-live="polite"></h2>
+        <button type="button" id="previous" aria-label="Previous scene" title="Previous scene">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 6-6 6 6 6"/></svg>
+        </button>
+        <button type="button" id="next" aria-label="Next scene" title="Next scene">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg>
+        </button>
+      </div>
+      <p id="hint">Drag left or right to compare LDR and tone-mapped HDR.</p>
+      <div class="modes" role="group" aria-label="Display mode">
+        <button type="button" data-split="100">LDR</button>
+        <button type="button" data-split="50" title="Center the divider">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v18M9 6H4v12h5m6-12h5v12h-5"/></svg>
+          Split
+        </button>
+        <button type="button" data-split="0">HDR</button>
+      </div>
+      <nav aria-label="Scenes"></nav>
+    </section>
+  </main>
+</body>
+</html>
