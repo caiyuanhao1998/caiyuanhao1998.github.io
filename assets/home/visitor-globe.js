@@ -140,6 +140,9 @@ layout: null
   const worldCount = figure.querySelector(".visitor-count");
   const densityLabel = figure.querySelector(".visitor-density");
   const topCountry = figure.querySelector(".visitor-top-country");
+  const asOfLabel = figure.querySelector(".visitor-as-of");
+  const snapshot = {{ site.data.visitor_traffic | jsonify }};
+  const cacheKey = "visitor-globe:" + stats.href;
 
   async function readMetric(query) {
     // LibreCounter serves public JSON without CORS. Use the same read-only badge service as Scholar.
@@ -162,18 +165,26 @@ layout: null
     return "$.byCountry['" + codes.join("','") + "']";
   }
 
-  async function readCountries(total) {
-    // Badge messages hold 255 characters. Sixty two-letter codes and their separators fit.
-    const queries = total <= 60 ? ["$.byCountry.*~"]
-      : groups(Object.keys(geography.centers), 60).map(codes => countriesPath(codes) + "~");
-    const messages = await Promise.all(queries.map(readMetric));
-    const codes = messages.flatMap(message => {
-      if (message === "no result") return [];
-      const keys = message.split(/,\s*/);
-      if (!keys.every(code => /^(?:[A-Z]{2}|-|unknown)$/i.test(code))) throw new Error("Invalid country list");
-      return keys.filter(code => Object.hasOwn(geography.centers, code));
-    });
+  function parseCodes(message) {
+    if (message === "no result") return [];
+    const keys = message.split(/,\s*/);
+    if (!keys.every(code => /^(?:[A-Z]{2}|-|unknown)$/i.test(code))) return null;
+    return keys.filter(code => Object.hasOwn(geography.centers, code));
+  }
 
+  async function readCodes() {
+    // Only split the query when the country list outgrows the 255-character badge.
+    const list = await readMetric("$.byCountry.*~");
+    const codes = parseCodes(list);
+    if (list.length < 240 && codes) return codes;
+    const batches = groups(Object.keys(geography.centers), 60);
+    const parts = await Promise.all(batches.map(async batch => parseCodes(await readMetric(countriesPath(batch) + "~"))));
+    if (parts.includes(null)) throw new Error("Invalid country list");
+    return parts.flat();
+  }
+
+  async function readCountries(total) {
+    const codes = await readCodes();
     // Request values in the explicit order of known keys, even if new countries have since appeared.
     const batchSize = Math.min(60, Math.floor(240 / (String(total).length + 2)));
     const batches = await Promise.all(groups([...new Set(codes)], batchSize).map(async batch => {
@@ -181,20 +192,44 @@ layout: null
       if (values.length !== batch.length || !values.every(v => /^\d+$/.test(v) && Number.isSafeInteger(Number(v)))) {
         throw new Error("Invalid country totals");
       }
-      return batch.map((code, i) => ({code, views: Number(values[i])}));
+      return batch.map((code, i) => [code, Number(values[i])]);
     }));
-    return batches.flat().filter(country => country.views > 0).sort((a, b) => b.views - a.views);
+    return Object.fromEntries(batches.flat());
   }
 
-  let mappedTotal = -1;
-  async function showTraffic() {
-    const total = await readMetric("$.total");
-    if (!/^\d+$/.test(total) || !Number.isSafeInteger(Number(total))) return;
-    const views = Number(total);
-    worldCount.textContent = formatCount.format(views);
-    if (!context || views === mappedTotal) return;
+  function validReport(report) {
+    if (!Number.isSafeInteger(report?.total) || report.total < 0 || !report.byCountry ||
+        !Number.isFinite(Date.parse(report.asOf))) return false;
+    let mapped = 0;
+    for (const [code, count] of Object.entries(report.byCountry)) {
+      if (!Object.hasOwn(geography.centers, code) || !Number.isSafeInteger(count) || count < 0) return false;
+      mapped += count;
+    }
+    // LibreCounter can include views with no country in the worldwide total.
+    return mapped <= report.total && (mapped > 0 || report.total === 0);
+  }
 
-    const countries = views ? await readCountries(views) : [];
+  function readCache(key) {
+    try {
+      return JSON.parse(localStorage.getItem(cacheKey + ":" + key));
+    } catch { return null; }
+  }
+
+  function saveCache(key, entry) {
+    try {
+      const previous = readCache(key);
+      if (Date.parse(previous?.asOf) > Date.parse(entry.asOf)) return;
+      localStorage.setItem(cacheKey + ":" + key, JSON.stringify(entry));
+    } catch { /* Storage is optional. */ }
+  }
+
+  function displayMap(report) {
+    asOfLabel.textContent = "Map as of " + new Date(report.asOf).toLocaleDateString("en-US", {
+      month: "short", day: "numeric", year: "numeric"
+    });
+    if (!context) return;
+    const countries = Object.entries(report.byCountry).filter(([, views]) => views > 0)
+      .map(([code, views]) => ({code, views})).sort((a, b) => b.views - a.views);
     const scale = Math.log(Math.max(10, countries[0]?.views || 0));
     markers = countries.map(({code, views}) => {
       const weight = Math.log(views) / scale;
@@ -208,8 +243,35 @@ layout: null
       const name = regionNames?.of(leader.code) || leader.code;
       topCountry.textContent = "Most views · " + name + " (" + formatCount.format(leader.views) + ")";
     }
-    mappedTotal = views;
     redraw();
+  }
+
+  const cachedMap = readCache("map");
+  const report = validReport(cachedMap) && Date.parse(cachedMap.asOf) > Date.parse(snapshot.asOf) ? cachedMap : snapshot;
+  const cachedTotal = readCache("total");
+  const hasNewerCount = Number.isSafeInteger(cachedTotal?.total) && cachedTotal.total >= 0 &&
+    Date.parse(cachedTotal.asOf) > Date.parse(report.asOf);
+  worldCount.textContent = formatCount.format(hasNewerCount ? cachedTotal.total : report.total);
+  displayMap(report);
+  asOfLabel.hidden = false;
+
+  let mappedTotal = -1;
+  async function showTraffic() {
+    const asOf = new Date().toISOString();
+    const value = await readMetric("$.total");
+    const total = Number(value);
+    if (!/^\d+$/.test(value) || !Number.isSafeInteger(total)) throw new Error("Invalid page views");
+    // A failed country lookup must not discard a successful count on the next load.
+    saveCache("total", {total, asOf});
+    worldCount.textContent = formatCount.format(total);
+    if (!context || total === mappedTotal) return;
+
+    const byCountry = total ? await readCountries(total) : {};
+    const next = {total, byCountry, asOf};
+    if (!validReport(next)) throw new Error("Inconsistent country totals");
+    mappedTotal = total;
+    saveCache("map", next);
+    displayMap(next);
   }
 
   async function countLocalPreview() {
@@ -233,21 +295,30 @@ layout: null
   }
 
   const refreshInterval = 120000;
+  let refreshDelay = refreshInterval;
   let lastRead = -Infinity;
   let reading = false;
   let timer;
   function refreshWhenDue() {
     clearTimeout(timer);
     if (document.hidden || !navigator.onLine || reading) return;
-    const remaining = lastRead + refreshInterval - Date.now();
+    const remaining = lastRead + refreshDelay - Date.now();
     if (remaining > 0) {
       timer = setTimeout(refreshWhenDue, remaining);
       return;
     }
     reading = true;
-    lastRead = Date.now();
-    showTraffic().catch(() => { /* Keep the last successful read during a service outage. */ })
-      .finally(() => { reading = false; refreshWhenDue(); });
+    showTraffic().then(() => {
+      asOfLabel.hidden = true;
+      refreshDelay = refreshInterval;
+    }).catch(() => {
+      asOfLabel.hidden = false;
+      refreshDelay = 30000;
+    }).finally(() => {
+      lastRead = Date.now();
+      reading = false;
+      refreshWhenDue();
+    });
   }
 
   async function startTraffic() {
