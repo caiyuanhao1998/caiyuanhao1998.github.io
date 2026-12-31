@@ -141,13 +141,15 @@
     }
   </style>
 
+  <link rel="stylesheet" href="./static/css/video-cases.css">
+  <script defer src="./static/js/video-cases.js"></script>
+
   <!-- Scripts -->
   <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
   <script defer src="./static/js/fontawesome.all.min.js"></script>
   <script src="./static/js/bulma-carousel.min.js"></script>
   <script src="./static/js/bulma-slider.min.js"></script>
   <script src="./static/js/index.js"></script>
-  <script src="./static/js/script.js"></script>
 </head>
 
 
@@ -290,9 +292,10 @@
               <ol class="toc-lv1">
                 <li><a href="#part-a">(a) Main Comparison with State-of-the-Art Methods</a></li>
                 <li><a href="#part-b">(b) Application on I2V and Audio-Video Generation</a></li>
-                <li><a href="#part-c">(c) Comparison with State-of-the-Art DPO Frameworks</a></li>
-                <li><a href="#part-d">(d) Break-down Ablation Study of PhyGDPO</a></li>
-                <li><a href="#part-e">(e) Ablation Study of LoRA-SR Mechanism</a></li>
+                <li><a href="#part-c">(c) Application on Video Editing and Video Customization</a></li>
+                <li><a href="#part-d">(d) Comparison with State-of-the-Art DPO Frameworks</a></li>
+                <li><a href="#part-e">(e) Break-down Ablation Study of PhyGDPO</a></li>
+                <li><a href="#part-f">(f) Ablation Study of LoRA-SR Mechanism</a></li>
               </ol>
             </nav>
           </div>
@@ -318,7 +321,7 @@
               font-weight:600;
             }
             
-            /* 一级目录 (a)–(d) */
+            /* 一级目录 (a)–(f) */
             .toc-lv1{
               list-style:none;
               padding-left:0;
@@ -1389,11 +1392,222 @@
   </div>
 </section>
 
-<section class="section" id="part-c">
+<section class="comparison-section case-section" id="part-c" aria-labelledby="editing-customization">
+  <h2 class="title is-3" id="editing-customization">(c) Application on Video Editing and Video Customization</h2>
+
+  <div class="case-comparison edit" role="group" aria-labelledby="case-reading-glasses">
+    <h3 id="case-reading-glasses"><strong>Video Editing</strong> · Add reading glasses to the open book.</h3>
+    <div class="case-row">
+      <figure>
+        <video src="https://huggingface.co/datasets/CaiYuanhao/PhyGDPO_demo/resolve/main/editing/016-reading-glasses/source.mp4" poster="https://huggingface.co/datasets/CaiYuanhao/PhyGDPO_demo/resolve/main/editing/016-reading-glasses/source.jpg"
+               width="1280" height="704" aria-label="Source video · Add reading glasses to the open book." preload="none" muted loop playsinline controls></video>
+        <figcaption>Source video</figcaption>
+      </figure>
+      <figure>
+        <video src="https://huggingface.co/datasets/CaiYuanhao/PhyGDPO_demo/resolve/main/editing/016-reading-glasses/base.mp4" poster="https://huggingface.co/datasets/CaiYuanhao/PhyGDPO_demo/resolve/main/editing/016-reading-glasses/base.jpg"
+               width="1280" height="704" aria-label="Kiwi-Fast-Edit-5B · Add reading glasses to the open book." preload="none" muted loop playsinline controls></video>
+        <figcaption>Kiwi-Fast-Edit-5B</figcaption>
+      </figure>
+      <figure>
+        <video src="https://huggingface.co/datasets/CaiYuanhao/PhyGDPO_demo/resolve/main/editing/016-reading-glasses/phygdpo.mp4" poster="https://huggingface.co/datasets/CaiYuanhao/PhyGDPO_demo/resolve/main/editing/016-reading-glasses/phygdpo.jpg"
+               width="1280" height="704" aria-label="PhyGDPO · Kiwi-Fast-Edit-5B · Add reading glasses to the open book." preload="none" muted loop playsinline controls></video>
+        <figcaption>PhyGDPO · Kiwi-Fast-Edit-5B</figcaption>
+      </figure>
+    </div>
+  </div>
+
+  <div class="case-comparison custom" role="group" aria-labelledby="case-portrait">
+    <h3 id="case-portrait"><strong>Video Customization · Depth Control</strong> · A woman looks down.</h3>
+    <div class="case-row">
+      <figure>
+        <div class="case-control">
+          <a href="https://huggingface.co/datasets/CaiYuanhao/PhyGDPO_demo/resolve/main/customization/006-portrait/reference.png"><img src="https://huggingface.co/datasets/CaiYuanhao/PhyGDPO_demo/resolve/main/customization/006-portrait/reference.png" loading="lazy" alt="Woman in profile, reference image"></a>
+          <video src="https://huggingface.co/datasets/CaiYuanhao/PhyGDPO_demo/resolve/main/customization/006-portrait/depth.mp4" poster="https://huggingface.co/datasets/CaiYuanhao/PhyGDPO_demo/resolve/main/customization/006-portrait/depth.jpg"
+                 width="832" height="480" aria-label="Depth control · A woman looks down." preload="none" muted loop playsinline controls></video>
+        </div>
+        <figcaption>Reference + depth</figcaption>
+      </figure>
+      <figure>
+        <video src="https://huggingface.co/datasets/CaiYuanhao/PhyGDPO_demo/resolve/main/customization/006-portrait/base.mp4" poster="https://huggingface.co/datasets/CaiYuanhao/PhyGDPO_demo/resolve/main/customization/006-portrait/base.jpg"
+               width="832" height="480" aria-label="Wan2.2-VACE-Fast-14B · A woman looks down." preload="none" muted loop playsinline controls></video>
+        <figcaption>Wan2.2-VACE-Fast-14B</figcaption>
+      </figure>
+      <figure>
+        <video src="https://huggingface.co/datasets/CaiYuanhao/PhyGDPO_demo/resolve/main/customization/006-portrait/phygdpo.mp4" poster="https://huggingface.co/datasets/CaiYuanhao/PhyGDPO_demo/resolve/main/customization/006-portrait/phygdpo.jpg"
+               width="832" height="480" aria-label="PhyGDPO · Wan2.2-OmniVCus-Fast-14B · A woman looks down." preload="none" muted loop playsinline controls></video>
+        <figcaption>PhyGDPO · Wan2.2-OmniVCus-Fast-14B</figcaption>
+      </figure>
+    </div>
+  </div>
+
+  <div class="case-comparison custom" role="group" aria-labelledby="case-tomatoes">
+    <h3 id="case-tomatoes"><strong>Video Customization · Mask Control</strong> · A man picks up sliced tomatoes with chopsticks.</h3>
+    <div class="case-row">
+      <figure>
+        <div class="case-control">
+          <a href="https://huggingface.co/datasets/CaiYuanhao/PhyGDPO_demo/resolve/main/customization/032-tomatoes/reference.png"><img src="https://huggingface.co/datasets/CaiYuanhao/PhyGDPO_demo/resolve/main/customization/032-tomatoes/reference.png" loading="lazy" alt="Sliced tomatoes, reference image"></a>
+          <video src="https://huggingface.co/datasets/CaiYuanhao/PhyGDPO_demo/resolve/main/customization/032-tomatoes/mask.mp4" poster="https://huggingface.co/datasets/CaiYuanhao/PhyGDPO_demo/resolve/main/customization/032-tomatoes/mask.jpg"
+                 width="832" height="480" aria-label="Mask control · A man picks up sliced tomatoes with chopsticks." preload="none" muted loop playsinline controls></video>
+        </div>
+        <figcaption>Reference + mask</figcaption>
+      </figure>
+      <figure>
+        <video src="https://huggingface.co/datasets/CaiYuanhao/PhyGDPO_demo/resolve/main/customization/032-tomatoes/base.mp4" poster="https://huggingface.co/datasets/CaiYuanhao/PhyGDPO_demo/resolve/main/customization/032-tomatoes/base.jpg"
+               width="832" height="480" aria-label="Wan2.2-VACE-Fast-14B · A man picks up sliced tomatoes with chopsticks." preload="none" muted loop playsinline controls></video>
+        <figcaption>Wan2.2-VACE-Fast-14B</figcaption>
+      </figure>
+      <figure>
+        <video src="https://huggingface.co/datasets/CaiYuanhao/PhyGDPO_demo/resolve/main/customization/032-tomatoes/phygdpo.mp4" poster="https://huggingface.co/datasets/CaiYuanhao/PhyGDPO_demo/resolve/main/customization/032-tomatoes/phygdpo.jpg"
+               width="832" height="480" aria-label="PhyGDPO · Wan2.2-OmniVCus-Fast-14B · A man picks up sliced tomatoes with chopsticks." preload="none" muted loop playsinline controls></video>
+        <figcaption>PhyGDPO · Wan2.2-OmniVCus-Fast-14B</figcaption>
+      </figure>
+    </div>
+  </div>
+
+  <div class="case-gallery" id="video-editing">
+    <h3 class="title is-4">Video Editing</h3>
+    <div class="case-toggle" role="group" aria-label="Video Editing view" hidden>
+      <button type="button" aria-pressed="false" data-view="input">Inputs</button>
+      <button type="button" aria-pressed="true" data-view="result">PhyGDPO</button>
+    </div>
+    <div class="case-grid">
+      <figure>
+        <video src="https://huggingface.co/datasets/CaiYuanhao/PhyGDPO_demo/resolve/main/editing/047-street/phygdpo.mp4" poster="https://huggingface.co/datasets/CaiYuanhao/PhyGDPO_demo/resolve/main/editing/047-street/phygdpo.jpg"
+               width="1280" height="704" aria-label="PhyGDPO · Remove the man wearing sunglasses." preload="none" muted loop playsinline controls></video>
+        <div class="case-input" hidden>
+          <video src="https://huggingface.co/datasets/CaiYuanhao/PhyGDPO_demo/resolve/main/editing/047-street/source.mp4" poster="https://huggingface.co/datasets/CaiYuanhao/PhyGDPO_demo/resolve/main/editing/047-street/source.jpg"
+                 width="1280" height="704" aria-label="Source video · Remove the man wearing sunglasses." preload="none" muted loop playsinline controls></video>
+        </div>
+        <figcaption><strong>Local removal</strong><br>Remove the man wearing sunglasses.</figcaption>
+      </figure>
+      <figure>
+        <video src="https://huggingface.co/datasets/CaiYuanhao/PhyGDPO_demo/resolve/main/editing/032-dress/phygdpo.mp4" poster="https://huggingface.co/datasets/CaiYuanhao/PhyGDPO_demo/resolve/main/editing/032-dress/phygdpo.jpg"
+               width="1280" height="704" aria-label="PhyGDPO · Turn the plaid shirt into a black evening dress." preload="none" muted loop playsinline controls></video>
+        <div class="case-input" hidden>
+          <video src="https://huggingface.co/datasets/CaiYuanhao/PhyGDPO_demo/resolve/main/editing/032-dress/source.mp4" poster="https://huggingface.co/datasets/CaiYuanhao/PhyGDPO_demo/resolve/main/editing/032-dress/source.jpg"
+                 width="1280" height="704" aria-label="Source video · Turn the plaid shirt into a black evening dress." preload="none" muted loop playsinline controls></video>
+        </div>
+        <figcaption><strong>Local modification</strong><br>Turn the plaid shirt into a black evening dress.</figcaption>
+      </figure>
+      <figure>
+        <video src="https://huggingface.co/datasets/CaiYuanhao/PhyGDPO_demo/resolve/main/editing/017-watercolor/phygdpo.mp4" poster="https://huggingface.co/datasets/CaiYuanhao/PhyGDPO_demo/resolve/main/editing/017-watercolor/phygdpo.jpg"
+               width="1280" height="704" aria-label="PhyGDPO · Paint the street in watercolor." preload="none" muted loop playsinline controls></video>
+        <div class="case-input" hidden>
+          <video src="https://huggingface.co/datasets/CaiYuanhao/PhyGDPO_demo/resolve/main/editing/017-watercolor/source.mp4" poster="https://huggingface.co/datasets/CaiYuanhao/PhyGDPO_demo/resolve/main/editing/017-watercolor/source.jpg"
+                 width="1280" height="704" aria-label="Source video · Paint the street in watercolor." preload="none" muted loop playsinline controls></video>
+        </div>
+        <figcaption><strong>Style transfer</strong><br>Paint the street in watercolor.</figcaption>
+      </figure>
+      <figure>
+        <video src="https://huggingface.co/datasets/CaiYuanhao/PhyGDPO_demo/resolve/main/editing/026-sunset/phygdpo.mp4" poster="https://huggingface.co/datasets/CaiYuanhao/PhyGDPO_demo/resolve/main/editing/026-sunset/phygdpo.jpg"
+               width="1280" height="704" aria-label="PhyGDPO · Move the car to a desert at sunset." preload="none" muted loop playsinline controls></video>
+        <div class="case-input" hidden>
+          <video src="https://huggingface.co/datasets/CaiYuanhao/PhyGDPO_demo/resolve/main/editing/026-sunset/source.mp4" poster="https://huggingface.co/datasets/CaiYuanhao/PhyGDPO_demo/resolve/main/editing/026-sunset/source.jpg"
+                 width="1280" height="704" aria-label="Source video · Move the car to a desert at sunset." preload="none" muted loop playsinline controls></video>
+        </div>
+        <figcaption><strong>Background replacement</strong><br>Move the car to a desert at sunset.</figcaption>
+      </figure>
+      <figure>
+        <video src="https://huggingface.co/datasets/CaiYuanhao/PhyGDPO_demo/resolve/main/editing/079-teddy-bear/phygdpo.mp4" poster="https://huggingface.co/datasets/CaiYuanhao/PhyGDPO_demo/resolve/main/editing/079-teddy-bear/phygdpo.jpg"
+               width="864" height="480" aria-label="PhyGDPO · Place the teddy bear by the window." preload="none" muted loop playsinline controls></video>
+        <div class="case-input with-ref" hidden>
+          <a href="https://huggingface.co/datasets/CaiYuanhao/PhyGDPO_demo/resolve/main/editing/079-teddy-bear/reference.png"><img src="https://huggingface.co/datasets/CaiYuanhao/PhyGDPO_demo/resolve/main/editing/079-teddy-bear/reference.png" loading="lazy" alt="Teddy bear, reference image"></a>
+          <video src="https://huggingface.co/datasets/CaiYuanhao/PhyGDPO_demo/resolve/main/editing/079-teddy-bear/source.mp4" poster="https://huggingface.co/datasets/CaiYuanhao/PhyGDPO_demo/resolve/main/editing/079-teddy-bear/source.jpg"
+                 width="864" height="480" aria-label="Source video · Place the teddy bear by the window." preload="none" muted loop playsinline controls></video>
+        </div>
+        <figcaption><strong>Subject reference</strong><br>Place the teddy bear by the window.</figcaption>
+      </figure>
+      <figure>
+        <video src="https://huggingface.co/datasets/CaiYuanhao/PhyGDPO_demo/resolve/main/editing/r1-04-tennis/phygdpo.mp4" poster="https://huggingface.co/datasets/CaiYuanhao/PhyGDPO_demo/resolve/main/editing/r1-04-tennis/phygdpo.jpg"
+               width="1280" height="704" aria-label="PhyGDPO · Move the tennis player to an illustrated park." preload="none" muted loop playsinline controls></video>
+        <div class="case-input with-ref" hidden>
+          <a href="https://huggingface.co/datasets/CaiYuanhao/PhyGDPO_demo/resolve/main/editing/r1-04-tennis/reference.png"><img src="https://huggingface.co/datasets/CaiYuanhao/PhyGDPO_demo/resolve/main/editing/r1-04-tennis/reference.png" loading="lazy" alt="Illustrated city park, reference image"></a>
+          <video src="https://huggingface.co/datasets/CaiYuanhao/PhyGDPO_demo/resolve/main/editing/r1-04-tennis/source.mp4" poster="https://huggingface.co/datasets/CaiYuanhao/PhyGDPO_demo/resolve/main/editing/r1-04-tennis/source.jpg"
+                 width="1280" height="704" aria-label="Source video · Move the tennis player to an illustrated park." preload="none" muted loop playsinline controls></video>
+        </div>
+        <figcaption><strong>Background reference</strong><br>Move the tennis player to an illustrated park.</figcaption>
+      </figure>
+    </div>
+  </div>
+
+  <div class="case-gallery" id="video-customization">
+    <h3 class="title is-4">Video Customization</h3>
+    <div class="case-toggle" role="group" aria-label="Video Customization view" hidden>
+      <button type="button" aria-pressed="false" data-view="input">Inputs</button>
+      <button type="button" aria-pressed="true" data-view="result">PhyGDPO</button>
+    </div>
+    <div class="case-grid">
+      <figure>
+        <video src="https://huggingface.co/datasets/CaiYuanhao/PhyGDPO_demo/resolve/main/customization/008-presents/phygdpo.mp4" poster="https://huggingface.co/datasets/CaiYuanhao/PhyGDPO_demo/resolve/main/customization/008-presents/phygdpo.jpg"
+               width="832" height="480" aria-label="PhyGDPO · Holding Christmas presents" preload="none" muted loop playsinline controls></video>
+        <div class="case-input with-ref" hidden>
+          <a href="https://huggingface.co/datasets/CaiYuanhao/PhyGDPO_demo/resolve/main/customization/008-presents/reference.png"><img src="https://huggingface.co/datasets/CaiYuanhao/PhyGDPO_demo/resolve/main/customization/008-presents/reference.png" loading="lazy" alt="Woman in a light coat, reference image"></a>
+          <video src="https://huggingface.co/datasets/CaiYuanhao/PhyGDPO_demo/resolve/main/customization/008-presents/depth.mp4" poster="https://huggingface.co/datasets/CaiYuanhao/PhyGDPO_demo/resolve/main/customization/008-presents/depth.jpg"
+                 width="832" height="480" aria-label="Depth control · Holding Christmas presents" preload="none" muted loop playsinline controls></video>
+        </div>
+        <figcaption><strong>Depth control</strong><br>Holding Christmas presents</figcaption>
+      </figure>
+      <figure>
+        <video src="https://huggingface.co/datasets/CaiYuanhao/PhyGDPO_demo/resolve/main/customization/018-dishwasher/phygdpo.mp4" poster="https://huggingface.co/datasets/CaiYuanhao/PhyGDPO_demo/resolve/main/customization/018-dishwasher/phygdpo.jpg"
+               width="832" height="480" aria-label="PhyGDPO · Loading the dishwasher" preload="none" muted loop playsinline controls></video>
+        <div class="case-input with-ref" hidden>
+          <a href="https://huggingface.co/datasets/CaiYuanhao/PhyGDPO_demo/resolve/main/customization/018-dishwasher/reference.png"><img src="https://huggingface.co/datasets/CaiYuanhao/PhyGDPO_demo/resolve/main/customization/018-dishwasher/reference.png" loading="lazy" alt="Copper pot, reference image"></a>
+          <video src="https://huggingface.co/datasets/CaiYuanhao/PhyGDPO_demo/resolve/main/customization/018-dishwasher/depth.mp4" poster="https://huggingface.co/datasets/CaiYuanhao/PhyGDPO_demo/resolve/main/customization/018-dishwasher/depth.jpg"
+                 width="832" height="480" aria-label="Depth control · Loading the dishwasher" preload="none" muted loop playsinline controls></video>
+        </div>
+        <figcaption><strong>Depth control</strong><br>Loading the dishwasher</figcaption>
+      </figure>
+      <figure>
+        <video src="https://huggingface.co/datasets/CaiYuanhao/PhyGDPO_demo/resolve/main/customization/020-orchard/phygdpo.mp4" poster="https://huggingface.co/datasets/CaiYuanhao/PhyGDPO_demo/resolve/main/customization/020-orchard/phygdpo.jpg"
+               width="832" height="480" aria-label="PhyGDPO · Picking apples" preload="none" muted loop playsinline controls></video>
+        <div class="case-input with-ref" hidden>
+          <a href="https://huggingface.co/datasets/CaiYuanhao/PhyGDPO_demo/resolve/main/customization/020-orchard/reference.png"><img src="https://huggingface.co/datasets/CaiYuanhao/PhyGDPO_demo/resolve/main/customization/020-orchard/reference.png" loading="lazy" alt="Girl in a navy T-shirt, reference image"></a>
+          <video src="https://huggingface.co/datasets/CaiYuanhao/PhyGDPO_demo/resolve/main/customization/020-orchard/depth.mp4" poster="https://huggingface.co/datasets/CaiYuanhao/PhyGDPO_demo/resolve/main/customization/020-orchard/depth.jpg"
+                 width="832" height="480" aria-label="Depth control · Picking apples" preload="none" muted loop playsinline controls></video>
+        </div>
+        <figcaption><strong>Depth control</strong><br>Picking apples</figcaption>
+      </figure>
+      <figure>
+        <video src="https://huggingface.co/datasets/CaiYuanhao/PhyGDPO_demo/resolve/main/customization/037-yoga/phygdpo.mp4" poster="https://huggingface.co/datasets/CaiYuanhao/PhyGDPO_demo/resolve/main/customization/037-yoga/phygdpo.jpg"
+               width="832" height="480" aria-label="PhyGDPO · Practicing yoga" preload="none" muted loop playsinline controls></video>
+        <div class="case-input with-ref" hidden>
+          <a href="https://huggingface.co/datasets/CaiYuanhao/PhyGDPO_demo/resolve/main/customization/037-yoga/reference.png"><img src="https://huggingface.co/datasets/CaiYuanhao/PhyGDPO_demo/resolve/main/customization/037-yoga/reference.png" loading="lazy" alt="Woman in a white dress, reference image"></a>
+          <video src="https://huggingface.co/datasets/CaiYuanhao/PhyGDPO_demo/resolve/main/customization/037-yoga/mask.mp4" poster="https://huggingface.co/datasets/CaiYuanhao/PhyGDPO_demo/resolve/main/customization/037-yoga/mask.jpg"
+                 width="832" height="480" aria-label="Mask control · Practicing yoga" preload="none" muted loop playsinline controls></video>
+        </div>
+        <figcaption><strong>Mask control</strong><br>Practicing yoga</figcaption>
+      </figure>
+      <figure>
+        <video src="https://huggingface.co/datasets/CaiYuanhao/PhyGDPO_demo/resolve/main/customization/029-vineyard/phygdpo.mp4" poster="https://huggingface.co/datasets/CaiYuanhao/PhyGDPO_demo/resolve/main/customization/029-vineyard/phygdpo.jpg"
+               width="832" height="480" aria-label="PhyGDPO · Grapes in a vineyard" preload="none" muted loop playsinline controls></video>
+        <div class="case-input with-ref" hidden>
+          <a href="https://huggingface.co/datasets/CaiYuanhao/PhyGDPO_demo/resolve/main/customization/029-vineyard/reference.png"><img src="https://huggingface.co/datasets/CaiYuanhao/PhyGDPO_demo/resolve/main/customization/029-vineyard/reference.png" loading="lazy" alt="Bunch of grapes, reference image"></a>
+          <video src="https://huggingface.co/datasets/CaiYuanhao/PhyGDPO_demo/resolve/main/customization/029-vineyard/mask.mp4" poster="https://huggingface.co/datasets/CaiYuanhao/PhyGDPO_demo/resolve/main/customization/029-vineyard/mask.jpg"
+                 width="832" height="480" aria-label="Mask control · Grapes in a vineyard" preload="none" muted loop playsinline controls></video>
+        </div>
+        <figcaption><strong>Mask control</strong><br>Grapes in a vineyard</figcaption>
+      </figure>
+      <figure>
+        <video src="https://huggingface.co/datasets/CaiYuanhao/PhyGDPO_demo/resolve/main/customization/039-airplane/phygdpo.mp4" poster="https://huggingface.co/datasets/CaiYuanhao/PhyGDPO_demo/resolve/main/customization/039-airplane/phygdpo.jpg"
+               width="832" height="480" aria-label="PhyGDPO · Flying over the desert" preload="none" muted loop playsinline controls></video>
+        <div class="case-input with-ref" hidden>
+          <a href="https://huggingface.co/datasets/CaiYuanhao/PhyGDPO_demo/resolve/main/customization/039-airplane/reference.png"><img src="https://huggingface.co/datasets/CaiYuanhao/PhyGDPO_demo/resolve/main/customization/039-airplane/reference.png" loading="lazy" alt="Airplane, reference image"></a>
+          <video src="https://huggingface.co/datasets/CaiYuanhao/PhyGDPO_demo/resolve/main/customization/039-airplane/mask.mp4" poster="https://huggingface.co/datasets/CaiYuanhao/PhyGDPO_demo/resolve/main/customization/039-airplane/mask.jpg"
+                 width="832" height="480" aria-label="Mask control · Flying over the desert" preload="none" muted loop playsinline controls></video>
+        </div>
+        <figcaption><strong>Mask control</strong><br>Flying over the desert</figcaption>
+      </figure>
+    </div>
+  </div>
+
+  <p class="case-links">Videos and prompts on Hugging Face · <a href="https://huggingface.co/datasets/CaiYuanhao/PhyGDPO_demo/tree/main/editing">Video Editing</a> · <a href="https://huggingface.co/datasets/CaiYuanhao/PhyGDPO_demo/tree/main/customization">Video Customization</a></p>
+</section>
+
+<section class="section" id="part-d">
   <div class="container">
     <div class="columns is-centered has-text-centered">
       <div class="column is-full-width">
-        <h2 class="title is-3" style="margin-bottom: 10px;">(c) Comparison with State-of-the-Art DPO Frameworks</h2> <!-- 调整 margin-bottom 来控制标题和按钮间距 -->
+        <h2 class="title is-3" style="margin-bottom: 10px;">(d) Comparison with State-of-the-Art DPO Frameworks</h2> <!-- 调整 margin-bottom 来控制标题和按钮间距 -->
         <div class="content has-text-justified">
         </div>
       </div>
@@ -1449,11 +1663,11 @@
 <br>
 
 
-<section class="section" id="part-d">
+<section class="section" id="part-e">
   <div class="container">
     <div class="columns is-centered has-text-centered">
       <div class="column is-full-width">
-        <h2 class="title is-3" style="margin-bottom: 10px;">(d) Break-down Ablation Study of PhyGDPO</h2> <!-- 调整 margin-bottom 来控制标题和按钮间距 -->
+        <h2 class="title is-3" style="margin-bottom: 10px;">(e) Break-down Ablation Study of PhyGDPO</h2> <!-- 调整 margin-bottom 来控制标题和按钮间距 -->
         <div class="content has-text-justified">
         </div>
       </div>
@@ -1509,11 +1723,11 @@
 <br>
 
 
-<section class="section" id="part-e">
+<section class="section" id="part-f">
   <div class="container">
     <div class="columns is-centered has-text-centered">
       <div class="column is-full-width">
-        <h2 class="title is-3" style="margin-bottom: 10px;">(e) Ablation Study of LoRA-SR</h2> <!-- 调整 margin-bottom 来控制标题和按钮间距 -->
+        <h2 class="title is-3" style="margin-bottom: 10px;">(f) Ablation Study of LoRA-SR</h2> <!-- 调整 margin-bottom 来控制标题和按钮间距 -->
         <div class="content has-text-justified">
         </div>
       </div>
@@ -1568,26 +1782,6 @@
 <br>
 <br>
 
-<script>
-  new BeforeAfter({
-    id: '#example1'
-  });
-  new BeforeAfter({
-    id: '#example2'
-  });
-  new BeforeAfter({
-    id: '#example3'
-  });
-  new BeforeAfter({
-    id: '#example4'
-  });
-  new BeforeAfter({
-    id: '#example5'
-  });
-  new BeforeAfter({
-    id: '#example6'
-  });
-</script>
 
 <!-- Back-to-top 方块 -->
 <a href="#toc" id="backToTop">Back to top</a>
