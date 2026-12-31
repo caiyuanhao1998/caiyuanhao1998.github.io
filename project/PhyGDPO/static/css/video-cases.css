@@ -3,7 +3,6 @@
   text-align: center;
 }
 
-.case-section [hidden] { display: none; }
 .case-section figure { min-width: 0; }
 .case-section video, .case-section img {
   display: block;
@@ -12,10 +11,11 @@
 }
 
 .case-section video { background: #151515; }
-.case-section figcaption { margin-top: .5rem; line-height: 1.45; }
+.case-section figcaption { margin-top: .5rem; line-height: 1.45; font-weight: 600; }
+.case-section h3.title { margin: 2.5rem 0 1.25rem; }
+.case-section h4 { margin-bottom: .9rem; line-height: 1.45; }
 .case-comparison { margin-top: 2rem; }
-.case-comparison h3 { margin: 0 0 .9rem; font-size: 1.13rem; }
-.case-comparison figcaption { font-weight: 600; }
+.case-comparison h4 { font-size: 1.13rem; }
 
 .case-row, .case-grid {
   display: grid;
@@ -27,72 +27,62 @@
   grid-template-columns: .48fr 1fr 1fr;
 }
 
-/* Two input frames share the height of a single 832 × 480 result. */
+/* Two inputs share the height of the result beside them. */
 .case-control {
   display: grid;
   grid-template-rows: repeat(2, minmax(0, 1fr));
   gap: 8px;
-  aspect-ratio: 0.832; /* 0.48 × 832 / 480 */
+  aspect-ratio: .832; /* 0.48 × 832 / 480 */
 }
 
-.case-control a, .case-input a { min-height: 0; min-width: 0; }
-.case-control img, .case-control video, .case-input.with-ref img {
+.case-control a { min-height: 0; min-width: 0; }
+.case-control img, .case-control video {
   height: 100%;
   object-fit: contain;
   background: #f5f5f5;
 }
 
 .case-gallery { margin-top: 3rem; }
-.case-gallery .title { margin-bottom: .9rem; }
-.case-toggle {
-  display: inline-flex;
-  margin-bottom: 1.25rem;
-  border: 1px solid #bed7db;
-  border-radius: 2rem;
-  padding: 3px;
+.case-grid {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: end;
+  gap: 2rem 2.5rem;
 }
-
-.case-toggle button {
-  background: transparent;
-  border: 0;
-  color: #36585f;
-  font: inherit;
-  font-weight: 600;
-  border-radius: 2rem;
-  padding: .4rem 1.4rem;
-  cursor: pointer;
+.case-sample h4 { margin-bottom: .65rem; }
+.case-sample .case-row {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
 }
-
-.case-toggle button[aria-pressed="true"] { background: #216d78; color: white; }
-.case-toggle button:hover:not([aria-pressed="true"]) { background: #eaf5f6; }
-.case-toggle button:focus-visible { outline: 2px solid #17395a; outline-offset: 2px; }
-.case-grid video, .case-input { aspect-ratio: 26 / 15; object-fit: contain; }
-#video-editing .case-grid video, #video-editing .case-input { aspect-ratio: 20 / 11; }
-.case-input.with-ref:not([hidden]) {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 2.5fr);
-  align-items: center;
-  gap: 6px;
-  background: #f5f5f5;
-}
-.case-input.with-ref a { height: 100%; }
-.case-links { margin-top: 2rem; }
+.case-sample .with-ref { grid-template-columns: .48fr 1fr; }
+.case-sample figcaption { font-size: .94rem; }
+#video-editing .case-control { aspect-ratio: .48 / .55; }
+#video-editing .case-sample figure > video { aspect-ratio: 20 / 11; object-fit: contain; }
 
 @media screen and (max-width: 1000px) {
-  .case-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .case-grid { grid-template-columns: minmax(0, 1fr); }
   .case-comparison figcaption { font-size: .92rem; }
 }
 
 @media screen and (max-width: 768px) {
-  .case-row, .case-comparison.custom .case-row, .case-grid {
+  .case-comparison .case-row, .case-comparison.custom .case-row {
     grid-template-columns: minmax(0, 1fr);
     gap: 1.25rem;
   }
   .case-section .title.is-3 { font-size: 1.55rem; }
-  .case-control {
+  .case-section .title.is-4 { font-size: 1.3rem; }
+  .case-comparison .case-control {
     grid-template-columns: 1fr 1fr;
     grid-template-rows: minmax(0, 1fr);
     aspect-ratio: 52 / 15;
   }
   .case-comparison + .case-comparison { margin-top: 2.75rem; }
+}
+
+@media screen and (max-width: 560px) {
+  .case-sample .case-row { grid-template-columns: minmax(0, 1fr); }
+  .case-sample .case-control, #video-editing .case-control {
+    grid-template-columns: 1fr 1fr;
+    grid-template-rows: minmax(0, 1fr);
+    aspect-ratio: 52 / 15;
+  }
 }
