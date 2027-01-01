@@ -1,23 +1,35 @@
 /* In-page navigation */
 .project-contents { padding-block: 1.4rem 2rem; }
-.project-contents ol {
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  list-style: none;
-  margin: 0;
+.project-contents ol { list-style: none; margin: 0; }
+.project-contents .container > ol {
+  max-width: 45rem;
+  margin-inline: auto;
+  padding-block: .65rem;
   border-block: 1px solid #e2e6ea;
 }
 .project-contents a {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: .7rem;
-  padding: 1.2rem .3rem;
+  display: grid;
+  grid-template-columns: 2.15em 1fr;
+  align-items: baseline;
+  padding: .65rem .8rem;
   color: #242b35;
-  font-size: 1.025rem;
+  font-size: 1.125rem;
   font-weight: 600;
+  line-height: 1.45;
+  text-wrap: balance;
 }
-.project-contents a span { font-size: .8em; color: #3273b5; font-variant-numeric: tabular-nums; }
+.project-contents a span { color: #3273b5; font-variant-numeric: tabular-nums; }
+.project-contents ol ol {
+  margin: .1rem 0 .35rem 1.6rem;
+  border-left: 2px solid #dbe6ef;
+}
+.project-contents ol ol a {
+  grid-template-columns: 2.65em 1fr;
+  padding: .55rem 1rem;
+  color: #35516a;
+  font-size: 1rem;
+  font-weight: 400;
+}
 .project-contents a:hover, .project-contents a:focus-visible { color: #1769ae; background: #f4f8fc; }
 .project-contents:focus { outline: none; }
 .back-to-contents:not([hidden]) {
@@ -52,17 +64,24 @@
     box-shadow: none;
   }
 }
-@media (max-width: 890px) {
-  .project-contents ol { grid-template-columns: 1fr 1fr; }
-  .project-contents a { font-size: .96rem; justify-content: flex-start; padding: 1rem .4rem; }
+@media (max-width: 640px) {
+  .project-contents a { font-size: 1rem; padding-inline: .1rem; }
+  .project-contents ol ol { margin-left: .65rem; }
+  .project-contents ol ol a { font-size: .94rem; padding-inline: .7rem 0; }
 }
-@media (max-width: 540px) {
-  .project-contents a { font-size: .83rem; gap: .4rem; padding: .85rem .2rem; }
-  .project-contents ol { grid-template-columns: auto auto; column-gap: .45rem; }
+
+#mesh-generation { padding-top: 3rem; }
+#mesh-generation-title { margin-bottom: 0; padding-inline: 1.5rem; }
+#mesh-generation .title, #object-generation .title, #scene-reconstruction .title {
+  text-wrap: balance;
+  line-height: 1.25;
 }
-@media (max-width: 430px) {
-  .project-contents ol { grid-template-columns: 1fr; }
-  .project-contents a { font-size: .96rem; padding-left: 1rem; }
+#mesh-generation h3.title { font-size: clamp(1.25rem, 2.1vw, 1.625rem); }
+#exported-mesh { padding-top: 2rem; }
+@media (max-width: 640px) {
+  #object-generation h2.title, #mesh-generation-title, #scene-reconstruction h2.title {
+    font-size: clamp(1.3rem, 6.1vw, 2rem);
+  }
 }
 
 /* The eight columns and their relative sizes follow the paper figure. */

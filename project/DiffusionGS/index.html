@@ -55,7 +55,7 @@
 </style>
   <link rel="stylesheet" href="./static/css/mesh-gallery.css">
   <script type="module" src="./static/js/mesh-gallery.js"></script>
-  <link rel="stylesheet" href="./static/css/mesh-comparison.css">
+  <link rel="stylesheet" href="./static/css/mesh-comparison.css?v=vertical-contents">
   <script type="module" src="./static/js/mesh-comparison.js"></script>
 </head>
 
@@ -214,10 +214,15 @@
   <div class="container is-max-desktop">
     <h2 class="title is-3 has-text-centered" id="contents-title">Contents</h2>
     <ol>
-      <li><a href="#object-generation"><span>01</span>Object Generation</a></li>
-      <li><a href="#exported-mesh"><span>02</span>Exported Mesh</a></li>
-      <li><a href="#mesh-comparison"><span>03</span>Mesh Comparison</a></li>
-      <li><a href="#scene-reconstruction"><span>04</span>Scene Reconstruction</a></li>
+      <li><a href="#object-generation"><span>(a)</span> Single-view 3D Object Generation Results</a></li>
+      <li>
+        <a href="#mesh-generation"><span>(b)</span> Single-view 3D Mesh Generation Results</a>
+        <ol>
+          <li><a href="#exported-mesh"><span>(b1)</span> Meshes Exported from Point Clouds by Gaussian Neighborhood Meshing</a></li>
+          <li><a href="#mesh-comparison"><span>(b2)</span> Mesh Comparison with State-of-the-Art Methods</a></li>
+        </ol>
+      </li>
+      <li><a href="#scene-reconstruction"><span>(c)</span> Single-view 3D Scene Reconstruction Results</a></li>
     </ol>
   </div>
 </nav>
@@ -230,7 +235,7 @@
   <div class="container is-max-desktop">
     <div class="columns is-centered has-text-centered">
       <div class="column is-full-width">
-        <h2 class="title is-3" style="margin-bottom: 10px;">Single-view 3D Object Generation Results</h2> <!-- 调整 margin-bottom 来控制标题和按钮间距 -->
+        <h2 class="title is-3" style="margin-bottom: 10px;">(a) Single-view 3D Object Generation Results</h2>
         <div class="content has-text-justified">
         </div>
       </div>
@@ -821,14 +826,12 @@
 </div>
 
 
-<br>
-<br>
-<br>
+<section id="mesh-generation" aria-labelledby="mesh-generation-title">
+  <h2 class="title is-3 has-text-centered" id="mesh-generation-title">(b) Single-view 3D Mesh Generation Results</h2>
 
-
-<section class="section" id="exported-mesh">
+<section class="section" id="exported-mesh" aria-labelledby="exported-mesh-title">
   <div class="container is-max-desktop">
-    <h2 class="title is-3 has-text-centered">Exported Mesh</h2>
+    <h3 class="title is-4 has-text-centered" id="exported-mesh-title">(b1) Meshes Exported from Point Clouds by Gaussian Neighborhood Meshing</h3>
     <p class="mesh-gallery-hint">Drag to rotate · Scroll or pinch to zoom</p>
     <div class="exported-mesh-grid">
       <article class="mesh-result" data-asset="demo/jige">
@@ -897,7 +900,7 @@
 
 <section class="section" id="mesh-comparison" aria-labelledby="comparison-title">
   <div class="container is-max-desktop">
-    <h2 class="title is-3 has-text-centered" id="comparison-title">Mesh Comparison</h2>
+    <h3 class="title is-4 has-text-centered" id="comparison-title">(b2) Mesh Comparison with State-of-the-Art Methods</h3>
     <div class="mesh-tools">
       <p id="mesh-hint">Drag any mesh to rotate its row. Scroll or pinch to zoom.</p>
       <div class="mesh-actions">
@@ -1018,12 +1021,13 @@
     <p class="mesh-status" role="status"></p>
   </div>
 </section>
+</section>
 
 <section class="section" id="scene-reconstruction"> <!-- 调整这里的 margin-bottom 数值 -->
   <div class="container is-max-desktop">
     <div class="columns is-centered has-text-centered">
       <div class="column is-full-width">
-        <h2 class="title is-3" style="margin-bottom: -10px;">Single-view 3D Scene Reconstruction Results</h2> <!-- 调整这里的 margin-bottom 数值 -->
+        <h2 class="title is-3" style="margin-bottom: -10px;">(c) Single-view 3D Scene Reconstruction Results</h2>
         <div class="content has-text-justified">
         </div>
       </div>
