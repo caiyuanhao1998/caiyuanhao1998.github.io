@@ -38,8 +38,8 @@
   gap: .38rem;
   position: fixed;
   bottom: max(1.5rem, env(safe-area-inset-bottom));
-  /* Center the control in the gutter, including the section's 1.5rem padding. */
-  right: max(.75rem, (100% - var(--page-max-width)) / 4);
+  /* The button center is 40% of the right gutter in from the viewport edge. */
+  right: max(.75rem, (100% - var(--page-max-width)) / 5);
   transform: translateX(50%);
   z-index: 20;
   padding: .7rem .8rem;
@@ -51,11 +51,14 @@
   box-shadow: 0 3px 12px #0002;
 }
 .back-to-contents:hover { background: #175c9e; }
+@media (min-width: 1590px) and (max-width: 1659px) {
+  .back-to-contents:not([hidden]) { padding-inline: .4rem; gap: .2rem; font-size: .78rem; }
+}
 @media (max-width: 1589px) {
   .back-to-contents:not([hidden]) { padding: .7rem; }
   .back-to-contents span { display: none; }
 }
-@media (max-width: 1415px) {
+@media (max-width: 1439px) {
   .back-to-contents:not([hidden]) {
     justify-content: center;
     width: 24px;
@@ -64,7 +67,7 @@
     box-shadow: none;
   }
 }
-@media (max-width: 1368px) {
+@media (max-width: 1380px) {
   .back-to-contents:not([hidden]) { border-radius: .5rem 0 0 .5rem; }
 }
 @media (max-width: 640px) {
