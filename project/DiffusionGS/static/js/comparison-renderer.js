@@ -1,10 +1,19 @@
 // One WebGL context draws the whole comparison using the paper's parallel projection.
 // Matrices are row-major until passed to WebGL.
 const rad = angle => angle * Math.PI / 180;
-function turn(yaw, pitch) {
+function turn(yaw, pitch, roll = 0) {
   const c = Math.cos(rad(yaw)), s = Math.sin(rad(yaw));
   const r = Math.cos(rad(pitch)), q = Math.sin(rad(pitch));
-  return [c, 0, -s, -q*s, r, -q*c, r*s, q, r*c];
+  const a = Math.cos(rad(roll)), b = Math.sin(rad(roll));
+  return [
+    a*c + b*q*s, -b*r, -a*s + b*q*c,
+    b*c - a*q*s,  a*r, -b*s - a*q*c,
+    r*s, q, r*c
+  ];
+}
+
+export function homeView(row) {
+  return {yaw: 30, pitch: Number(row.dataset.elevation), zoom: 1};
 }
 
 function transform(m, x, y, z) {
@@ -16,8 +25,8 @@ function multiply(a, b) {
 }
 
 // Match the cropped preview at the reference angle, then keep the same pivot while orbiting.
-function framing(vertices, basis, width) {
-  const m = multiply(turn(30, 10), basis);
+function framing(vertices, basis, width, {yaw, pitch}) {
+  const m = multiply(turn(yaw, pitch), basis);
   const lo = [Infinity, Infinity, Infinity], hi = [-Infinity, -Infinity, -Infinity];
   for (let i = 0; i < vertices.length; i += 3) {
     for (let j = 0; j < 3; ++j) {
@@ -29,7 +38,7 @@ function framing(vertices, basis, width) {
   const mid = lo.map((v, j) => (v + hi[j]) / 2);
   const center = transform(m, ...mid);
   // Bound the entire orbit, including the sides that the original crop doesn't show.
-  const sin = Math.sin(rad(10)), cos = Math.cos(rad(10));
+  const sin = Math.sin(rad(pitch)), cos = Math.cos(rad(pitch));
   let horizontal = 0, vertical = 0;
   for (let i = 0; i < vertices.length; i += 3) {
     const [x, y, z] = transform(basis, vertices[i] - center[0], vertices[i+1] - center[1], vertices[i+2] - center[2]);
@@ -167,6 +176,7 @@ export function createRenderer(canvas) {
     const {position, indices, colors, uv, bitmap} = await decode(await response.arrayBuffer());
     if (signal.aborted) { bitmap?.close(); return; }
 
+    // Calibrate the model's local axes (yaw, pitch, roll) once, before the camera orbits.
     const basis = turn(...cell.dataset.angle.split(' ').map(Number));
     // Match the image-right axis conversion used in the Magic123 figure.
     if (cell.dataset.model.startsWith('mesh_comparison/Magic123/')) {
@@ -174,7 +184,8 @@ export function createRenderer(canvas) {
     }
     const vertices = new Float32Array(position.data.buffer,
       position.data.byteOffset + (position.spec.byteOffset || 0), position.spec.count * 3);
-    const frame = framing(vertices, basis, parseFloat(cell.querySelector('img').style.width) / 100);
+    const width = parseFloat(cell.querySelector('img').style.width) / 100;
+    const frame = framing(vertices, basis, width, homeView(cell.parentElement));
     const vao = gl.createVertexArray();
     gl.bindVertexArray(vao);
     function upload(target, data) {

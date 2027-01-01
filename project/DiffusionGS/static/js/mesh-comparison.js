@@ -1,4 +1,4 @@
-import {createRenderer} from './comparison-renderer.js?v=sync-rotation';
+import {createRenderer, homeView} from './comparison-renderer.js?v=upright';
 
 const contents = document.querySelector('#contents');
 const back = document.querySelector('.back-to-contents');
@@ -71,7 +71,7 @@ function resetView() {
   phase = 0;
   previous = null;
   for (const row of sheet.querySelectorAll('.mesh-row')) {
-    views.set(row, {yaw: 30, pitch: 10, zoom: 1});
+    views.set(row, homeView(row));
   }
   schedule();
 }
@@ -156,7 +156,8 @@ canvas.addEventListener('webglcontextrestored', () => preload.observe(sheet));
 function change(row, dx = 0, dy = 0, factor = 1) {
   const view = views.get(row);
   view.yaw = (view.yaw + dx) % 360;
-  view.pitch = Math.min(88, Math.max(-88, view.pitch + dy));
+  const minPitch = Number(row.dataset.minElevation ?? -88);
+  view.pitch = Math.min(88, Math.max(minPitch, view.pitch + dy));
   view.zoom = Math.min(3, Math.max(.45, view.zoom * factor));
   schedule();
 }

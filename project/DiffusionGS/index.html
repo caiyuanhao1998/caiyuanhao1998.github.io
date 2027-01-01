@@ -55,8 +55,8 @@
 </style>
   <link rel="stylesheet" href="./static/css/mesh-gallery.css">
   <script type="module" src="./static/js/mesh-gallery.js"></script>
-  <link rel="stylesheet" href="./static/css/mesh-comparison.css?v=sync-rotation">
-  <script type="module" src="./static/js/mesh-comparison.js?v=sync-rotation"></script>
+  <link rel="stylesheet" href="./static/css/mesh-comparison.css?v=upright">
+  <script type="module" src="./static/js/mesh-comparison.js?v=upright"></script>
 </head>
 
 <body>
@@ -908,7 +908,7 @@
     </div>
     <div class="mesh-scroll" role="region" aria-label="Four object comparisons" tabindex="0">
       <div class="mesh-sheet">
-        <div class="mesh-row" role="group" aria-label="Hulk">
+        <div class="mesh-row" role="group" aria-label="Hulk" data-elevation="10">
           <div class="mesh-prompt"><img src="./static/images/mesh-comparison/hulk-prompt.png" width="344" height="451" style="width:73.96%" loading="lazy" decoding="async" draggable="false" alt="Hulk prompt view"></div>
           <button type="button" class="mesh-cell" aria-label="Hulk, TGS" data-model="mesh_comparison/TGS/hulk.glb" data-angle="86 0">
             <img src="./static/images/mesh-comparison/hulk-tgs.png" width="451" height="558" style="width:77.00%" loading="lazy" decoding="async" draggable="false" alt="">
@@ -932,76 +932,76 @@
             <img src="./static/images/mesh-comparison/hulk-diffusiongs.png" width="462" height="526" style="width:78.87%" loading="lazy" decoding="async" draggable="false" alt="">
           </button>
         </div>
-        <div class="mesh-row" role="group" aria-label="Toy Bus">
+        <div class="mesh-row" role="group" aria-label="Toy Bus" data-elevation="15" data-min-elevation="15">
           <div class="mesh-prompt"><img src="./static/images/mesh-comparison/toy-bus-prompt.png" width="369" height="447" style="width:78.17%" loading="lazy" decoding="async" draggable="false" alt="Toy Bus prompt view"></div>
-          <button type="button" class="mesh-cell" aria-label="Toy Bus, TGS" data-model="mesh_comparison/TGS/toy-bus.glb" data-angle="60 18">
-            <img src="./static/images/mesh-comparison/toy-bus-tgs.png" width="514" height="547" style="width:82.36%" loading="lazy" decoding="async" draggable="false" alt="">
+          <button type="button" class="mesh-cell" aria-label="Toy Bus, TGS" data-model="mesh_comparison/TGS/toy-bus.glb" data-angle="60 -12 5">
+            <img src="./static/images/mesh-comparison/toy-bus-tgs.png?v=upright" width="514" height="529" style="width:80.31%" loading="lazy" decoding="async" draggable="false" alt="">
           </button>
-          <button type="button" class="mesh-cell" aria-label="Toy Bus, DreamGaussian" data-model="mesh_comparison/DreamGaussian/toy-bus.glb" data-angle="0 18">
-            <img src="./static/images/mesh-comparison/toy-bus-dreamgaussian.png" width="494" height="591" style="width:79.15%" loading="lazy" decoding="async" draggable="false" alt="">
+          <button type="button" class="mesh-cell" aria-label="Toy Bus, DreamGaussian" data-model="mesh_comparison/DreamGaussian/toy-bus.glb" data-angle="0 -6 1">
+            <img src="./static/images/mesh-comparison/toy-bus-dreamgaussian.png?v=upright" width="463" height="512" style="width:72.34%" loading="lazy" decoding="async" draggable="false" alt="">
           </button>
-          <button type="button" class="mesh-cell" aria-label="Toy Bus, OpenLRM" data-model="mesh_comparison/OpenLRM/toy-bus.glb" data-angle="345 30">
-            <img src="./static/images/mesh-comparison/toy-bus-openlrm.png" width="510" height="542" style="width:81.72%" loading="lazy" decoding="async" draggable="false" alt="">
+          <button type="button" class="mesh-cell" aria-label="Toy Bus, OpenLRM" data-model="mesh_comparison/OpenLRM/toy-bus.glb" data-angle="345 -14 3">
+            <img src="./static/images/mesh-comparison/toy-bus-openlrm.png?v=upright" width="502" height="486" style="width:78.44%" loading="lazy" decoding="async" draggable="false" alt="">
           </button>
-          <button type="button" class="mesh-cell" aria-label="Toy Bus, LGM" data-model="mesh_comparison/LGM/toy-bus.glb" data-angle="15 0">
-            <img src="./static/images/mesh-comparison/toy-bus-lgm.png" width="481" height="536" style="width:77.07%" loading="lazy" decoding="async" draggable="false" alt="">
+          <button type="button" class="mesh-cell" aria-label="Toy Bus, LGM" data-model="mesh_comparison/LGM/toy-bus.glb" data-angle="15 -17 -3">
+            <img src="./static/images/mesh-comparison/toy-bus-lgm.png?v=upright" width="471" height="503" style="width:73.59%" loading="lazy" decoding="async" draggable="false" alt="">
           </button>
-          <button type="button" class="mesh-cell" aria-label="Toy Bus, CRM" data-model="mesh_comparison/CRM/toy-bus.glb" data-angle="180 6">
-            <img src="./static/images/mesh-comparison/toy-bus-crm.png" width="431" height="568" style="width:69.06%" loading="lazy" decoding="async" draggable="false" alt="">
+          <button type="button" class="mesh-cell" aria-label="Toy Bus, CRM" data-model="mesh_comparison/CRM/toy-bus.glb" data-angle="180 -20 0">
+            <img src="./static/images/mesh-comparison/toy-bus-crm.png?v=upright" width="442" height="493" style="width:69.06%" loading="lazy" decoding="async" draggable="false" alt="">
           </button>
-          <button type="button" class="mesh-cell" aria-label="Toy Bus, Magic123" data-model="mesh_comparison/Magic123/toy-bus.glb" data-angle="0 0">
-            <img src="./static/images/mesh-comparison/toy-bus-magic123.png" width="482" height="570" style="width:77.23%" loading="lazy" decoding="async" draggable="false" alt="">
+          <button type="button" class="mesh-cell" aria-label="Toy Bus, Magic123" data-model="mesh_comparison/Magic123/toy-bus.glb" data-angle="0 -5 4">
+            <img src="./static/images/mesh-comparison/toy-bus-magic123.png?v=upright" width="469" height="560" style="width:73.28%" loading="lazy" decoding="async" draggable="false" alt="">
           </button>
-          <button type="button" class="mesh-cell" aria-label="Toy Bus, DiffusionGS" data-model="meshes/GSO/car.glb" data-angle="37 36">
-            <img src="./static/images/mesh-comparison/toy-bus-diffusiongs.png" width="508" height="546" style="width:81.40%" loading="lazy" decoding="async" draggable="false" alt="">
+          <button type="button" class="mesh-cell" aria-label="Toy Bus, DiffusionGS" data-model="meshes/GSO/car.glb" data-angle="37 0 0">
+            <img src="./static/images/mesh-comparison/toy-bus-diffusiongs.png?v=upright" width="488" height="466" style="width:76.25%" loading="lazy" decoding="async" draggable="false" alt="">
           </button>
         </div>
-        <div class="mesh-row" role="group" aria-label="Chicken Racer">
+        <div class="mesh-row" role="group" aria-label="Chicken Racer" data-elevation="15" data-min-elevation="15">
           <div class="mesh-prompt"><img src="./static/images/mesh-comparison/chicken-racer-prompt.png" width="403" height="455" style="width:83.87%" loading="lazy" decoding="async" draggable="false" alt="Chicken Racer prompt view"></div>
-          <button type="button" class="mesh-cell" aria-label="Chicken Racer, TGS" data-model="mesh_comparison/TGS/chicken-racer.glb" data-angle="90 12">
-            <img src="./static/images/mesh-comparison/chicken-racer-tgs.png" width="461" height="553" style="width:70.87%" loading="lazy" decoding="async" draggable="false" alt="">
+          <button type="button" class="mesh-cell" aria-label="Chicken Racer, TGS" data-model="mesh_comparison/TGS/chicken-racer.glb" data-angle="90 -15 0">
+            <img src="./static/images/mesh-comparison/chicken-racer-tgs.png?v=upright" width="454" height="509" style="width:70.87%" loading="lazy" decoding="async" draggable="false" alt="">
           </button>
-          <button type="button" class="mesh-cell" aria-label="Chicken Racer, DreamGaussian" data-model="mesh_comparison/DreamGaussian/chicken-racer.glb" data-angle="356 0">
-            <img src="./static/images/mesh-comparison/chicken-racer-dreamgaussian.png" width="478" height="542" style="width:73.48%" loading="lazy" decoding="async" draggable="false" alt="">
+          <button type="button" class="mesh-cell" aria-label="Chicken Racer, DreamGaussian" data-model="mesh_comparison/DreamGaussian/chicken-racer.glb" data-angle="356 4 0">
+            <img src="./static/images/mesh-comparison/chicken-racer-dreamgaussian.png?v=upright" width="444" height="505" style="width:69.38%" loading="lazy" decoding="async" draggable="false" alt="">
           </button>
-          <button type="button" class="mesh-cell" aria-label="Chicken Racer, OpenLRM" data-model="mesh_comparison/OpenLRM/chicken-racer.glb" data-angle="8 18">
-            <img src="./static/images/mesh-comparison/chicken-racer-openlrm.png" width="474" height="537" style="width:72.87%" loading="lazy" decoding="async" draggable="false" alt="">
+          <button type="button" class="mesh-cell" aria-label="Chicken Racer, OpenLRM" data-model="mesh_comparison/OpenLRM/chicken-racer.glb" data-angle="8 -13 0">
+            <img src="./static/images/mesh-comparison/chicken-racer-openlrm.png?v=upright" width="437" height="476" style="width:68.28%" loading="lazy" decoding="async" draggable="false" alt="">
           </button>
-          <button type="button" class="mesh-cell" aria-label="Chicken Racer, LGM" data-model="mesh_comparison/LGM/chicken-racer.glb" data-angle="307 6">
-            <img src="./static/images/mesh-comparison/chicken-racer-lgm.png" width="461" height="536" style="width:70.87%" loading="lazy" decoding="async" draggable="false" alt="">
+          <button type="button" class="mesh-cell" aria-label="Chicken Racer, LGM" data-model="mesh_comparison/LGM/chicken-racer.glb" data-angle="307 -10 -3">
+            <img src="./static/images/mesh-comparison/chicken-racer-lgm.png?v=upright" width="405" height="462" style="width:63.28%" loading="lazy" decoding="async" draggable="false" alt="">
           </button>
-          <button type="button" class="mesh-cell" aria-label="Chicken Racer, CRM" data-model="mesh_comparison/CRM/chicken-racer.glb" data-angle="180 0">
-            <img src="./static/images/mesh-comparison/chicken-racer-crm.png" width="470" height="569" style="width:72.25%" loading="lazy" decoding="async" draggable="false" alt="">
+          <button type="button" class="mesh-cell" aria-label="Chicken Racer, CRM" data-model="mesh_comparison/CRM/chicken-racer.glb" data-angle="180 -16 -1">
+            <img src="./static/images/mesh-comparison/chicken-racer-crm.png?v=upright" width="439" height="538" style="width:68.59%" loading="lazy" decoding="async" draggable="false" alt="">
           </button>
-          <button type="button" class="mesh-cell" aria-label="Chicken Racer, Magic123" data-model="mesh_comparison/Magic123/chicken-racer.glb" data-angle="0 0">
-            <img src="./static/images/mesh-comparison/chicken-racer-magic123.png" width="486" height="616" style="width:74.71%" loading="lazy" decoding="async" draggable="false" alt="">
+          <button type="button" class="mesh-cell" aria-label="Chicken Racer, Magic123" data-model="mesh_comparison/Magic123/chicken-racer.glb" data-angle="0 -12 -8">
+            <img src="./static/images/mesh-comparison/chicken-racer-magic123.png?v=upright" width="462" height="561" style="width:72.19%" loading="lazy" decoding="async" draggable="false" alt="">
           </button>
-          <button type="button" class="mesh-cell" aria-label="Chicken Racer, DiffusionGS" data-model="meshes/GSO/105.glb" data-angle="315 24">
-            <img src="./static/images/mesh-comparison/chicken-racer-diffusiongs.png" width="469" height="503" style="width:72.10%" loading="lazy" decoding="async" draggable="false" alt="">
+          <button type="button" class="mesh-cell" aria-label="Chicken Racer, DiffusionGS" data-model="meshes/GSO/105.glb" data-angle="315 0 0">
+            <img src="./static/images/mesh-comparison/chicken-racer-diffusiongs.png?v=upright" width="447" height="458" style="width:69.84%" loading="lazy" decoding="async" draggable="false" alt="">
           </button>
         </div>
-        <div class="mesh-row" role="group" aria-label="Musical Turtle">
+        <div class="mesh-row" role="group" aria-label="Musical Turtle" data-elevation="15" data-min-elevation="15">
           <div class="mesh-prompt"><img src="./static/images/mesh-comparison/musical-turtle-prompt.png" width="362" height="250" style="width:90.15%" loading="lazy" decoding="async" draggable="false" alt="Musical Turtle prompt view"></div>
-          <button type="button" class="mesh-cell" aria-label="Musical Turtle, TGS" data-model="mesh_comparison/TGS/musical-turtle.glb" data-angle="86 12">
-            <img src="./static/images/mesh-comparison/musical-turtle-tgs.png" width="517" height="425" style="width:81.91%" loading="lazy" decoding="async" draggable="false" alt="">
+          <button type="button" class="mesh-cell" aria-label="Musical Turtle, TGS" data-model="mesh_comparison/TGS/musical-turtle.glb" data-angle="86 -6 4">
+            <img src="./static/images/mesh-comparison/musical-turtle-tgs.png?v=upright" width="462" height="349" style="width:72.19%" loading="lazy" decoding="async" draggable="false" alt="">
           </button>
-          <button type="button" class="mesh-cell" aria-label="Musical Turtle, DreamGaussian" data-model="mesh_comparison/DreamGaussian/musical-turtle.glb" data-angle="4 0">
-            <img src="./static/images/mesh-comparison/musical-turtle-dreamgaussian.png" width="470" height="395" style="width:74.47%" loading="lazy" decoding="async" draggable="false" alt="">
+          <button type="button" class="mesh-cell" aria-label="Musical Turtle, DreamGaussian" data-model="mesh_comparison/DreamGaussian/musical-turtle.glb" data-angle="4 -4 4">
+            <img src="./static/images/mesh-comparison/musical-turtle-dreamgaussian.png?v=upright" width="412" height="350" style="width:64.38%" loading="lazy" decoding="async" draggable="false" alt="">
           </button>
-          <button type="button" class="mesh-cell" aria-label="Musical Turtle, OpenLRM" data-model="mesh_comparison/OpenLRM/musical-turtle.glb" data-angle="8 0">
-            <img src="./static/images/mesh-comparison/musical-turtle-openlrm.png" width="505" height="449" style="width:80.01%" loading="lazy" decoding="async" draggable="false" alt="">
+          <button type="button" class="mesh-cell" aria-label="Musical Turtle, OpenLRM" data-model="mesh_comparison/OpenLRM/musical-turtle.glb" data-angle="8 -16 -1">
+            <img src="./static/images/mesh-comparison/musical-turtle-openlrm.png?v=upright" width="434" height="347" style="width:67.81%" loading="lazy" decoding="async" draggable="false" alt="">
           </button>
-          <button type="button" class="mesh-cell" aria-label="Musical Turtle, LGM" data-model="mesh_comparison/LGM/musical-turtle.glb" data-angle="300 0">
-            <img src="./static/images/mesh-comparison/musical-turtle-lgm.png" width="545" height="454" style="width:86.35%" loading="lazy" decoding="async" draggable="false" alt="">
+          <button type="button" class="mesh-cell" aria-label="Musical Turtle, LGM" data-model="mesh_comparison/LGM/musical-turtle.glb" data-angle="300 -9 2">
+            <img src="./static/images/mesh-comparison/musical-turtle-lgm.png?v=upright" width="474" height="381" style="width:74.06%" loading="lazy" decoding="async" draggable="false" alt="">
           </button>
-          <button type="button" class="mesh-cell" aria-label="Musical Turtle, CRM" data-model="mesh_comparison/CRM/musical-turtle.glb" data-angle="180 0">
-            <img src="./static/images/mesh-comparison/musical-turtle-crm.png" width="467" height="417" style="width:73.99%" loading="lazy" decoding="async" draggable="false" alt="">
+          <button type="button" class="mesh-cell" aria-label="Musical Turtle, CRM" data-model="mesh_comparison/CRM/musical-turtle.glb" data-angle="180 -5 -3">
+            <img src="./static/images/mesh-comparison/musical-turtle-crm.png?v=upright" width="389" height="334" style="width:60.78%" loading="lazy" decoding="async" draggable="false" alt="">
           </button>
-          <button type="button" class="mesh-cell" aria-label="Musical Turtle, Magic123" data-model="mesh_comparison/Magic123/musical-turtle.glb" data-angle="0 0">
-            <img src="./static/images/mesh-comparison/musical-turtle-magic123.png" width="569" height="426" style="width:90.15%" loading="lazy" decoding="async" draggable="false" alt="">
+          <button type="button" class="mesh-cell" aria-label="Musical Turtle, Magic123" data-model="mesh_comparison/Magic123/musical-turtle.glb" data-angle="0 6 -4">
+            <img src="./static/images/mesh-comparison/musical-turtle-magic123.png?v=upright" width="470" height="338" style="width:73.44%" loading="lazy" decoding="async" draggable="false" alt="">
           </button>
-          <button type="button" class="mesh-cell" aria-label="Musical Turtle, DiffusionGS" data-model="meshes/GSO/947.glb" data-angle="311 24">
-            <img src="./static/images/mesh-comparison/musical-turtle-diffusiongs.png" width="480" height="422" style="width:76.05%" loading="lazy" decoding="async" draggable="false" alt="">
+          <button type="button" class="mesh-cell" aria-label="Musical Turtle, DiffusionGS" data-model="meshes/GSO/947.glb" data-angle="311 0 0">
+            <img src="./static/images/mesh-comparison/musical-turtle-diffusiongs.png?v=upright" width="412" height="296" style="width:64.38%" loading="lazy" decoding="async" draggable="false" alt="">
           </button>
         </div>
         <div class="mesh-labels">

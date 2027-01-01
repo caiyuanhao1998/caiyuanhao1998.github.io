@@ -38,7 +38,9 @@
   gap: .38rem;
   position: fixed;
   bottom: max(1.5rem, env(safe-area-inset-bottom));
-  right: .5rem;
+  /* Center the control in the gutter, including the section's 1.5rem padding. */
+  right: max(.75rem, (100% - var(--page-max-width)) / 4);
+  transform: translateX(50%);
   z-index: 20;
   padding: .7rem .8rem;
   font-size: .875rem;
@@ -50,19 +52,20 @@
 }
 .back-to-contents:hover { background: #175c9e; }
 @media (max-width: 1589px) {
-  .back-to-contents:not([hidden]) { padding: .7rem; right: .3rem; }
+  .back-to-contents:not([hidden]) { padding: .7rem; }
   .back-to-contents span { display: none; }
 }
 @media (max-width: 1415px) {
   .back-to-contents:not([hidden]) {
-    right: 0;
     justify-content: center;
     width: 24px;
     height: 48px;
     padding: 0;
-    border-radius: .5rem 0 0 .5rem;
     box-shadow: none;
   }
+}
+@media (max-width: 1368px) {
+  .back-to-contents:not([hidden]) { border-radius: .5rem 0 0 .5rem; }
 }
 @media (max-width: 640px) {
   .project-contents a { font-size: 1rem; padding-inline: .1rem; }
