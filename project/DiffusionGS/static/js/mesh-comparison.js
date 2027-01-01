@@ -1,4 +1,4 @@
-import {createRenderer} from './comparison-renderer.js';
+import {createRenderer} from './comparison-renderer.js?v=sync-rotation';
 
 const contents = document.querySelector('#contents');
 const back = document.querySelector('.back-to-contents');
@@ -10,63 +10,93 @@ window.addEventListener('scroll', updateBackLink, {passive: true});
 window.addEventListener('resize', updateBackLink);
 updateBackLink();
 
-if (matchMedia('(pointer: coarse)').matches) {
-  document.querySelector('#mesh-hint').textContent =
-    'Swipe to compare. Tap a mesh, then drag to rotate its row or pinch to zoom.';
-}
-
 const sheet = document.querySelector('.mesh-sheet');
-const status = document.querySelector('.mesh-status');
+const cells = [...sheet.querySelectorAll('.mesh-cell')];
 const reset = document.querySelector('#mesh-reset');
+const pause = document.querySelector('#mesh-pause');
+const start = document.querySelector('#mesh-start');
 const base = 'https://huggingface.co/datasets/CaiYuanhao/DiffusionGS/resolve/main/';
 const canvas = document.createElement('canvas');
 canvas.setAttribute('aria-hidden', 'true');
+const visible = new Set();
+const views = new Map();
 const pointers = new Map();
-let renderer, active, frame;
-let yaw, pitch, zoom;
+let renderer, controller, activeRow, frame, previous;
+let phase = 0;
+let slowFrames = 0;
+let rotating = !matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 function schedule() {
-  if (frame || !active) return;
-  frame = requestAnimationFrame(() => {
-    frame = null;
-    if (active) renderer.draw(yaw, pitch, zoom);
-  });
+  if (!frame && renderer && visible.size && !document.hidden) frame = requestAnimationFrame(draw);
 }
+
+// One clock for all rows. A late download joins the same angle as the other models.
+function draw(time) {
+  frame = null;
+  if (!renderer || !visible.size || document.hidden) return;
+  if (!renderer.ready()) return schedule();
+  if (rotating && !pointers.size) {
+    schedule();
+    if (previous != null && time - previous < 32) return;
+    if (previous != null) {
+      const elapsed = time - previous;
+      if (slowFrames < 3) slowFrames = elapsed > 80 ? slowFrames + 1 : 0;
+      phase = (phase + elapsed * .016) % 360;
+    }
+    previous = time;
+  }
+  renderer.draw(phase, views, visible, rotating && slowFrames === 3);
+}
+
+function setRotation(enabled) {
+  rotating = enabled;
+  start.disabled = enabled;
+  pause.disabled = !enabled;
+  previous = null;
+  schedule();
+}
+pause.addEventListener('click', () => setRotation(false));
+start.addEventListener('click', () => setRotation(true));
+setRotation(rotating);
+
+function selectRow(row) {
+  activeRow?.classList.remove('is-active');
+  activeRow = row;
+  activeRow?.classList.add('is-active');
+}
+
+function resetView() {
+  selectRow(null);
+  pointers.clear();
+  phase = 0;
+  previous = null;
+  for (const row of sheet.querySelectorAll('.mesh-row')) {
+    views.set(row, {yaw: 30, pitch: 10, zoom: 1});
+  }
+  schedule();
+}
+reset.addEventListener('click', resetView);
+resetView();
+
+const visibility = new IntersectionObserver(entries => {
+  for (const {target, isIntersecting} of entries) {
+    if (isIntersecting) visible.add(target);
+    else visible.delete(target);
+  }
+  if (!visible.size) previous = null;
+  schedule();
+});
+for (const cell of cells) visibility.observe(cell);
+document.addEventListener('visibilitychange', () => {
+  previous = null;
+  schedule();
+});
 new ResizeObserver(schedule).observe(sheet);
 
-function clearRow() {
-  if (!active) return;
-  active.controller.abort();
-  active.row.classList.remove('is-active');
-  for (const cell of active.cells) {
-    cell.classList.remove('is-ready', 'has-error');
-    cell.removeAttribute('aria-busy');
-  }
-  active = null;
-  pointers.clear();
-  renderer.clear();
-  canvas.remove();
-  status.textContent = '';
-}
-
-function report() {
-  const {cells, row} = active;
-  const errors = cells.filter(c => c.classList.contains('has-error')).length;
-  const ready = cells.filter(c => c.classList.contains('is-ready')).length;
-  const name = row.getAttribute('aria-label');
-  if (ready + errors < cells.length) {
-    status.textContent = 'Loading ' + name + ' · ' + ready + ' of ' + cells.length + ' meshes';
-  } else if (errors) {
-    status.textContent = 'Some meshes could not load. Select a preview with an orange line to retry.';
-  } else {
-    status.textContent = name + ' · All seven views are linked';
-  }
-}
-
-async function load(cell) {
-  const {signal} = active.controller;
+async function load(cell, signal) {
   cell.setAttribute('aria-busy', 'true');
   cell.classList.remove('has-error');
+  cell.removeAttribute('title');
   try {
     await renderer.load(cell, base + cell.dataset.model, signal);
     if (signal.aborted) return;
@@ -75,41 +105,59 @@ async function load(cell) {
   } catch (error) {
     if (signal.aborted) return;
     cell.classList.add('has-error');
+    cell.title = 'Retry loading this mesh';
   }
   cell.removeAttribute('aria-busy');
-  report();
 }
 
-// Keep GPU resources for only one row. All other rows display the paper's original renders.
-function activate(cell) {
-  const row = cell.closest('.mesh-row');
-  if (active?.row === row) {
-    if (cell.classList.contains('has-error')) load(cell);
-    return true;
-  }
-  clearRow();
+function loadComparison() {
   try {
-    renderer ??= createRenderer(canvas);
+    renderer = createRenderer(canvas);
   } catch (error) {
-    status.textContent = 'Interactive views need WebGL 2. The original renders and mesh files are still available.';
-    return false;
+    // Retain the paper previews when WebGL 2 is unavailable.
+    reset.disabled = pause.disabled = start.disabled = true;
+    return;
   }
-  yaw = 30;
-  pitch = 10;
-  zoom = 1;
-  active = {row, cells: [...row.querySelectorAll('.mesh-cell')], controller: new AbortController()};
-  row.classList.add('is-active');
-  row.append(canvas);
-  load(cell);
-  for (const other of active.cells) if (other !== cell) load(other);
-  report();
-  return true;
+  sheet.append(canvas);
+  controller = new AbortController();
+  const {signal} = controller;
+  const queue = [...cells];
+  // Limit simultaneous GLB downloads and texture decodes, prioritizing visible cells.
+  async function worker() {
+    while (queue.length && !signal.aborted) {
+      const index = queue.findIndex(cell => visible.has(cell));
+      const [cell] = queue.splice(Math.max(0, index), 1);
+      await load(cell, signal);
+    }
+  }
+  for (let i = 0; i < 4; i++) worker();
 }
 
-function change(dx = 0, dy = 0, factor = 1) {
-  yaw = (yaw + dx) % 360;
-  pitch = Math.min(88, Math.max(-88, pitch + dy));
-  zoom = Math.min(3, Math.max(.45, zoom * factor));
+const preload = new IntersectionObserver(entries => {
+  if (entries.some(entry => entry.isIntersecting)) {
+    preload.disconnect();
+    loadComparison();
+  }
+}, {rootMargin: '480px 0px'});
+preload.observe(sheet);
+canvas.addEventListener('webglcontextlost', event => {
+  event.preventDefault();
+  controller?.abort();
+  renderer = null;
+  previous = null;
+  for (const cell of cells) {
+    cell.classList.remove('is-ready', 'has-error');
+    cell.removeAttribute('aria-busy');
+    cell.removeAttribute('title');
+  }
+});
+canvas.addEventListener('webglcontextrestored', () => preload.observe(sheet));
+
+function change(row, dx = 0, dy = 0, factor = 1) {
+  const view = views.get(row);
+  view.yaw = (view.yaw + dx) % 360;
+  view.pitch = Math.min(88, Math.max(-88, view.pitch + dy));
+  view.zoom = Math.min(3, Math.max(.45, view.zoom * factor));
   schedule();
 }
 
@@ -120,38 +168,45 @@ function distance() {
 
 sheet.addEventListener('pointerdown', event => {
   const cell = event.target.closest('.mesh-cell');
-  if (!cell || event.button !== 0) return;
-  // A swipe on an inactive row should still scroll the comparison on touch screens.
-  if (event.pointerType === 'touch' && active?.row !== cell.parentElement) return;
-  if (!activate(cell)) return;
+  if (!cell || event.button !== 0 || !renderer) return;
+  // Keep horizontal scrolling available until a touch user taps a row.
+  if (event.pointerType === 'touch' && activeRow !== cell.parentElement) return;
+  selectRow(cell.parentElement);
   cell.setPointerCapture(event.pointerId);
   pointers.set(event.pointerId, {x: event.clientX, y: event.clientY});
 });
 
 sheet.addEventListener('pointermove', event => {
   const pointer = pointers.get(event.pointerId);
-  if (!pointer || !active) return;
+  if (!pointer || !activeRow) return;
   const before = pointers.size === 2 ? distance() : 0;
   const dx = event.clientX - pointer.x, dy = event.clientY - pointer.y;
   pointer.x = event.clientX;
   pointer.y = event.clientY;
-  if (before > 0) change(0, 0, distance() / before);
-  else if (pointers.size === 1) change(-dx * .75, dy * .6);
+  if (before > 0) change(activeRow, 0, 0, distance() / before);
+  else if (pointers.size === 1) change(activeRow, -dx * .75, dy * .6);
 });
 
 for (const event of ['pointerup', 'pointercancel', 'lostpointercapture']) {
-  sheet.addEventListener(event, e => pointers.delete(e.pointerId));
+  sheet.addEventListener(event, e => {
+    if (pointers.delete(e.pointerId) && !pointers.size) {
+      previous = null;
+      schedule();
+    }
+  });
 }
 
 sheet.addEventListener('click', event => {
   const cell = event.target.closest('.mesh-cell');
-  if (cell) activate(cell);
+  if (!cell || !renderer) return;
+  selectRow(cell.parentElement);
+  if (cell.classList.contains('has-error')) load(cell, controller.signal);
 });
 
 sheet.addEventListener('wheel', event => {
-  if (!active || event.ctrlKey || !event.target.closest('.is-active .mesh-cell')) return;
+  if (!activeRow || event.ctrlKey || !event.target.closest('.is-active .mesh-cell')) return;
   event.preventDefault();
-  change(0, 0, Math.exp(-event.deltaY * (event.deltaMode ? .045 : .0018)));
+  change(activeRow, 0, 0, Math.exp(-event.deltaY * (event.deltaMode ? .045 : .0018)));
 }, {passive: false});
 
 sheet.addEventListener('keydown', event => {
@@ -163,17 +218,9 @@ sheet.addEventListener('keydown', event => {
   };
   if (event.key === 'Escape' || event.key === 'Home') {
     event.preventDefault();
-    clearRow();
+    resetView();
   } else if (Object.hasOwn(moves, event.key)) {
     event.preventDefault();
-    if (activate(cell)) change(...moves[event.key]);
+    change(cell.parentElement, ...moves[event.key]);
   }
-});
-
-reset.addEventListener('click', clearRow);
-canvas.addEventListener('webglcontextlost', event => {
-  event.preventDefault();
-  clearRow();
-  renderer = null;
-  status.textContent = 'Rendering paused. Select a mesh to reload the row.';
 });

@@ -49,11 +49,11 @@
   box-shadow: 0 3px 12px #0002;
 }
 .back-to-contents:hover { background: #175c9e; }
-@media (max-width: 1469px) {
+@media (max-width: 1589px) {
   .back-to-contents:not([hidden]) { padding: .7rem; right: .3rem; }
   .back-to-contents span { display: none; }
 }
-@media (max-width: 1295px) {
+@media (max-width: 1415px) {
   .back-to-contents:not([hidden]) {
     right: 0;
     justify-content: center;
@@ -84,75 +84,77 @@
   }
 }
 
-/* The eight columns and their relative sizes follow the paper figure. */
-#mesh-comparison .title { margin-bottom: .85rem; }
-.mesh-tools, .mesh-actions, .mesh-actions > * {
+#mesh-comparison .title { margin-bottom: 1.1rem; }
+.mesh-actions {
   display: flex;
-  align-items: center;
   justify-content: center;
+  gap: .75rem;
+  margin-bottom: 1.75rem;
 }
-.mesh-tools {
-  gap: .55rem 1.5rem;
-  flex-wrap: wrap;
-  color: #596676;
-  text-align: center;
-  font-size: .93rem;
-  margin-bottom: 1.15rem;
-}
-.mesh-actions { gap: .4rem; }
-.mesh-actions > * {
-  gap: .4rem;
-  padding: .44rem .75rem;
-  cursor: pointer;
-  background: white;
-  border: 1px solid #d7dfe7;
+.mesh-actions button {
+  padding: .55rem 1.15rem;
+  border: 1px solid #c9d8e6;
   border-radius: 2rem;
   font: inherit;
-  font-size: .9em;
+  font-size: .92rem;
   font-weight: 600;
   color: #245f91;
+  background: white;
+  cursor: pointer;
 }
-.mesh-actions > *:hover { color: #173e61; background: #f2f7fb; }
+.mesh-actions button:enabled:hover { background: #f1f7fc; border-color: #88afd2; }
+.mesh-actions button:disabled { color: #697789; background: #f6f8fa; border-color: #e1e6eb; cursor: default; }
 .mesh-scroll { overflow-x: auto; overscroll-behavior-x: contain; }
-.mesh-sheet { min-width: 800px; }
+.mesh-sheet {
+  position: relative;
+  --column-gap: 12px;
+}
 .mesh-labels, .mesh-row {
   display: grid;
   grid-template-columns: repeat(8, minmax(0, 1fr));
+  column-gap: var(--column-gap);
   text-align: center;
-  align-items: stretch;
 }
+.mesh-row + .mesh-row { margin-top: 1rem; }
 .mesh-labels {
-  padding: .75rem 0 .4rem;
+  padding: .9rem 0 .4rem;
   font: clamp(.84rem, 1.12vw, 1rem)/1.5 Arial, sans-serif;
   color: #161616;
 }
-.mesh-row { position: relative; grid-template-rows: minmax(0, 1fr); }
 .mesh-cell, .mesh-prompt {
+  position: relative;
   display: grid;
   place-items: center;
   width: 100%;
-  height: 100%;
+  aspect-ratio: 8 / 9;
   min-width: 0;
-  min-height: 0;
   padding: 0;
   border: 0;
+  border-radius: .7rem;
+  box-shadow: inset 0 0 0 1px #e7ebef;
   background: white;
 }
 .mesh-cell {
-  position: relative;
   cursor: grab;
-  border-radius: .5rem;
   touch-action: manipulation;
   user-select: none;
 }
 .mesh-row.is-active .mesh-cell { touch-action: none; }
 .mesh-cell:active { cursor: grabbing; }
-.mesh-cell img, .mesh-prompt img { display: block; pointer-events: none; height: auto; }
-.mesh-cell:focus-visible, .mesh-scroll:focus-visible, .mesh-actions > *:focus-visible {
+.mesh-cell img, .mesh-prompt img {
+  position: absolute;
+  pointer-events: none;
+  height: auto;
+  max-width: 84%;
+  max-height: 82%;
+  object-fit: contain;
+}
+.mesh-cell:hover { box-shadow: inset 0 0 0 1px #9ebcda; }
+.mesh-cell:focus-visible, .mesh-scroll:focus-visible, .mesh-actions button:focus-visible {
   outline: 2px solid #2976b7;
   outline-offset: -2px;
 }
-.mesh-row canvas {
+.mesh-sheet canvas {
   pointer-events: none;
   position: absolute;
   inset: 0;
@@ -160,45 +162,49 @@
   height: 100%;
 }
 .mesh-cell.is-ready img { visibility: hidden; }
-.mesh-cell::after {
+.mesh-cell[aria-busy="true"]::after, .mesh-cell.has-error::after {
   content: "";
   position: absolute;
   bottom: 0;
   inset-inline: 10%;
   height: 2px;
-  background: transparent;
   border-radius: 1px;
 }
-.mesh-row.is-active .mesh-cell::after { background: #dbe9f5; }
 .mesh-cell[aria-busy="true"]::after {
   background: linear-gradient(90deg, #e9f2fa, #458bc5, #e9f2fa);
   background-size: 200% 100%;
   animation: loading-mesh 1.2s linear infinite;
 }
-.mesh-row .mesh-cell:hover::after, .mesh-row .mesh-cell:focus-visible::after { background: #377bb3; }
-.mesh-row .mesh-cell.has-error::after { background: #bc5314; }
-.mesh-status { margin-top: .4rem; min-height: 1.5em; font-size: .84rem; color: #546579; text-align: center; }
+.mesh-cell.has-error::after { background: #bc5314; }
 @keyframes loading-mesh { to { background-position: -200% 0; } }
 @media (prefers-reduced-motion: reduce) {
   .mesh-cell[aria-busy="true"]::after { animation: none; }
 }
-@media (max-width: 849px) {
-  #mesh-comparison { padding-inline: 1.5rem; }
-  /* Keep the prompt pinned and show whole method columns on narrow screens. */
+@media (max-width: 959px) {
+  /* Pin the prompt and fit whole method columns, including their gaps. */
   .mesh-scroll { scroll-snap-type: x proximity; }
-  .mesh-sheet { min-width: 0; width: calc(800% / var(--visible-columns, 7)); }
+  .mesh-sheet {
+    --column-gap: 8px;
+    --visible-columns: 7;
+    width: calc((100% + var(--column-gap)) * 8 / var(--visible-columns) - var(--column-gap));
+  }
   .mesh-labels > :not(:first-child) { scroll-snap-align: end; }
   .mesh-prompt, .mesh-labels span:first-child {
     position: sticky;
     left: 0;
     z-index: 2;
     background: white;
-    box-shadow: 5px 0 6px -6px #24334a55;
   }
-  .mesh-tools { font-size: .875rem; }
   .mesh-labels { font-size: .8rem; }
 }
-@media (max-width: 720px) { .mesh-sheet { --visible-columns: 6; } }
-@media (max-width: 600px) { .mesh-sheet { --visible-columns: 5; } }
-@media (max-width: 485px) { .mesh-sheet { --visible-columns: 4; } }
-@media (max-width: 377px) { .mesh-sheet { --visible-columns: 3; } }
+@media (max-width: 835px) { .mesh-sheet { --visible-columns: 6; } }
+@media (max-width: 715px) { .mesh-sheet { --visible-columns: 5; } }
+@media (max-width: 600px) {
+  .mesh-sheet { --visible-columns: 4; }
+  .mesh-actions { gap: .4rem; margin-bottom: 1.25rem; }
+  .mesh-actions button { padding: .6rem .55rem; font-size: .8rem; }
+}
+@media (max-width: 485px) { .mesh-sheet { --visible-columns: 3; } }
+@media (max-width: 375px) {
+  .mesh-actions button { flex: 1; padding: .45rem .25rem; line-height: 1.25; }
+}

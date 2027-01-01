@@ -4,7 +4,7 @@ body {
 
 /* 手动调整整页最大宽度：数值越大，两侧留白越少。 */
 :root {
-  --page-max-width: 1200px;
+  --page-max-width: 1320px;
 }
 
 .container.is-max-desktop {

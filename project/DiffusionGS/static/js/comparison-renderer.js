@@ -1,4 +1,4 @@
-// One WebGL context draws a row of seven meshes, using the paper's parallel projection.
+// One WebGL context draws the whole comparison using the paper's parallel projection.
 // Matrices are row-major until passed to WebGL.
 const rad = angle => angle * Math.PI / 180;
 function turn(yaw, pitch) {
@@ -27,7 +27,18 @@ function framing(vertices, basis, width) {
     }
   }
   const mid = lo.map((v, j) => (v + hi[j]) / 2);
-  return {center: transform(m, ...mid), scale: 2 * width / (hi[0] - lo[0])};
+  const center = transform(m, ...mid);
+  // Bound the entire orbit, including the sides that the original crop doesn't show.
+  const sin = Math.sin(rad(10)), cos = Math.cos(rad(10));
+  let horizontal = 0, vertical = 0;
+  for (let i = 0; i < vertices.length; i += 3) {
+    const [x, y, z] = transform(basis, vertices[i] - center[0], vertices[i+1] - center[1], vertices[i+2] - center[2]);
+    const radius = Math.sqrt(x*x + z*z);
+    horizontal = Math.max(horizontal, radius);
+    vertical = Math.max(vertical, Math.abs(y) * cos + radius * sin);
+  }
+  const scale = Math.min(2 * width / (hi[0] - lo[0]), .84 / horizontal);
+  return {center, scale, vertical};
 }
 
 const vertexSource = `#version 300 es
@@ -92,12 +103,13 @@ async function decode(bytes) {
   if (attributes.COLOR_0 !== undefined) return {position, indices, colors: read(attributes.COLOR_0)};
   const image = json.images[0];
   const blob = new Blob([slice(json.bufferViews[image.bufferView])], {type: image.mimeType});
-  const bitmap = await createImageBitmap(blob);
+  // The embedded square textures are 1024 or 2048 px. Bound GPU memory for all 28 views.
+  const bitmap = await createImageBitmap(blob, {resizeWidth: 1024, resizeHeight: 1024, resizeQuality: 'high'});
   return {position, indices, bitmap, uv: read(attributes.TEXCOORD_0)};
 }
 
 export function createRenderer(canvas) {
-  const gl = canvas.getContext('webgl2', {alpha: true, antialias: true});
+  const gl = canvas.getContext('webgl2', {alpha: true, antialias: false});
   if (!gl) throw Error('WebGL 2 is unavailable');
   const program = makeProgram(gl);
   gl.useProgram(program);
@@ -105,6 +117,49 @@ export function createRenderer(canvas) {
   const uniforms = {};
   for (const name of ['rotation', 'center', 'scale']) uniforms[name] = gl.getUniformLocation(program, name);
   const models = new Map();
+  let pending;
+  let worker, stopWorker, queued = 0;
+
+  function disposeWorker() {
+    clearTimeout(stopWorker);
+    worker?.terminate();
+    worker = null;
+    queued = 0;
+  }
+  canvas.addEventListener('webglcontextlost', disposeWorker, {once: true});
+
+  // Transfer the decoded GLB after GPU upload. No duplicate vertex buffers or
+  // alternate mesh downloads are needed for the optional low-frame-rate path.
+  function prepareMotion(id, vertices, indices) {
+    if (!window.Worker || !window.WebAssembly) return;
+    clearTimeout(stopWorker);
+    if (!worker) {
+      worker = new Worker(new URL('./comparison-motion.js', import.meta.url), {type: 'module'});
+      worker.onerror = disposeWorker;
+      worker.onmessage = ({data: {id, motion}}) => {
+        const model = models.get(id);
+        const buffer = gl.createBuffer();
+        gl.bindVertexArray(null);
+        gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, buffer);
+        gl.bufferData(gl.ELEMENT_ARRAY_BUFFER, motion, gl.STATIC_DRAW);
+        model.motion = {count: motion.length, componentType: gl.UNSIGNED_INT, buffer};
+        if (--queued === 0) stopWorker = setTimeout(disposeWorker, 5000);
+      };
+    }
+    const ArrayType = indices.spec.componentType === gl.UNSIGNED_SHORT ? Uint16Array : Uint32Array;
+    const source = new ArrayType(indices.data.buffer, indices.data.byteOffset + (indices.spec.byteOffset || 0), indices.spec.count);
+    worker.postMessage({id, vertices, indices: source}, [vertices.buffer]);
+    queued++;
+  }
+
+  // Don't queue expensive draws behind a slow GPU, especially during interaction.
+  function ready() {
+    if (!pending) return true;
+    if (gl.clientWaitSync(pending, 0, 0) === gl.TIMEOUT_EXPIRED) return false;
+    gl.deleteSync(pending);
+    pending = null;
+    return true;
+  }
 
   async function load(cell, url, signal) {
     const response = await fetch(url, {signal, credentials: 'omit'});
@@ -120,13 +175,13 @@ export function createRenderer(canvas) {
     const vertices = new Float32Array(position.data.buffer,
       position.data.byteOffset + (position.spec.byteOffset || 0), position.spec.count * 3);
     const frame = framing(vertices, basis, parseFloat(cell.querySelector('img').style.width) / 100);
-    const vao = gl.createVertexArray(), buffers = [];
+    const vao = gl.createVertexArray();
     gl.bindVertexArray(vao);
     function upload(target, data) {
       const buffer = gl.createBuffer();
-      buffers.push(buffer);
       gl.bindBuffer(target, buffer);
       gl.bufferData(target, data, gl.STATIC_DRAW);
+      return buffer;
     }
     for (const [slot, attr] of [position, uv, colors].entries()) {
       if (!attr) continue;
@@ -136,7 +191,7 @@ export function createRenderer(canvas) {
       gl.vertexAttribPointer(slot, Number(spec.type.at(-1)), spec.componentType,
         !!spec.normalized, stride, spec.byteOffset || 0);
     }
-    upload(gl.ELEMENT_ARRAY_BUFFER, indices.data);
+    const buffer = upload(gl.ELEMENT_ARRAY_BUFFER, indices.data);
     gl.bindVertexArray(null);
     const texture = gl.createTexture();
     gl.bindTexture(gl.TEXTURE_2D, texture);
@@ -151,10 +206,17 @@ export function createRenderer(canvas) {
     gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR);
     gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE);
     gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
-    models.set(cell, {vao, buffers, texture, basis, ...frame, index: indices.spec});
+    const id = cell.dataset.model;
+    models.set(id, {cell, vao, texture, basis, ...frame, index: {...indices.spec, buffer}});
+    try {
+      prepareMotion(id, vertices, indices);
+    } catch (error) {
+      // Workers may be disabled by the browser. The full mesh is already usable.
+      disposeWorker();
+    }
   }
 
-  function draw(yaw, pitch, zoom) {
+  function draw(phase, views, visible, useMotion) {
     const dpr = Math.min(2, Math.max(1.5, window.devicePixelRatio || 1));
     const width = Math.round(canvas.clientWidth * dpr), height = Math.round(canvas.clientHeight * dpr);
     if (!width || !height) return;
@@ -166,34 +228,31 @@ export function createRenderer(canvas) {
     gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
     gl.enable(gl.SCISSOR_TEST);
     gl.vertexAttrib4f(2, 1, 1, 1, 1);
-    const rotation = turn(yaw, pitch);
-    for (const [cell, model] of models) {
-      const x = Math.round(cell.offsetLeft * dpr), w = Math.round(cell.offsetWidth * dpr);
-      gl.viewport(x, 0, w, height);
-      gl.scissor(x, 0, w, height);
+    const bounds = canvas.getBoundingClientRect();
+    for (const model of models.values()) {
+      const {cell} = model;
+      if (!visible.has(cell)) continue;
+      const box = cell.getBoundingClientRect();
+      const x = Math.round((box.left - bounds.left) * dpr);
+      const y = Math.round((bounds.bottom - box.bottom) * dpr);
+      const w = Math.round(box.width * dpr), h = Math.round(box.height * dpr);
+      gl.viewport(x, y, w, h);
+      gl.scissor(x, y, w, h);
+      const {yaw, pitch, zoom} = views.get(cell.parentElement);
+      const rotation = turn(yaw + phase, pitch);
       gl.uniformMatrix3fv(uniforms.rotation, false, multiply(rotation, model.basis));
       gl.uniform3fv(uniforms.center, model.center);
-      const scale = model.scale * zoom;
-      gl.uniform3f(uniforms.scale, scale, scale * w / height, -model.scale * .2);
+      const scale = Math.min(model.scale, .82 * h / w / model.vertical) * zoom;
+      gl.uniform3f(uniforms.scale, scale, scale * w / h, -model.scale * .2);
       gl.bindTexture(gl.TEXTURE_2D, model.texture);
       gl.bindVertexArray(model.vao);
-      const {count, componentType, byteOffset} = model.index;
+      const {count, componentType, byteOffset, buffer} = useMotion && model.motion ? model.motion : model.index;
+      gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, buffer);
       gl.drawElements(gl.TRIANGLES, count, componentType, byteOffset || 0);
     }
+    pending = gl.fenceSync(gl.SYNC_GPU_COMMANDS_COMPLETE, 0);
+    gl.flush();
   }
 
-  function clear() {
-    gl.bindVertexArray(null);
-    gl.bindTexture(gl.TEXTURE_2D, null);
-    for (const {vao, buffers, texture} of models.values()) {
-      gl.deleteVertexArray(vao);
-      gl.deleteTexture(texture);
-      for (const buffer of buffers) gl.deleteBuffer(buffer);
-    }
-    models.clear();
-    gl.disable(gl.SCISSOR_TEST);
-    gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
-  }
-
-  return {load, draw, clear};
+  return {load, ready, draw};
 }
