@@ -55,6 +55,8 @@
 </style>
   <link rel="stylesheet" href="./static/css/mesh-gallery.css">
   <script type="module" src="./static/js/mesh-gallery.js"></script>
+  <link rel="stylesheet" href="./static/css/mesh-comparison.css">
+  <script type="module" src="./static/js/mesh-comparison.js"></script>
 </head>
 
 <body>
@@ -144,12 +146,12 @@
                   <span>Dataset</span>
                 </a>
               </span>
-              <!-- Object Demo Link. -->
+              <!-- Online Demo Link. -->
               <span class="link-block">
                 <a href="https://huggingface.co/spaces/CaiYuanhao/DiffusionGS"
                   class="external-link button is-normal is-rounded is-dark">
                   <span class="icon" aria-hidden="true"><img src="https://huggingface.co/front/assets/huggingface_logo-noborder.svg" alt="" width="20" height="20"></span>
-                  <span>Demo - Object</span>
+                  <span>Online Demo</span>
                 </a>
               </span>
             </div>
@@ -198,7 +200,7 @@
               Experiments show that DiffusionGS yields improvements of 2.20 dB/23.25 and 1.34 dB/19.16 in PSNR/FID for objects and scenes than the state-of-the-art methods, without using 2D diffusion prior and depth estimator. 
               In addition, our method enjoys over 5x faster inference speed (~6 seconds on a single A100 GPU). Code will be made publicly available.
             </p>
-            <img src="./static/images/pipeline.png">
+            <img src="./static/images/pipeline.png" width="2862" height="1166" alt="The DiffusionGS training and generation pipeline">
             <p> The Overall Framework of Our DiffusionGS Pipeline. (a) When selecting the data for our scene-object mixed training, we impose two angle constraints on the positions and orientations of the viewpoint vectors to guarantee the convergence of the training process. (b) The denoiser of DiffusionGS in a single timestep, which directly outputs pixel-aligned 3D Gaussian point clouds.</p>
           </div>
         </div>
@@ -208,7 +210,23 @@
   </section>
 
 
-<section class="section">
+<nav id="contents" class="section project-contents" aria-labelledby="contents-title" tabindex="-1">
+  <div class="container is-max-desktop">
+    <h2 class="title is-3 has-text-centered" id="contents-title">Contents</h2>
+    <ol>
+      <li><a href="#object-generation"><span>01</span>Object Generation</a></li>
+      <li><a href="#exported-mesh"><span>02</span>Exported Mesh</a></li>
+      <li><a href="#mesh-comparison"><span>03</span>Mesh Comparison</a></li>
+      <li><a href="#scene-reconstruction"><span>04</span>Scene Reconstruction</a></li>
+    </ol>
+  </div>
+</nav>
+<a class="back-to-contents" href="#contents" aria-label="Back to top" title="Back to top" hidden>
+  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l7-7 7 7M12 5v15"/></svg>
+  <span>Back to top</span>
+</a>
+
+<section class="section" id="object-generation">
   <div class="container is-max-desktop">
     <div class="columns is-centered has-text-centered">
       <div class="column is-full-width">
@@ -877,7 +895,131 @@
   </div>
 </section>
 
-<section class="section"> <!-- 调整这里的 margin-bottom 数值 -->
+<section class="section" id="mesh-comparison" aria-labelledby="comparison-title">
+  <div class="container is-max-desktop">
+    <h2 class="title is-3 has-text-centered" id="comparison-title">Mesh Comparison</h2>
+    <div class="mesh-tools">
+      <p id="mesh-hint">Drag any mesh to rotate its row. Scroll or pinch to zoom.</p>
+      <div class="mesh-actions">
+        <button type="button" id="mesh-reset">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 4v6h6M3 10a9 9 0 1 1 2 8"/></svg>
+          Reset view
+        </button>
+        <a href="https://huggingface.co/datasets/CaiYuanhao/DiffusionGS/tree/main/mesh_comparison" target="_blank" rel="noopener">
+          Mesh files
+          <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg>
+        </a>
+      </div>
+    </div>
+    <div class="mesh-scroll" role="region" aria-label="Four object comparisons" aria-describedby="mesh-hint" tabindex="0">
+      <div class="mesh-sheet">
+        <div class="mesh-row" role="group" aria-label="Hulk" style="aspect-ratio: 1056 / 137.00">
+          <div class="mesh-prompt"><img src="./static/images/mesh-comparison/hulk-prompt.png" width="344" height="451" style="width:73.96%" loading="lazy" decoding="async" draggable="false" alt="Hulk prompt view"></div>
+          <button type="button" class="mesh-cell" aria-label="Hulk, TGS" data-model="mesh_comparison/TGS/hulk.glb" data-angle="86 0">
+            <img src="./static/images/mesh-comparison/hulk-tgs.png" width="451" height="558" style="width:77.00%" loading="lazy" decoding="async" draggable="false" alt="">
+          </button>
+          <button type="button" class="mesh-cell" aria-label="Hulk, DreamGaussian" data-model="mesh_comparison/DreamGaussian/hulk.glb" data-angle="0 0">
+            <img src="./static/images/mesh-comparison/hulk-dreamgaussian.png" width="469" height="535" style="width:80.07%" loading="lazy" decoding="async" draggable="false" alt="">
+          </button>
+          <button type="button" class="mesh-cell" aria-label="Hulk, OpenLRM" data-model="mesh_comparison/OpenLRM/hulk.glb" data-angle="356 0">
+            <img src="./static/images/mesh-comparison/hulk-openlrm.png" width="449" height="545" style="width:76.65%" loading="lazy" decoding="async" draggable="false" alt="">
+          </button>
+          <button type="button" class="mesh-cell" aria-label="Hulk, LGM" data-model="mesh_comparison/LGM/hulk.glb" data-angle="315 0">
+            <img src="./static/images/mesh-comparison/hulk-lgm.png" width="482" height="568" style="width:82.29%" loading="lazy" decoding="async" draggable="false" alt="">
+          </button>
+          <button type="button" class="mesh-cell" aria-label="Hulk, CRM" data-model="mesh_comparison/CRM/hulk.glb" data-angle="180 0">
+            <img src="./static/images/mesh-comparison/hulk-crm.png" width="463" height="568" style="width:79.04%" loading="lazy" decoding="async" draggable="false" alt="">
+          </button>
+          <button type="button" class="mesh-cell" aria-label="Hulk, Magic123" data-model="mesh_comparison/Magic123/hulk.glb" data-angle="0 0">
+            <img src="./static/images/mesh-comparison/hulk-magic123.png" width="484" height="562" style="width:82.63%" loading="lazy" decoding="async" draggable="false" alt="">
+          </button>
+          <button type="button" class="mesh-cell" aria-label="Hulk, DiffusionGS" data-model="meshes/flux/green_man.glb" data-angle="352 0">
+            <img src="./static/images/mesh-comparison/hulk-diffusiongs.png" width="462" height="526" style="width:78.87%" loading="lazy" decoding="async" draggable="false" alt="">
+          </button>
+        </div>
+        <div class="mesh-row" role="group" aria-label="Toy Bus" style="aspect-ratio: 1056 / 134.00">
+          <div class="mesh-prompt"><img src="./static/images/mesh-comparison/toy-bus-prompt.png" width="369" height="447" style="width:78.17%" loading="lazy" decoding="async" draggable="false" alt="Toy Bus prompt view"></div>
+          <button type="button" class="mesh-cell" aria-label="Toy Bus, TGS" data-model="mesh_comparison/TGS/toy-bus.glb" data-angle="60 18">
+            <img src="./static/images/mesh-comparison/toy-bus-tgs.png" width="514" height="547" style="width:82.36%" loading="lazy" decoding="async" draggable="false" alt="">
+          </button>
+          <button type="button" class="mesh-cell" aria-label="Toy Bus, DreamGaussian" data-model="mesh_comparison/DreamGaussian/toy-bus.glb" data-angle="0 18">
+            <img src="./static/images/mesh-comparison/toy-bus-dreamgaussian.png" width="494" height="591" style="width:79.15%" loading="lazy" decoding="async" draggable="false" alt="">
+          </button>
+          <button type="button" class="mesh-cell" aria-label="Toy Bus, OpenLRM" data-model="mesh_comparison/OpenLRM/toy-bus.glb" data-angle="345 30">
+            <img src="./static/images/mesh-comparison/toy-bus-openlrm.png" width="510" height="542" style="width:81.72%" loading="lazy" decoding="async" draggable="false" alt="">
+          </button>
+          <button type="button" class="mesh-cell" aria-label="Toy Bus, LGM" data-model="mesh_comparison/LGM/toy-bus.glb" data-angle="15 0">
+            <img src="./static/images/mesh-comparison/toy-bus-lgm.png" width="481" height="536" style="width:77.07%" loading="lazy" decoding="async" draggable="false" alt="">
+          </button>
+          <button type="button" class="mesh-cell" aria-label="Toy Bus, CRM" data-model="mesh_comparison/CRM/toy-bus.glb" data-angle="180 6">
+            <img src="./static/images/mesh-comparison/toy-bus-crm.png" width="431" height="568" style="width:69.06%" loading="lazy" decoding="async" draggable="false" alt="">
+          </button>
+          <button type="button" class="mesh-cell" aria-label="Toy Bus, Magic123" data-model="mesh_comparison/Magic123/toy-bus.glb" data-angle="0 0">
+            <img src="./static/images/mesh-comparison/toy-bus-magic123.png" width="482" height="570" style="width:77.23%" loading="lazy" decoding="async" draggable="false" alt="">
+          </button>
+          <button type="button" class="mesh-cell" aria-label="Toy Bus, DiffusionGS" data-model="meshes/GSO/car.glb" data-angle="37 36">
+            <img src="./static/images/mesh-comparison/toy-bus-diffusiongs.png" width="508" height="546" style="width:81.40%" loading="lazy" decoding="async" draggable="false" alt="">
+          </button>
+        </div>
+        <div class="mesh-row" role="group" aria-label="Chicken Racer" style="aspect-ratio: 1056 / 134.00">
+          <div class="mesh-prompt"><img src="./static/images/mesh-comparison/chicken-racer-prompt.png" width="403" height="455" style="width:83.87%" loading="lazy" decoding="async" draggable="false" alt="Chicken Racer prompt view"></div>
+          <button type="button" class="mesh-cell" aria-label="Chicken Racer, TGS" data-model="mesh_comparison/TGS/chicken-racer.glb" data-angle="90 12">
+            <img src="./static/images/mesh-comparison/chicken-racer-tgs.png" width="461" height="553" style="width:70.87%" loading="lazy" decoding="async" draggable="false" alt="">
+          </button>
+          <button type="button" class="mesh-cell" aria-label="Chicken Racer, DreamGaussian" data-model="mesh_comparison/DreamGaussian/chicken-racer.glb" data-angle="356 0">
+            <img src="./static/images/mesh-comparison/chicken-racer-dreamgaussian.png" width="478" height="542" style="width:73.48%" loading="lazy" decoding="async" draggable="false" alt="">
+          </button>
+          <button type="button" class="mesh-cell" aria-label="Chicken Racer, OpenLRM" data-model="mesh_comparison/OpenLRM/chicken-racer.glb" data-angle="8 18">
+            <img src="./static/images/mesh-comparison/chicken-racer-openlrm.png" width="474" height="537" style="width:72.87%" loading="lazy" decoding="async" draggable="false" alt="">
+          </button>
+          <button type="button" class="mesh-cell" aria-label="Chicken Racer, LGM" data-model="mesh_comparison/LGM/chicken-racer.glb" data-angle="307 6">
+            <img src="./static/images/mesh-comparison/chicken-racer-lgm.png" width="461" height="536" style="width:70.87%" loading="lazy" decoding="async" draggable="false" alt="">
+          </button>
+          <button type="button" class="mesh-cell" aria-label="Chicken Racer, CRM" data-model="mesh_comparison/CRM/chicken-racer.glb" data-angle="180 0">
+            <img src="./static/images/mesh-comparison/chicken-racer-crm.png" width="470" height="569" style="width:72.25%" loading="lazy" decoding="async" draggable="false" alt="">
+          </button>
+          <button type="button" class="mesh-cell" aria-label="Chicken Racer, Magic123" data-model="mesh_comparison/Magic123/chicken-racer.glb" data-angle="0 0">
+            <img src="./static/images/mesh-comparison/chicken-racer-magic123.png" width="486" height="616" style="width:74.71%" loading="lazy" decoding="async" draggable="false" alt="">
+          </button>
+          <button type="button" class="mesh-cell" aria-label="Chicken Racer, DiffusionGS" data-model="meshes/GSO/105.glb" data-angle="315 24">
+            <img src="./static/images/mesh-comparison/chicken-racer-diffusiongs.png" width="469" height="503" style="width:72.10%" loading="lazy" decoding="async" draggable="false" alt="">
+          </button>
+        </div>
+        <div class="mesh-row" role="group" aria-label="Musical Turtle" style="aspect-ratio: 1056 / 103.95">
+          <div class="mesh-prompt"><img src="./static/images/mesh-comparison/musical-turtle-prompt.png" width="362" height="250" style="width:90.15%" loading="lazy" decoding="async" draggable="false" alt="Musical Turtle prompt view"></div>
+          <button type="button" class="mesh-cell" aria-label="Musical Turtle, TGS" data-model="mesh_comparison/TGS/musical-turtle.glb" data-angle="86 12">
+            <img src="./static/images/mesh-comparison/musical-turtle-tgs.png" width="517" height="425" style="width:81.91%" loading="lazy" decoding="async" draggable="false" alt="">
+          </button>
+          <button type="button" class="mesh-cell" aria-label="Musical Turtle, DreamGaussian" data-model="mesh_comparison/DreamGaussian/musical-turtle.glb" data-angle="4 0">
+            <img src="./static/images/mesh-comparison/musical-turtle-dreamgaussian.png" width="470" height="395" style="width:74.47%" loading="lazy" decoding="async" draggable="false" alt="">
+          </button>
+          <button type="button" class="mesh-cell" aria-label="Musical Turtle, OpenLRM" data-model="mesh_comparison/OpenLRM/musical-turtle.glb" data-angle="8 0">
+            <img src="./static/images/mesh-comparison/musical-turtle-openlrm.png" width="505" height="449" style="width:80.01%" loading="lazy" decoding="async" draggable="false" alt="">
+          </button>
+          <button type="button" class="mesh-cell" aria-label="Musical Turtle, LGM" data-model="mesh_comparison/LGM/musical-turtle.glb" data-angle="300 0">
+            <img src="./static/images/mesh-comparison/musical-turtle-lgm.png" width="545" height="454" style="width:86.35%" loading="lazy" decoding="async" draggable="false" alt="">
+          </button>
+          <button type="button" class="mesh-cell" aria-label="Musical Turtle, CRM" data-model="mesh_comparison/CRM/musical-turtle.glb" data-angle="180 0">
+            <img src="./static/images/mesh-comparison/musical-turtle-crm.png" width="467" height="417" style="width:73.99%" loading="lazy" decoding="async" draggable="false" alt="">
+          </button>
+          <button type="button" class="mesh-cell" aria-label="Musical Turtle, Magic123" data-model="mesh_comparison/Magic123/musical-turtle.glb" data-angle="0 0">
+            <img src="./static/images/mesh-comparison/musical-turtle-magic123.png" width="569" height="426" style="width:90.15%" loading="lazy" decoding="async" draggable="false" alt="">
+          </button>
+          <button type="button" class="mesh-cell" aria-label="Musical Turtle, DiffusionGS" data-model="meshes/GSO/947.glb" data-angle="311 24">
+            <img src="./static/images/mesh-comparison/musical-turtle-diffusiongs.png" width="480" height="422" style="width:76.05%" loading="lazy" decoding="async" draggable="false" alt="">
+          </button>
+        </div>
+        <div class="mesh-labels">
+          <span>Prompt View</span><span>TGS</span><span>DreamGS</span><span>OpenLRM</span>
+          <span>LGM</span><span>CRM</span><span>Magic123</span><strong>Ours</strong>
+        </div>
+      </div>
+    </div>
+    <p class="mesh-status" role="status"></p>
+  </div>
+</section>
+
+<section class="section" id="scene-reconstruction"> <!-- 调整这里的 margin-bottom 数值 -->
   <div class="container is-max-desktop">
     <div class="columns is-centered has-text-centered">
       <div class="column is-full-width">
@@ -1205,35 +1347,6 @@
     </div>
   </section> -->
   
-
-  <!-- TODO: update the arxiv link and github -->
-  <footer class="footer">
-    <div class="container">
-      <div class="content has-text-centered">
-        <!-- <a class="icon-link" href="">
-          <i class="fas fa-file-pdf"></i>
-        </a> -->
-        <!-- <a class="icon-link" href="" class="external-link" disabled>
-          <i class="fab fa-github"></i> -->
-        </a>
-      </div>
-      <div class="columns is-centered">
-        <div class="column is-8">
-          <div class="content">
-            <p>
-              This website is licensed under a <a rel="license"
-                href="http://creativecommons.org/licenses/by-sa/4.0/">Creative
-                Commons Attribution-ShareAlike 4.0 International License</a>.
-            </p>
-            <p>
-              We thank the authors of <a href="https://nerfies.github.io/">Nerfies</a> that kindly open sourced the
-              template of this website.
-            </p>
-          </div>
-        </div>
-      </div>
-    </div>
-  </footer>
 
 </body>
 
